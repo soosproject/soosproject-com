@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOOS エージェントゲートウェイ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* VOICE: calm operations console; every decision explained, nothing hidden.
+   IDEA: a gateway's call log where each line opens into SOOS's reasoning, like an auditor's slip.
+   PICTURE: the decision trace for the selected call, layer by layer, with the gateway's resulting action.
+   COLOUR and TYPE: navy ink on paper; teal = allowed, amber = waiting/held, red = denied, blue = allowed with masking; Noto Sans JP + JetBrains Mono for ids.
+   LAYOUT: counters on top, call log left, trace right, signals panel below; stacks on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F7F5EF,#0F182C);--panel:light-dark(#FFFFFC,#16213A);--line:light-dark(#DDD7C8,#2A3854);
+--ink:light-dark(#14213D,#EEF1F6);--soft:light-dark(#4A5568,#AEB9CC);--mute:light-dark(#6B7280,#8E9AB0);
+--ok:light-dark(#1F6F6B,#5FB3A9);--okbg:light-dark(#E3F0EE,#163B3A);
+--hold:light-dark(#8A5A0B,#E0B060);--holdbg:light-dark(#F7ECD6,#3B2E14);
+--deny:light-dark(#9B2C2C,#F08A8A);--denybg:light-dark(#F8E3E1,#3E1E22);
+--mask:light-dark(#24508A,#8FB4E8);--maskbg:light-dark(#E3EBF6,#1B2D4A);
+--gold:light-dark(#8A6D12,#D9B648);--navy:#14213D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans JP',system-ui,sans-serif;overflow-x:clip}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:16px max(3vw,16px);border-bottom:1px solid var(--line);background:var(--panel)}
+.brand h1{margin:0;font-size:22px;line-height:1.25}
+.brand p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.kpis{display:flex;flex-wrap:wrap;gap:8px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:6px 14px;background:var(--bg);display:flex;flex-direction:column;min-width:84px}
+.kpi b{font-size:22px;line-height:1.2}
+.kpi span{font-size:12px;color:var(--mute)}
+</style>
+<header class="top">
+<div class="brand">
+<h1>エージェントゲートウェイ ＋ SOOS</h1>
+<p>モックアップ（イメージ）。企業・エージェント・記録はすべて架空です。架空：グローバル製造A社（日本本社・ドイツ子会社・米国子会社）</p>
+</div>
+<div class="kpis" id="kpis" aria-live="polite"></div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;padding:24px max(3vw,16px) 40px;max-width:1480px;margin:0 auto}
+@media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.h{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 10px}
+.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.call{width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:44px}
+.call[aria-current=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.call:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.call .t{font-size:13px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.call b{font-size:15px;line-height:1.4}
+.call small{font-size:13px;color:var(--soft)}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:1px 10px;white-space:nowrap;color:var(--c);background:var(--cb)}
+</style>
+<main class="wrap">
+<aside>
+<p class="h">呼び出しログ（ゲートウェイ経由）</p>
+<ul class="log" id="log"></ul>
+</aside>
+
+<style>
+.detail{display:flex;flex-direction:column;gap:16px}
+.sum{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:start}
+@media(max-width:600px){.sum{grid-template-columns:minmax(0,1fr)}}
+.sum h2{margin:0;font-size:24px;line-height:1.3;text-wrap:balance}
+.sum .meta{margin:0;font-size:14px;color:var(--soft)}
+.verdict{margin:0;border-radius:12px;padding:10px 16px;font-weight:700;font-size:15px;max-width:360px;color:var(--c);background:var(--cb)}
+.flow{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--soft);border-top:1px dashed var(--line);padding-top:10px}
+.flow span.n{border:1px solid var(--line);border-radius:8px;padding:2px 10px;background:var(--bg);color:var(--ink)}
+.trace{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.st{display:grid;grid-template-columns:120px 96px minmax(0,1fr);gap:4px 14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:10px 14px;animation:in .3s ease both}
+@keyframes in{from{opacity:0;transform:translateY(5px)}}
+.st .k{font-weight:700;line-height:1.4}
+.st .k small{display:block;font-weight:500;font-size:12px;color:var(--gold)}
+.st .ev{font-size:14px;color:var(--soft);line-height:1.55}
+.st .ev .id{display:block;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mute)}
+@media(max-width:700px){.st{grid-template-columns:minmax(0,1fr) auto}.st .ev{grid-column:1/-1}}
+.act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.act{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.box h3{margin:0;font-size:15px}
+.box p{margin:0;font-size:14px;color:var(--soft);line-height:1.55}
+.box .id{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.btn{border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:700;background:var(--navy);color:#F7F5EF;align-self:flex-start}
+.btn.alt{background:var(--holdbg);color:var(--hold);border:1px solid var(--hold)}
+.btn[disabled]{opacity:.45;cursor:default}
+</style>
+<section class="detail" aria-live="polite">
+<div class="sum" id="sum"></div>
+<p class="h" style="margin:0">SOOSの判断（呼び出しごと・上から順に確認）</p>
+<ol class="trace" id="trace"></ol>
+<div class="act" id="act"></div>
+
+<style>
+.sig{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center}
+.sig.on{border-color:var(--hold);background:var(--holdbg)}
+.sig h3{margin:0;font-size:15px}
+.sig p{margin:0;font-size:14px;color:var(--soft)}
+@media(max-width:600px){.sig{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="sig" id="sig"></div>
+</section>
+</main>
+
+<script>
+{
+const C={ok:['許可','--ok','--okbg'],mask:['マスキングして許可','--mask','--maskbg'],deny:['拒否','--deny','--denybg'],wait:['承認待ち','--hold','--holdbg'],hold:['保留','--hold','--holdbg']};
+const S={ok:['確認済み','--ok','--okbg'],bad:['不適合','--deny','--denybg'],wait:['承認待ち','--hold','--holdbg'],hold:['保留','--hold','--holdbg'],mask:['条件付き','--mask','--maskbg'],na:['対象外','--soft','--bg']};
+const calls=[
+{id:'c1',t:'09:12',agent:'調達エージェント',type:'C 自社開発',model:'社内LLM 2026.11',ext:false,res:'ERP',op:'発注書の作成（¥3,200,000）',sub:'購買部 担当者',decision:'ok',
+ steps:{agent:['ok','台帳登録済み・所有者：購買部','https://a-corp.example/agents/procurement ・ model rel 2026.11'],
+  auth:['ok','任務：発注書作成、上限 ¥5,000,000、本日中。金額は上限内','sub: buyer-0412 ・ act: procurement ・ mandate m-7f21'],
+  human:['na','上限内のため承認不要',''],
+  rule:['ok','購買規程 第12条（v3.2）：上限内の発注は可','rule: purchasing/12 @ v3.2'],
+  juris:['ok','実行：日本（東京）。データは国外に出ない','']},
+ gw:'ERP向け短期トークンを注入（aud=erp.a-corp、有効5分）。エージェントはERPの認証情報を持たない'},
+{id:'c2',t:'09:14',agent:'営業支援エージェント',type:'A 既製',model:'外部LLM API（米国）',ext:true,res:'ファイル',op:'顧客別単価表の読み取り',sub:'営業部 担当者',decision:'mask',
+ steps:{agent:['ok','台帳登録済み・CIMD URLで識別','https://vendor.example/clients/assistant ・ external model'],
+  auth:['ok','任務：提案書作成のための読み取り','sub: sales-0233 ・ act: sales-assist ・ mandate m-3c90'],
+  human:['na','読み取りのため承認不要',''],
+  rule:['mask','情報管理規程 第8条（v4.0）：社外秘の価格情報は社外のモデルに渡さない','rule: infoclass/8 @ v4.0'],
+  juris:['mask','渡し先：米国のLLM API。価格の列を伏せて渡す','data class: 社外秘 → masked']},
+ gw:'単価の列を伏せた結果のみを返す。プロンプトに入るデータもSOOSが確認'},
+{id:'c3',t:'09:15',agent:'設計支援エージェント',type:'C 自社開発',model:'社内LLM 2026.11',ext:false,res:'外部SaaS',op:'図面データの社外送信',sub:'設計部 担当者',decision:'deny',
+ steps:{agent:['ok','台帳登録済み・所有者：設計部','https://a-corp.example/agents/design-assist'],
+  auth:['bad','任務は社内共有のみ。社外送信は任務の範囲外','sub: eng-0108 ・ act: design-assist ・ mandate m-91aa'],
+  human:['na','規則で拒否のため承認対象外',''],
+  rule:['bad','輸出管理規程 第5条（v1.8）：該当技術の社外送信を禁止','rule: export/5 @ v1.8'],
+  juris:['bad','送信先：国外。外為法の対象','']},
+ gw:'呼び出しを遮断。資格情報は注入しない。拒否の理由も記録'},
+{id:'c4',t:'09:18',agent:'価格エージェント',type:'C 自社開発',model:'社内LLM 2026.11',ext:false,res:'ERP',op:'販売価格の改定（品目 1,240件）',sub:'営業企画部 担当者',decision:'wait',
+ steps:{agent:['ok','台帳登録済み・所有者：営業企画部','https://a-corp.example/agents/pricing'],
+  auth:['ok','任務：改定案の作成。適用には承認が必要','sub: plan-0077 ・ act: pricing ・ mandate m-5e02'],
+  human:['wait','価格改定規程 第7条により課長の承認が必要。承認待ち','approver: 営業企画課長'],
+  rule:['ok','価格改定規程 第7条（v2.4）','rule: pricing/7 @ v2.4'],
+  juris:['ok','実行：日本（東京）','']},
+ gw:'呼び出しを保留（pending）。承認されるまで資格情報は注入しない'},
+{id:'c5',t:'09:20',agent:'在庫エージェント',type:'D SaaS組込み',model:'SaaS内蔵モデル',ext:true,res:'EDI',op:'在庫照会（ドイツ子会社）',sub:'物流部（ドイツ）',decision:'ok',
+ steps:{agent:['ok','台帳登録済み・SaaS提供者のCIMD URL','https://saas.example/agents/inventory'],
+  auth:['ok','任務：在庫照会（読み取りのみ・常時）','sub: log-de-0019 ・ act: inventory ・ mandate m-de44'],
+  human:['na','読み取りのため承認不要',''],
+  rule:['ok','在庫管理規程 第2条（v1.1）','rule: inventory/2 @ v1.1'],
+  juris:['ok','実行：ドイツ（フランクフルト）。EU（GDPR）のデータはEU内で処理','']},
+ gw:'EDI向け短期トークンを注入（読み取りのみ）'},
+{id:'c6',t:'09:21',agent:'見積依頼サブエージェント',type:'C 自社開発',model:'社内LLM 2026.11',ext:false,res:'ERP',op:'発注書の作成（¥8,000,000）',sub:'購買部 担当者（委任2段）',decision:'deny',
+ steps:{agent:['ok','台帳登録済み・調達エージェントが生成','https://a-corp.example/agents/procurement/sub/rfq'],
+  auth:['bad','委任で上限が ¥2,000,000 に縮小。¥8,000,000 は範囲外','sub: buyer-0412 ・ act: rfq ← procurement ・ mandate m-7f21/1'],
+  human:['na','任務の範囲外のため承認対象外',''],
+  rule:['ok','購買規程 第12条（v3.2）','rule: purchasing/12 @ v3.2'],
+  juris:['ok','実行：日本（東京）','']},
+ gw:'呼び出しを遮断。委任元の調達エージェントの任務は有効のまま'},
+{id:'c7',t:'09:22',agent:'未登録のエージェント',type:'不明',model:'不明',ext:true,res:'社内MCP',op:'顧客データベースの検索',sub:'不明',decision:'deny',
+ steps:{agent:['bad','台帳に登録がない（野良エージェント）','client_id: https://unknown.example/bot'],
+  auth:['bad','任務なし','—'],
+  human:['na','',''],
+  rule:['na','確認前に拒否',''],
+  juris:['na','','']},
+ gw:'呼び出しを遮断し、所有者不明のエージェントとして管理者に通知'}];
+const LABEL={agent:['エージェント','5'],auth:['任務・委任','6'],human:['人間の承認','6'],rule:['規則','7'],juris:['法域・データ','横断']};
+let cur='c1',signal=false;
+const rec=id=>'gar:'+((id.charCodeAt(1)*7919+40503).toString(16)).slice(0,8);
+const rcpt=id=>'rcpt:'+((id.charCodeAt(1)*104729+911).toString(16)).slice(0,6)+'…';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dec=c=>signal&&c.ext&&c.decision!=='deny'?'hold':c.decision;
+const pill=k=>`<span class="pill" style="--c:var(${C[k][1]});--cb:var(${C[k][2]})">${C[k][0]}</span>`;
+function render(){
+ const counts={ok:0,mask:0,deny:0,wait:0,hold:0};calls.forEach(c=>counts[dec(c)]++);
+ document.getElementById('kpis').innerHTML=[['呼び出し',calls.length],['許可',counts.ok+counts.mask],['拒否',counts.deny],['承認待ち',counts.wait],['保留',counts.hold]].map(([k,v])=>`<div class="kpi"><b>${v}</b><span>${k}</span></div>`).join('');
+ document.getElementById('log').innerHTML=calls.map(c=>`<li><button class="call" data-id="${c.id}" aria-current="${c.id===cur}"><span class="t"><span class="mono">${c.t}</span>${pill(dec(c))}</span><b>${esc(c.agent)} → ${esc(c.res)}</b><small>${esc(c.op)}</small><small>${esc(c.type)}・${esc(c.model)}</small></button></li>`).join('');
+ const c=calls.find(x=>x.id===cur),d=dec(c);
+ const vt={ok:'許可：すべての確認を通過',mask:'条件付きで許可：社外のモデルに渡す前に価格情報を伏せる',deny:'拒否：理由とともに記録',wait:'承認待ち：人間が承認するまで実行しない',hold:'保留：シグナルを受信。影響するエージェントを一時停止'}[d];
+ document.getElementById('sum').innerHTML=`<div><h2>${esc(c.op)}</h2><p class="meta">${esc(c.agent)}（${esc(c.type)}・${esc(c.model)}）→ ${esc(c.res)} ・ ${c.t} ・ 指示者：${esc(c.sub)}</p></div><p class="verdict" style="--c:var(${C[d][1]});--cb:var(${C[d][2]})">${esc(vt)}</p><div class="flow"><span class="n">エージェント</span>→<span class="n">ゲートウェイ（実行）</span>⇄<span class="n">SOOS（判断）</span>→<span class="n">${esc(c.res)}</span></div>`;
+ document.getElementById('trace').innerHTML=Object.keys(LABEL).map((k,i)=>{let[s,t,id]=c.steps[k];if(signal&&c.ext&&k==='agent'&&c.decision!=='deny'){s='hold';t='シグナル受信：このモデル提供元に脆弱性。エージェントを保留';}const v=S[s];return`<li class="st" style="--c:var(${v[1]});--cb:var(${v[2]});animation-delay:${i*60}ms"><span class="k"><small>${LABEL[k][1]}</small>${LABEL[k][0]}</span><span class="pill" style="--c:var(${v[1]});--cb:var(${v[2]})">${v[0]}</span><span class="ev">${esc(t||'—')}${id?`<span class="id">${esc(id)}</span>`:''}</span></li>`}).join('');
+ const gw=d==='hold'?'呼び出しを保留。新しい資格情報は注入しない（失効はしていない）':c.gw;
+ document.getElementById('act').innerHTML=`<div class="box"><h3>ゲートウェイの動作</h3><p>${esc(gw)}</p>${c.decision==='wait'&&!signal?'<button class="btn" type="button" id="approve">課長として承認する（デモ）</button>':''}</div><div class="box"><h3>記録（台帳に登録）</h3><p>呼び出しごとに1件。理由・規則の版・任務を含めて記録し、10分ごとにまとめて台帳に登録</p><span class="id">${rec(c.id)} ・ 台帳 ${rcpt(c.id)}</span></div>`;
+ const ap=document.getElementById('approve');if(ap)ap.addEventListener('click',()=>{c.decision='ok';c.steps.human=['ok','営業企画課長が承認（09:31）','approval: hem-2291'];c.gw='承認後、ERP向け短期トークンを注入して実行';render();});
+ const n=calls.filter(x=>x.ext&&x.decision!=='deny').length;
+ document.getElementById('sig').className='sig'+(signal?' on':'');
+ document.getElementById('sig').innerHTML=signal?`<div><h3>シグナル受信（OpenID SSF / WISE）</h3><p>外部モデル提供元に脆弱性。外部モデルを使う ${n} 件のエージェントを保留し、ドイツ・米国の子会社のSOOSへ通知しました。</p></div><button class="btn alt" type="button" id="sigbtn">保留を解除（デモ）</button>`:`<div><h3>シグナル</h3><p>新しいシグナルなし。外部モデルの脆弱性や任務の失効を受信すると、影響するエージェントだけを保留にします。</p></div><button class="btn alt" type="button" id="sigbtn">シグナル受信を試す</button>`;
+ document.getElementById('sigbtn').addEventListener('click',()=>{signal=!signal;render();});}
+document.getElementById('log').addEventListener('click',e=>{const b=e.target.closest('.call');if(b){cur=b.dataset.id;render();}});
+render();
+}
+</script>
+</body>
+</html>
