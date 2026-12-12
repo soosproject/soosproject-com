@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フレームワーク — Sovereign Object OS Project</title>
+<meta name="description" content="エージェンティックAIのためのベンダー中立なフレームワーク：トラストチェーン、監査、クロスドメインのエージェント停止、脆弱性サプライチェーン、Rules as Code、説明責任を負う人間の証明。">
+<meta property="og:title" content="フレームワーク — Sovereign Object OS Project">
+<meta property="og:description" content="エージェンティックAIのためのベンダー中立なフレームワーク：トラストチェーン、監査、クロスドメインのエージェント停止、脆弱性サプライチェーン、Rules as Code、説明責任を負う人間の証明。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#3451b2;--brand-dark:#2a3f8f;--brand-soft:#eef1fb;--bg:#fff;--surface:#f6f6f7;--border:#e2e2e5;--text:#1b1b1f;--muted:#5f5f6b;--dim:#8a8a96;
+--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{font-size:16px;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--brand)}
+nav{border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+.nav-brand{font-weight:600;font-size:15px;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+main{flex:1;max-width:960px;margin:0 auto;padding:64px 24px 80px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:20px;max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin-bottom:32px}
+p{color:var(--muted);margin-bottom:14px}
+p strong{color:var(--text)}
+section{margin-top:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.alt{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.alt:hover{border-color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--brand)}
+.card .body{font-size:14px;color:var(--muted);line-height:1.65}
+.card .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--brand)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.event-card{background:var(--brand-soft);border-color:#d5dcf4}
+.analogy{background:var(--brand-soft);border-radius:12px;padding:20px 24px;max-width:640px;margin-top:40px}
+.analogy-eq{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brand);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.analogy-eq .sep{color:var(--dim)}
+.analogy-prose{font-size:15px;color:var(--text)}
+.details{border-top:1px solid var(--border);margin:24px 0}
+.row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.row dt{color:var(--dim);font-weight:600}
+.row dd{color:var(--text)}
+ul.sessions{list-style:none;display:grid;gap:10px;margin:16px 0 8px}
+ul.sessions li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:15px}
+ul.sessions li span{display:block;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--dim);font-style:italic}
+hr{border:0;border-top:1px solid var(--border);margin:56px 0}
+.form-row{display:flex;max-width:460px;border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.form-row input{flex:1;border:0;padding:0 18px;min-height:44px;font:inherit;font-size:14px;outline:none}
+.form-row button{border:0;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 20px;cursor:pointer}
+.form-row button:hover{background:var(--brand-dark)}
+.form-caption{font-size:12px;color:var(--dim);margin-top:8px}
+.form-msg{display:none;font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+footer .links{display:flex;gap:20px}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+</style>
+<style>
+.fw{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px 26px;margin-top:18px}
+.fw h3{font-size:19px;margin:6px 0 10px}
+.fw .q{font-size:15px;color:var(--text);font-style:italic;margin-bottom:10px}
+.fw p{font-size:14.5px;margin-bottom:10px}
+.fw .meta{display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14px;border-top:1px solid var(--border);padding-top:12px;margin-top:6px}
+.fw .meta dt{color:var(--dim);font-weight:600}
+.fw .meta dd{color:var(--text)}
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 10px}
+.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.principles div{border-left:3px solid var(--brand);padding:4px 0 4px 14px;font-size:14.5px;color:var(--muted)}
+.principles strong{display:block;color:var(--text);margin-bottom:2px}
+table.layers{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}
+table.layers th,table.layers td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+table.layers th{color:var(--dim);font-weight:600}
+@media (max-width:760px){.principles{grid-template-columns:1fr}.fw .meta{grid-template-columns:1fr}}
+</style>
+<style>body{font-family:"Inter","Noto Sans JP",system-ui,sans-serif}</style>
+</head>
+<body>
+<nav><a class="nav-brand" href="/ja/">Sovereign Object OS Project</a><div class="nav-links"><a href="/ja/frameworks/" aria-current="page">フレームワーク</a><a href="https://soosproject.ai/early-adopter">早期導入プログラム</a><a href="https://soosproject.ai/drafts" class="hide-sm">ドラフト</a><a href="/ja/">日本語トップ</a><a href="/">English</a></div></nav>
+<main>
+<section style="margin-top:0">
+<div class="eyebrow">Frameworks</div>
+<h1>エージェンティックAIのための、<br>ベンダー中立なフレームワーク</h1>
+<p class="lead">一社だけでは解決できない課題ごとに、既存のオープンなプロトコルをどう組み合わせるかを示したものです。実装するすべての人のために書かれ、オープンな標準化の場で検討されています。</p>
+</section>
+
+<section style="margin-top:40px" id="neutrality">
+<div class="eyebrow">中立性について</div>
+<h2>フレームワークは、実装する人たちのもの</h2>
+<p style="max-width:760px">フレームワークは、競合する企業同士が共に採用できて初めて意味を持ちます。そのため、誰が提案したものであっても、次のルールに従います。</p>
+<div class="principles">
+<div><strong>製品を含めない</strong>本文には企業名も製品名も記載しません（SOOS も含む）。実装に SOOS は必要ありません。</div>
+<div><strong>再定義せず、参照する</strong>IETF や OpenID Foundation などの既存プロトコルはそのまま参照します。本当に欠けている部分がない限り、新しいプロトコルは定義しません。</div>
+<div><strong>オープンな場とルール</strong>それぞれ公開の標準化の場で、その場の知的財産ルール（IETF Note Well、OpenID Foundation IPR ポリシー）に従って検討します。採択後の文書は、その場の管理下に置かれます。</div>
+<div><strong>共著者を歓迎</strong>多くのフレームワークで共著者や実装者を募集しています。貢献は標準化の場に対して行われ、MyAuberge K.K. に対してではありません。</div>
+</div>
+<h3 style="margin-top:32px">SOOS の位置づけ</h3>
+<table class="layers">
+<tr><th>層</th><th>内容</th><th>置き場所</th></tr>
+<tr><td><strong>フレームワーク</strong></td><td>このページにある、中立で公開された文書</td><td>IETF、OpenID Foundation、IRTF</td></tr>
+<tr><td><strong>バインディング</strong></td><td>特定のシステムがフレームワークをどう実装するか。実装者ごとに作成</td><td>各実装とともに</td></tr>
+<tr><td><strong>製品</strong></td><td>フレームワークを実装したシステム。SOOS はその一つで、他の実装も歓迎します</td><td>各ベンダー、オープンソース・プロジェクト</td></tr>
+</table>
+<p class="note" style="margin-top:14px">このページは便宜上 SOOS プロジェクトが掲載しています。ここに掲載していることは、いずれかの標準化団体や共著者が SOOS を支持していることを意味しません。</p>
+</section>
+
+<section style="margin-top:56px">
+<div class="eyebrow">フレームワーク一覧</div>
+<h2>6つの課題と、6つのフレームワーク</h2>
+<article class="fw" id="s2a">
+<span class="badge">IETF -00</span>
+<h3>Silicon-to-Action トラストチェーン（S2A）</h3>
+<p class="q">エージェントの行動を、それが動いたハードウェアと、動いた国・地域の法域まで遡って検証するには？</p>
+<p>シリコンから行動までを8つの層（Silicon、Place、Platform、Kernel、Agent、Authority、Rule、Action）で整理し、層をまたぐ Ledger・Signals・Jurisdiction と、層ごとの証拠グレードを定めます。各プレイヤーが自分の位置と、出すべき証拠を把握できる全体図です。プロトコルは参照のみで、新たに定義しません。</p>
+<dl class="meta"><dt>検討の場</dt><dd>IETF（個人提出・Informational）、OpenID Shared Signals WG</dd><dt>リンク</dt><dd><a href="https://datatracker.ietf.org/doc/draft-sato-s2a-trust-chain/">draft-sato-s2a-trust-chain-00</a></dd></dl>
+</article>
+<article class="fw" id="refarch">
+<span class="badge">IETF -03</span>
+<h3>AI監査リファレンス・アーキテクチャ</h3>
+<p class="q">エージェントが行動したとき、その場にいなかった第三者が、エージェント自身の申告に頼らずに何が起きたかを確かめるには？</p>
+<p>既存の公開標準だけで今日から実装できる、事後的なアカウンタビリティのアーキテクチャ。意図・権限・行動を改ざん検知可能な形で記録し、外部の監査人や規制当局が検証できるようにします。</p>
+<dl class="meta"><dt>検討の場</dt><dd>IETF（個人提出。AUDIT の検討へのインプット）</dd><dt>リンク</dt><dd><a href="https://datatracker.ietf.org/doc/draft-sato-agent-accountability-refarch/">draft-sato-agent-accountability-refarch-03</a> · <a href="https://github.com/TomSatoGH/agent-audit-refarch">GitHub</a> · <a href="https://soosproject.ai/audit">Overview</a></dd></dl>
+</article>
+<article class="fw" id="suspension">
+<span class="badge">pre-00</span>
+<h3>クロスドメイン・エージェント停止・失効フレームワーク（エージェント・キルスイッチ）</h3>
+<p class="q">エージェントを止める必要が生じたとき、そのエージェントが関わるすべての組織が、それを知り、対応し、対応したことを証明するには？</p>
+<p>OpenID Shared Signals Framework を使い、信頼ドメインをまたいでエージェントを停止・失効させるフレームワーク。受信側がアクセスを閉じたことの証拠も扱います。モデル開発者、クラウド、企業のいずれでも任意に実装できます。</p>
+<dl class="meta"><dt>検討の場</dt><dd>OpenID Foundation Shared Signals WG</dd><dt>リンク</dt><dd><a href="https://github.com/TomSatoGH/agent-suspension-framework">GitHub</a> · <a href="https://github.com/soosproject/MLE">Mandate Lifecycle Events profile</a></dd></dl>
+</article>
+<article class="fw" id="vscf">
+<span class="badge">提案中</span>
+<h3>脆弱性サプライチェーン・フレームワーク（VSCF）</h3>
+<p class="q">部品の脆弱性情報を、作り手から対応すべき運用者まで、証拠とともに確実に届けるには？</p>
+<p>ネットワーク運用者のための運用プラクティス。Declare・Anchor・Verify・Discover・Signal・Respond の6段階で、透明性ログ、リモート・アテステーション、CVE/CSAF/VEX、共有シグナルといった既存技術を「アーティファクトの同一性」を軸に組み合わせます。新しいプロトコルは定義しません。</p>
+<dl class="meta"><dt>検討の場</dt><dd>IETF OPSEC（提案中。個人ドラフトを準備中、共著者を募集）</dd><dt>リンク</dt><dd>準備中</dd></dl>
+</article>
+<article class="fw" id="rac">
+<span class="badge">研究段階</span>
+<h3>Rules as Code（AIエージェントのためのルールのコード化）</h3>
+<p class="q">法令から社内規程まで、あらゆるルールをエージェントが発見・評価し、遵守したことを後から証明できるようにするには？</p>
+<p>機械可読なルールの相互運用性（公開・発見・評価・遵守の証明）を扱います。法の作成や解釈は行いません。それはルールを定める主体の役割です。</p>
+<dl class="meta"><dt>検討の場</dt><dd>IETF 127 でサイドミーティングを開催。IRTF 研究グループの提案を準備中</dd><dt>リンク</dt><dd>準備中</dd></dl>
+</article>
+<article class="fw" id="pah">
+<span class="badge">問題提起</span>
+<h3>Proof of Accountable Human（説明責任を負う人間の証明）</h3>
+<p class="q">人間がいるかどうかではなく、どの人間が、どの委任の連鎖で、どの範囲までその行動を許可したのか？</p>
+<p>一意性・生存性・作成者性・説明責任を切り分け、プライバシー要件とともに整理する問題提起文書。グローバルなIDに頼らず、エージェントの行動を説明責任を負う人間に結び付けることを目指します。</p>
+<dl class="meta"><dt>検討の場</dt><dd>提出先を検討中</dd><dt>リンク</dt><dd>準備中</dd></dl>
+</article>
+<h3 style="margin-top:32px">関連文書</h3>
+<ul style="margin:10px 0 0 20px;color:var(--muted);font-size:14.5px"><li><a href="https://datatracker.ietf.org/doc/draft-mih-sato-agent-accountability-composition/">エージェント・アカウンタビリティ・コンポジション（CAN / WHO / WHAT / AUDIT）</a> — 共著のIETFドラフト。アカウンタビリティの各層を組み合わせる</li></ul>
+</section>
+
+<section>
+<h2>参加するには</h2>
+<p style="max-width:760px">共著・実装・レビューへの参加は、各フレームワークの検討の場でご参加いただくか、編集者（<a href="mailto:tomsato@myauberge.jp">tomsato@myauberge.jp</a>）までご連絡ください。実際に動く実装の上で開発したい方は、<a href="https://soosproject.ai/early-adopter">SOOS 早期導入プログラム</a>をご覧ください。</p>
+<div class="btns"><a class="btn" href="mailto:tomsato@myauberge.jp">編集者に連絡する</a><a class="btn alt" href="/frameworks/">English</a></div>
+</section>
+<p class="note" style="margin-top:40px">2026年12月12日更新。各文書の本文は英語です。</p>
+</main>
+<footer>
+<div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/frameworks/">Frameworks</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
+</footer>
+</body>
+</html>

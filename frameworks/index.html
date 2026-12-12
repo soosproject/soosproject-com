@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frameworks — Sovereign Object OS Project</title>
+<meta name="description" content="Vendor-neutral frameworks for agentic AI: trust chain, audit, cross-domain agent suspension, vulnerability supply chain, rules as code and proof of accountable human.">
+<meta property="og:title" content="Frameworks — Sovereign Object OS Project">
+<meta property="og:description" content="Vendor-neutral frameworks for agentic AI: trust chain, audit, cross-domain agent suspension, vulnerability supply chain, rules as code and proof of accountable human.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#3451b2;--brand-dark:#2a3f8f;--brand-soft:#eef1fb;--bg:#fff;--surface:#f6f6f7;--border:#e2e2e5;--text:#1b1b1f;--muted:#5f5f6b;--dim:#8a8a96;
+--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{font-size:16px;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--brand)}
+nav{border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+.nav-brand{font-weight:600;font-size:15px;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+main{flex:1;max-width:960px;margin:0 auto;padding:64px 24px 80px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:20px;max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin-bottom:32px}
+p{color:var(--muted);margin-bottom:14px}
+p strong{color:var(--text)}
+section{margin-top:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.alt{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.alt:hover{border-color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--brand)}
+.card .body{font-size:14px;color:var(--muted);line-height:1.65}
+.card .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--brand)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.event-card{background:var(--brand-soft);border-color:#d5dcf4}
+.analogy{background:var(--brand-soft);border-radius:12px;padding:20px 24px;max-width:640px;margin-top:40px}
+.analogy-eq{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brand);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.analogy-eq .sep{color:var(--dim)}
+.analogy-prose{font-size:15px;color:var(--text)}
+.details{border-top:1px solid var(--border);margin:24px 0}
+.row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.row dt{color:var(--dim);font-weight:600}
+.row dd{color:var(--text)}
+ul.sessions{list-style:none;display:grid;gap:10px;margin:16px 0 8px}
+ul.sessions li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:15px}
+ul.sessions li span{display:block;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--dim);font-style:italic}
+hr{border:0;border-top:1px solid var(--border);margin:56px 0}
+.form-row{display:flex;max-width:460px;border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.form-row input{flex:1;border:0;padding:0 18px;min-height:44px;font:inherit;font-size:14px;outline:none}
+.form-row button{border:0;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 20px;cursor:pointer}
+.form-row button:hover{background:var(--brand-dark)}
+.form-caption{font-size:12px;color:var(--dim);margin-top:8px}
+.form-msg{display:none;font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+footer .links{display:flex;gap:20px}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+</style>
+<style>
+.fw{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px 26px;margin-top:18px}
+.fw h3{font-size:19px;margin:6px 0 10px}
+.fw .q{font-size:15px;color:var(--text);font-style:italic;margin-bottom:10px}
+.fw p{font-size:14.5px;margin-bottom:10px}
+.fw .meta{display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14px;border-top:1px solid var(--border);padding-top:12px;margin-top:6px}
+.fw .meta dt{color:var(--dim);font-weight:600}
+.fw .meta dd{color:var(--text)}
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 10px}
+.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.principles div{border-left:3px solid var(--brand);padding:4px 0 4px 14px;font-size:14.5px;color:var(--muted)}
+.principles strong{display:block;color:var(--text);margin-bottom:2px}
+table.layers{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}
+table.layers th,table.layers td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+table.layers th{color:var(--dim);font-weight:600}
+@media (max-width:760px){.principles{grid-template-columns:1fr}.fw .meta{grid-template-columns:1fr}}
+</style>
+
+</head>
+<body>
+<nav><a class="nav-brand" href="/">Sovereign Object OS Project</a><div class="nav-links"><a href="/frameworks/" aria-current="page">Frameworks</a><a href="https://soosproject.ai/early-adopter">Early Adopters</a><a href="https://soosproject.ai/drafts" class="hide-sm">Drafts</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject" class="hide-sm">GitHub</a></div></nav>
+<main>
+<section style="margin-top:0">
+<div class="eyebrow">Frameworks</div>
+<h1>Vendor-neutral frameworks for agentic AI</h1>
+<p class="lead">Each framework describes how existing open protocols fit together to solve one problem that no single company can solve alone. They are written for everyone who has to implement them, and they are developed in open standards venues.</p>
+</section>
+
+<section style="margin-top:40px" id="neutrality">
+<div class="eyebrow">Why neutral</div>
+<h2>Frameworks belong to the people who implement them</h2>
+<p style="max-width:760px">A framework is only useful if competitors can all adopt it. So these frameworks follow the same rules, whoever proposes them.</p>
+<div class="principles">
+<div><strong>No product inside</strong>The texts name no company and no product, SOOS included, and none requires SOOS to implement.</div>
+<div><strong>Reference, don't redefine</strong>Existing protocols from the IETF, OpenID Foundation and others are referenced as they are. A framework defines no new protocol unless there is a real gap.</div>
+<div><strong>Open venues, open rules</strong>Each is developed in a public standards venue under that venue's IPR rules (IETF Note Well, OpenID Foundation IPR policy). Once a venue adopts a document, the venue controls it.</div>
+<div><strong>Co-authors welcome</strong>Several frameworks are looking for co-authors and implementers. Contributions are made in the venue, not to MyAuberge K.K.</div>
+</div>
+<h3 style="margin-top:32px">Where SOOS fits</h3>
+<table class="layers">
+<tr><th>Layer</th><th>What it is</th><th>Where it lives</th></tr>
+<tr><td><strong>Framework</strong></td><td>The neutral, public document on this page</td><td>IETF, OpenID Foundation, IRTF</td></tr>
+<tr><td><strong>Binding</strong></td><td>How one particular system implements a framework. Every implementer writes its own</td><td>With each implementation</td></tr>
+<tr><td><strong>Product</strong></td><td>A system that implements it. SOOS is one; others are welcome</td><td>Vendors, open source projects</td></tr>
+</table>
+<p class="note" style="margin-top:14px">This page is hosted by the SOOS project for convenience. Listing a framework here does not mean that any standards body or co-author endorses SOOS.</p>
+</section>
+
+<section style="margin-top:56px">
+<div class="eyebrow">The frameworks</div>
+<h2>Six problems, six frameworks</h2>
+<article class="fw" id="s2a">
+<span class="badge">IETF -00</span>
+<h3>Silicon-to-Action Trust Chain (S2A)</h3>
+<p class="q">How can anyone verify an agent&#x27;s action all the way down to the hardware it ran on, and the jurisdiction it ran in?</p>
+<p>An eight-layer map from silicon to action (Silicon, Place, Platform, Kernel, Agent, Authority, Rule, Action), with cross-cutting Ledger, Signals and Jurisdiction, and evidence grades for each layer. It shows each player where it fits and what evidence it must produce. Protocols are referenced, not defined.</p>
+<dl class="meta"><dt>Venue</dt><dd>IETF (individual Informational draft); OpenID Shared Signals WG</dd><dt>Links</dt><dd><a href="https://datatracker.ietf.org/doc/draft-sato-s2a-trust-chain/">draft-sato-s2a-trust-chain-00</a></dd></dl>
+</article>
+<article class="fw" id="refarch">
+<span class="badge">IETF -03</span>
+<h3>AI Audit Reference Architecture</h3>
+<p class="q">When an agent acts, how does someone who wasn&#x27;t there establish what actually happened, without trusting the agent&#x27;s own account?</p>
+<p>A post-hoc accountability architecture that can be implemented today with published standards: tamper-evident records of intent, authority and action that an outside auditor or regulator can verify.</p>
+<dl class="meta"><dt>Venue</dt><dd>IETF (individual draft, input to the proposed AUDIT work)</dd><dt>Links</dt><dd><a href="https://datatracker.ietf.org/doc/draft-sato-agent-accountability-refarch/">draft-sato-agent-accountability-refarch-03</a> · <a href="https://github.com/TomSatoGH/agent-audit-refarch">GitHub</a> · <a href="https://soosproject.ai/audit">Overview</a></dd></dl>
+</article>
+<article class="fw" id="suspension">
+<span class="badge">pre-00</span>
+<h3>Cross-Domain Agent Suspension and Revocation (agent kill switch)</h3>
+<p class="q">When an agent must be stopped, how does every organization it is acting in learn about it, act on it, and prove that it did?</p>
+<p>A framework for suspending and revoking agents across trust domains using the OpenID Shared Signals Framework, with evidence that the receiving domain has closed the agent&#x27;s access. Voluntary and implementable by any model developer, cloud or enterprise.</p>
+<dl class="meta"><dt>Venue</dt><dd>OpenID Foundation, Shared Signals WG</dd><dt>Links</dt><dd><a href="https://github.com/TomSatoGH/agent-suspension-framework">GitHub</a> · <a href="https://github.com/soosproject/MLE">Mandate Lifecycle Events profile</a></dd></dl>
+</article>
+<article class="fw" id="vscf">
+<span class="badge">Proposed</span>
+<h3>Vulnerability Supply Chain Framework (VSCF)</h3>
+<p class="q">How does a vulnerability in a component travel, with evidence, from the people who build it to the operators who must act on it?</p>
+<p>An operational practice for network operators in six stages: Declare, Anchor, Verify, Discover, Signal, Respond. It composes existing work (transparency logs, remote attestation, CVE/CSAF/VEX and shared signals) around artifact identity, and defines no new protocol.</p>
+<dl class="meta"><dt>Venue</dt><dd>IETF OPSEC (proposed; individual draft in planning, co-authors welcome)</dd><dt>Links</dt><dd>In preparation</dd></dl>
+</article>
+<article class="fw" id="rac">
+<span class="badge">Research</span>
+<h3>Rules as Code for AI Agents</h3>
+<p class="q">How can rules of any origin be published, discovered and evaluated by agents, and compliance be proved afterwards?</p>
+<p>Interoperability for machine-readable rules: publication, discovery, evaluation and proof of compliance. It does not write or interpret law; that remains the job of rule-makers.</p>
+<dl class="meta"><dt>Venue</dt><dd>IETF 127 side meeting held; IRTF research group proposal in preparation</dd><dt>Links</dt><dd>In preparation</dd></dl>
+</article>
+<article class="fw" id="pah">
+<span class="badge">Problem statement</span>
+<h3>Proof of Accountable Human</h3>
+<p class="q">Not just whether a human is present, but which human authorized an action, through which delegation chain, and within what limits?</p>
+<p>A problem statement separating uniqueness, liveness, authorship and accountability, with privacy requirements, so that agent actions can be tied to an accountable human without a global identity.</p>
+<dl class="meta"><dt>Venue</dt><dd>Venue under discussion</dd><dt>Links</dt><dd>In preparation</dd></dl>
+</article>
+<h3 style="margin-top:32px">Related</h3>
+<ul style="margin:10px 0 0 20px;color:var(--muted);font-size:14.5px"><li><a href="https://datatracker.ietf.org/doc/draft-mih-sato-agent-accountability-composition/">Agent Accountability Composition (CAN / WHO / WHAT / AUDIT)</a> — Co-authored IETF draft composing accountability layers</li></ul>
+</section>
+
+<section>
+<h2>Get involved</h2>
+<p style="max-width:760px">To co-author, implement or review a framework, join the discussion in its venue or contact the editor at <a href="mailto:tomsato@myauberge.jp">tomsato@myauberge.jp</a>. If you want to build on a working implementation, see the <a href="https://soosproject.ai/early-adopter">SOOS Early Adopter Program</a>.</p>
+<div class="btns"><a class="btn" href="mailto:tomsato@myauberge.jp">Contact the editor</a><a class="btn alt" href="/ja/frameworks/">日本語</a></div>
+</section>
+<p class="note" style="margin-top:40px">Last updated 12 December 2026.</p>
+</main>
+<footer>
+<div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/frameworks/">Frameworks</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
+</footer>
+</body>
+</html>
