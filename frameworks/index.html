@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frameworks — Sovereign Object OS Project</title>
-<meta name="description" content="Vendor-neutral frameworks for agentic AI: trust chain, audit, cross-domain agent suspension, vulnerability supply chain, rules as code and proof of accountable human.">
+<meta name="description" content="Vendor-neutral frameworks for agentic AI: trust chain, audit, cross-domain agent suspension, vulnerability supply chain, rules as code, proof of accountable human and agent liveness.">
 <meta property="og:title" content="Frameworks — Sovereign Object OS Project">
-<meta property="og:description" content="Vendor-neutral frameworks for agentic AI: trust chain, audit, cross-domain agent suspension, vulnerability supply chain, rules as code and proof of accountable human.">
+<meta property="og:description" content="Vendor-neutral frameworks for agentic AI: trust chain, audit, cross-domain agent suspension, vulnerability supply chain, rules as code, proof of accountable human and agent liveness.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -117,7 +117,7 @@ table.layers th{color:var(--dim);font-weight:600}
 
 <section style="margin-top:56px">
 <div class="eyebrow">The frameworks</div>
-<h2>Six problems, six frameworks</h2>
+<h2>Seven problems, seven frameworks</h2>
 <article class="fw" id="s2a">
 <span class="badge">IETF -00</span>
 <h3>Silicon-to-Action Trust Chain (S2A)</h3>
@@ -159,6 +159,13 @@ table.layers th{color:var(--dim);font-weight:600}
 <p class="q">Not just whether a human is present, but which human authorized an action, through which delegation chain, and within what limits?</p>
 <p>A problem statement separating uniqueness, liveness, authorship and accountability, with privacy requirements, so that agent actions can be tied to an accountable human without a global identity.</p>
 <dl class="meta"><dt>Venue</dt><dd>Venue under discussion</dd><dt>Links</dt><dd>In preparation</dd></dl>
+</article>
+<article class="fw" id="liveness">
+<span class="badge">Problem statement</span>
+<h3>Agent Liveness</h3>
+<p class="q">Is my agent still alive and working, and can anyone verify that without trusting the agent&#x27;s own word?</p>
+<p>A problem statement for signed heartbeats that let a principal, a gateway or another organization confirm an agent instance is running and healthy. Operational health (stalled, looping, gone) is kept separate from acting outside a mandate, which is a different signal.</p>
+<dl class="meta"><dt>Venue</dt><dd>Venue open; implementer questions raised in the OpenID Shared Signals WG</dd><dt>Links</dt><dd><a href="https://github.com/TomSatoGH/agent-liveness">GitHub</a></dd></dl>
 </article>
 <h3 style="margin-top:32px">Related</h3>
 <ul style="margin:10px 0 0 20px;color:var(--muted);font-size:14.5px"><li><a href="https://datatracker.ietf.org/doc/draft-mih-sato-agent-accountability-composition/">Agent Accountability Composition (CAN / WHO / WHAT / AUDIT)</a> — Co-authored IETF draft composing accountability layers</li></ul>

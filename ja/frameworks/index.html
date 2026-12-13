@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>フレームワーク — Sovereign Object OS Project</title>
-<meta name="description" content="エージェンティックAIのためのベンダー中立なフレームワーク：トラストチェーン、監査、クロスドメインのエージェント停止、脆弱性サプライチェーン、Rules as Code、説明責任を負う人間の証明。">
+<meta name="description" content="エージェンティックAIのためのベンダー中立なフレームワーク：トラストチェーン、監査、クロスドメインのエージェント停止、脆弱性サプライチェーン、Rules as Code、説明責任を負う人間の証明、エージェントの生存確認。">
 <meta property="og:title" content="フレームワーク — Sovereign Object OS Project">
-<meta property="og:description" content="エージェンティックAIのためのベンダー中立なフレームワーク：トラストチェーン、監査、クロスドメインのエージェント停止、脆弱性サプライチェーン、Rules as Code、説明責任を負う人間の証明。">
+<meta property="og:description" content="エージェンティックAIのためのベンダー中立なフレームワーク：トラストチェーン、監査、クロスドメインのエージェント停止、脆弱性サプライチェーン、Rules as Code、説明責任を負う人間の証明、エージェントの生存確認。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -117,7 +117,7 @@ table.layers th{color:var(--dim);font-weight:600}
 
 <section style="margin-top:56px">
 <div class="eyebrow">フレームワーク一覧</div>
-<h2>6つの課題と、6つのフレームワーク</h2>
+<h2>7つの課題と、7つのフレームワーク</h2>
 <article class="fw" id="s2a">
 <span class="badge">IETF -00</span>
 <h3>Silicon-to-Action トラストチェーン（S2A）</h3>
@@ -159,6 +159,13 @@ table.layers th{color:var(--dim);font-weight:600}
 <p class="q">人間がいるかどうかではなく、どの人間が、どの委任の連鎖で、どの範囲までその行動を許可したのか？</p>
 <p>一意性・生存性・作成者性・説明責任を切り分け、プライバシー要件とともに整理する問題提起文書。グローバルなIDに頼らず、エージェントの行動を説明責任を負う人間に結び付けることを目指します。</p>
 <dl class="meta"><dt>検討の場</dt><dd>提出先を検討中</dd><dt>リンク</dt><dd>準備中</dd></dl>
+</article>
+<article class="fw" id="liveness">
+<span class="badge">問題提起</span>
+<h3>エージェント・ライブネス（生存確認）</h3>
+<p class="q">自分のエージェントは今も生きて動いているのか。それを、エージェント自身の申告に頼らずに確かめるには？</p>
+<p>署名付きハートビートにより、委任者・ゲートウェイ・他の組織が、エージェントのインスタンスが稼働し健全であることを確認できるようにするための問題提起。稼働上の健全性（停止・ループ・消失）は、マンデート外の行動とは別の信号として扱います。</p>
+<dl class="meta"><dt>検討の場</dt><dd>提出先は検討中。実装上の論点を OpenID Shared Signals WG に提起済み</dd><dt>リンク</dt><dd><a href="https://github.com/TomSatoGH/agent-liveness">GitHub</a></dd></dl>
 </article>
 <h3 style="margin-top:32px">関連文書</h3>
 <ul style="margin:10px 0 0 20px;color:var(--muted);font-size:14.5px"><li><a href="https://datatracker.ietf.org/doc/draft-mih-sato-agent-accountability-composition/">エージェント・アカウンタビリティ・コンポジション（CAN / WHO / WHAT / AUDIT）</a> — 共著のIETFドラフト。アカウンタビリティの各層を組み合わせる</li></ul>
