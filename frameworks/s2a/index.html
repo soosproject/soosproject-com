@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silicon-to-Action Trust Chain (S2A) — Sovereign Object OS Project</title>
+<meta name="description" content="A vendor-neutral framework that links the chip an AI agent runs on to each action it takes: eight layers, the joins between them, a verification walk and evidence grades.">
+<meta property="og:title" content="Silicon-to-Action Trust Chain (S2A)">
+<meta property="og:description" content="A vendor-neutral framework that links the chip an AI agent runs on to each action it takes: eight layers, the joins between them, a verification walk and evidence grades.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#3451b2;--brand-dark:#2a3f8f;--brand-soft:#eef1fb;--bg:#fff;--surface:#f6f6f7;--border:#e2e2e5;--text:#1b1b1f;--muted:#5f5f6b;--dim:#8a8a96;
+--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{font-size:16px;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--brand)}
+nav{border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+.nav-brand{font-weight:600;font-size:15px;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+main{flex:1;max-width:960px;margin:0 auto;padding:64px 24px 80px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:20px;max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin-bottom:32px}
+p{color:var(--muted);margin-bottom:14px}
+p strong{color:var(--text)}
+section{margin-top:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.alt{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.alt:hover{border-color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--brand)}
+.card .body{font-size:14px;color:var(--muted);line-height:1.65}
+.card .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--brand)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.event-card{background:var(--brand-soft);border-color:#d5dcf4}
+.analogy{background:var(--brand-soft);border-radius:12px;padding:20px 24px;max-width:640px;margin-top:40px}
+.analogy-eq{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brand);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.analogy-eq .sep{color:var(--dim)}
+.analogy-prose{font-size:15px;color:var(--text)}
+.details{border-top:1px solid var(--border);margin:24px 0}
+.row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.row dt{color:var(--dim);font-weight:600}
+.row dd{color:var(--text)}
+ul.sessions{list-style:none;display:grid;gap:10px;margin:16px 0 8px}
+ul.sessions li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:15px}
+ul.sessions li span{display:block;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--dim);font-style:italic}
+hr{border:0;border-top:1px solid var(--border);margin:56px 0}
+.form-row{display:flex;max-width:460px;border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.form-row input{flex:1;border:0;padding:0 18px;min-height:44px;font:inherit;font-size:14px;outline:none}
+.form-row button{border:0;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 20px;cursor:pointer}
+.form-row button:hover{background:var(--brand-dark)}
+.form-caption{font-size:12px;color:var(--dim);margin-top:8px}
+.form-msg{display:none;font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+footer .links{display:flex;gap:20px}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+</style>
+<style>
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 10px}
+table.layers{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}
+table.layers th,table.layers td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+table.layers th{color:var(--dim);font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--dim);margin:22px 0 0}
+.hero-meta span strong{color:var(--text);font-weight:600}
+blockquote.chain{border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 12px 12px 0;padding:18px 22px;font-size:17px;line-height:1.6;color:var(--text);max-width:760px;margin:18px 0}
+ul.plain{margin:10px 0 0 20px;color:var(--muted);font-size:15px;display:grid;gap:6px;max-width:760px}
+ul.plain strong{color:var(--text)}
+.stack{display:grid;grid-template-columns:1fr 64px 64px 64px;gap:10px;margin-top:24px;max-width:860px}
+.stack .layers{display:grid;gap:6px}
+.lay{display:grid;grid-template-columns:34px 130px 1fr;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:14px}
+.lay .n{font-family:var(--mono);color:var(--brand);font-weight:500}
+.lay .name{font-weight:600;color:var(--text)}
+.lay .ask{color:var(--muted)}
+.lay.g-claim{background:#fff}
+.lay.g-record{background:var(--brand-soft);border-color:#d5dcf4}
+.cross{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;font-size:14px;letter-spacing:.04em}
+.cross.c2{background:#5a6fc4}.cross.c3{background:#8090d4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border);vertical-align:-1px;margin-right:6px}
+ol.walk{counter-reset:w;list-style:none;display:grid;gap:8px;margin-top:16px;max-width:760px}
+ol.walk li{counter-increment:w;display:grid;grid-template-columns:30px 110px 1fr;gap:10px;font-size:15px;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--border)}
+ol.walk li::before{content:counter(w);font-family:var(--mono);color:var(--brand)}
+ol.walk li b{color:var(--text)}
+.grades td:first-child{font-family:var(--mono);font-weight:500;color:var(--brand);white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.rule{border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.rule h3{font-size:16px}
+.rule p{font-size:14.5px;margin:6px 0 0}
+.rule .badge{margin-bottom:8px}
+.player{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.player h3{font-size:16px}
+.player p{font-size:14px;margin:6px 0 0}
+.player .gets,.player .asks{font-size:14px;color:var(--muted);margin-top:8px}
+.player .gets b,.player .asks b{color:var(--text);font-weight:600}
+.player.wide{grid-column:1/-1;background:var(--brand-soft);border-color:#d5dcf4}
+.player.wide h3{font-size:18px}
+.player.wide ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.player.wide ul b{color:var(--text)}
+table.status td:nth-child(3){white-space:nowrap}
+.st{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;padding:2px 8px}
+.st.prod{background:#e5f4e4;color:#24663a}.st.draft{background:#f9eeda;color:#8a5a00}.st.gap{background:#fbebeb;color:#9b2c2c}
+@media (max-width:760px){.stack{grid-template-columns:1fr 40px 40px 40px}.lay{grid-template-columns:26px 1fr}.lay .ask{grid-column:2}.rules{grid-template-columns:1fr}ol.walk li{grid-template-columns:24px 1fr}ol.walk li span{grid-column:2}}
+</style>
+</head>
+<body>
+<nav><a class="nav-brand" href="/">Sovereign Object OS Project</a><div class="nav-links"><a href="/frameworks/" aria-current="page">Frameworks</a><a href="https://soosproject.ai/early-adopter">Early Adopters</a><a href="https://soosproject.ai/drafts" class="hide-sm">Drafts</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject" class="hide-sm">GitHub</a></div></nav>
+<main>
+
+<section style="margin-top:0">
+<div class="eyebrow"><a href="/frameworks/" style="text-decoration:none">Frameworks</a> / S2A</div>
+<h1>Silicon-to-Action Trust Chain</h1>
+<p class="lead">One verifiable chain from the chip an AI agent runs on to each action it takes, so a regulator, an auditor or a counterparty can check an action without having to trust whoever operates the agent.</p>
+<div class="btns"><a class="btn" href="https://datatracker.ietf.org/doc/draft-sato-s2a-trust-chain/">Read the Internet-Draft</a><a class="btn alt" href="#players">What it means for you</a><a class="btn alt" href="mailto:tomsato@myauberge.jp">Contact the editor</a></div>
+<div class="hero-meta"><span><strong>Status</strong> IETF individual Informational draft, -00, 11 December 2026</span><span><strong>Defines</strong> layers, joins, a verification walk and evidence grades</span><span><strong>Does not define</strong> any new protocol</span></div>
+</section>
+
+<section id="question">
+<div class="eyebrow">The question</div>
+<h2>Who can prove what an agent did, and that it was allowed to?</h2>
+<p style="max-width:760px">AI agents now approve payments, change production systems and act for companies. When one of those actions is challenged, "which credential was presented" is not enough. The parties need to know which agent acted, under whose authority, following which rule, on what software and hardware, and where. S2A sets out the evidence that answers that, as one sentence a third party can check link by link:</p>
+<blockquote class="chain">This action was taken by <strong>this agent</strong>, under <strong>this principal's mandate</strong>, following <strong>this version of this rule</strong>, in <strong>a verified kernel</strong>, in <strong>a sealed runtime</strong>, on <strong>a genuine chip</strong>, in <strong>this jurisdiction</strong>.</blockquote>
+<p style="max-width:760px">The technology for each link already exists or is being standardized: chip identity and hardware bills of materials, confidential computing and remote attestation, workload and agent identity, delegated authorization, machine-readable rules and transparency ledgers. What is missing is how the links join:</p>
+<ul class="plain">
+<li>An agent's access token says nothing about the machine it ran on.</li>
+<li>A workload identity is usually issued by a platform without checking the hardware.</li>
+<li>A chip's provenance says nothing about the agent that ran on it, or the rule it followed.</li>
+<li>Each organization keeps its own logs, which nobody else can verify.</li>
+</ul>
+</section>
+
+<section id="chain">
+<div class="eyebrow">The chain</div>
+<h2>Eight layers, three cross-cutting elements</h2>
+<p style="max-width:760px">Read from the bottom up, the chain shows how trust is built. Read from the top down, it shows how an auditor checks one action. Every layer hands the one above it a reference: a digest and, at higher grades, a ledger receipt that can be checked offline.</p>
+<div class="stack" role="img" aria-label="Eight layers from Silicon at the bottom to Action at the top, with Ledger, Signals and Jurisdiction running across all of them">
+<div class="layers">
+<div class="lay g-record"><span class="n">8</span><span class="name">Action</span><span class="ask">What did the agent do?</span></div>
+<div class="lay g-claim"><span class="n">7</span><span class="name">Rule</span><span class="ask">Which version of which rule applied?</span></div>
+<div class="lay g-claim"><span class="n">6</span><span class="name">Authority</span><span class="ask">Who delegated what to the agent, and was it still valid?</span></div>
+<div class="lay g-claim"><span class="n">5</span><span class="name">Agent</span><span class="ask">Which agent, model and skills ran?</span></div>
+<div class="lay"><span class="n">4</span><span class="name">Kernel</span><span class="ask">Is the software governing the agent the measured one?</span></div>
+<div class="lay"><span class="n">3</span><span class="name">Platform</span><span class="ask">Which sealed runtime and firmware, with which accelerators?</span></div>
+<div class="lay"><span class="n">2</span><span class="name">Place</span><span class="ask">Where is the chip installed?</span></div>
+<div class="lay"><span class="n">1</span><span class="name">Silicon</span><span class="ask">Which chip, made by whom, from which parts?</span></div>
+</div>
+<div class="cross">Ledger</div><div class="cross c2">Signals</div><div class="cross c3">Jurisdiction</div>
+</div>
+<div class="legend"><span><i style="background:var(--surface)"></i>Proven by measurement and attestation</span><span><i style="background:#fff"></i>Proven by signed claims from accountable issuers</span><span><i style="background:var(--brand-soft)"></i>The record that cites all of them</span></div>
+<ul class="plain" style="margin-top:18px">
+<li><strong>Ledger:</strong> transparency services where each layer's key statements are registered, so anyone can check that a statement existed and was not changed afterwards.</li>
+<li><strong>Signals:</strong> events that put affected agents on hold when any layer breaks: a chip recall, vulnerable firmware, a compromised kernel, a revoked mandate. Only a verified decision revokes.</li>
+<li><strong>Jurisdiction:</strong> the facts, gathered from several layers, that decide which law applies: where the chip is, who operates the infrastructure, where the agent and its principal are established, where the action takes effect.</li>
+</ul>
+</section>
+
+<section id="walk">
+<div class="eyebrow">Verification</div>
+<h2>How an auditor checks one action</h2>
+<p style="max-width:760px">The walk starts from a single action record and goes down. Each step is checked against registered statements and receipts, offline.</p>
+<ol class="walk">
+<li><b>Action</b><span>The record, its place in a signed block, and that block's receipt.</span></li>
+<li><b>Rule</b><span>The exact rule version the action cites, and that version's receipt.</span></li>
+<li><b>Authority</b><span>The mandate the agent held, its delegation chain, and that it was valid at the time.</span></li>
+<li><b>Agent</b><span>The agent, model and skill releases that ran, and their release receipts.</span></li>
+<li><b>Kernel</b><span>The node-admission statement showing the governing kernel was measured and unmodified.</span></li>
+<li><b>Platform</b><span>The CPU and accelerator attestation that admission relied on, including the firmware level.</span></li>
+<li><b>Place</b><span>The location evidence, where the rule requires a jurisdiction.</span></li>
+<li><b>Silicon</b><span>The chip's provenance receipt, and that the chip's identity matches it.</span></li>
+<li><b>Jurisdiction</b><span>That the law the rule was chosen under fits the jurisdiction facts found along the way.</span></li>
+</ol>
+<p style="max-width:760px;margin-top:14px">A broken link marks the action unverified for that link only; the rest still stands. The relying party's policy decides how much each layer has to prove.</p>
+</section>
+
+<section id="grades">
+<div class="eyebrow">Evidence grades</div>
+<h2>Not every action needs the whole chain</h2>
+<table class="layers grades">
+<tr><th>Grade</th><th>Meaning</th></tr>
+<tr><td>G0</td><td>Self-asserted, unsigned</td></tr>
+<tr><td>G1</td><td>Signed by the issuer</td></tr>
+<tr><td>G2</td><td>Signed and registered on a ledger, with a receipt</td></tr>
+<tr><td>G3</td><td>G2, plus hardware-rooted attestation at or above the chip maker's current minimum firmware level, plus one independent check the host cannot rewrite</td></tr>
+</table>
+<p style="max-width:760px;margin-top:14px"><strong>Example policy.</strong> An internal read-only search agent needs G1 at layers 5 to 8. A regulated action needs G2 at layers 5 to 8, G3 at layers 3 and 4, and place evidence when the data is bound to a jurisdiction.</p>
+</section>
+
+<section id="rules">
+<div class="eyebrow">Design rules</div>
+<h2>Four rules that matter in practice</h2>
+<div class="rules">
+<div class="rule"><h3>One anchor per agent</h3><p>An agent is anchored to one confidential virtual machine, rooted in one CPU's attestation. GPUs attach to it as an attested set recorded at admission; they are shared and rescheduled, so they are never the anchor. A GPU's identifier is a join key, not proof. A shared inference service has its own anchor and is cited, not admitted.</p></div>
+<div class="rule"><h3>Firmware minimum, plus an independent check</h3><p>Published attacks have forged a confidential VM's launch measurement on hosts with outdated firmware. So admission enforces the chip maker's minimum firmware level, fails closed below it, and records the level, which lets every affected action be found when the next vulnerability is published.</p></div>
+<div class="rule"><span class="badge">Planned for -01</span><h3>Location comes from the facility</h3><p>Only the facility owner, a data center or co-location operator or the enterprise itself, knows where a chip is installed. The facility signs the install record and registers it on its own or a neutral ledger, never on the platform operator's, so it can serve as the independent check.</p></div>
+<div class="rule"><h3>Ledgers hold fingerprints, not data</h3><p>Ledgers carry digests and minimal metadata. Public artifacts (rule versions, releases, node admissions) may carry identifiers; commitments over blocks of action records carry no identities and no content. Detailed records stay with their owner.</p></div>
+</div>
+</section>
+
+<section id="players">
+<div class="eyebrow">Who gains what</div>
+<h2>Where each player fits</h2>
+<p style="max-width:760px">Each kind of player already owns one or two layers. The value is in the joins, and in the demand that a common chain creates for the evidence each player can produce.</p>
+<div class="cards two" style="margin-top:20px">
+<div class="player wide">
+<span class="tag">Cloud and platform providers</span>
+<h3>Confidential computing becomes the evidence regulated agents must cite</h3>
+<ul>
+<li><b>Platform layer.</b> Confidential VMs, confidential GPUs and attestation services are exactly what grade G3 requires. Any agent action that must be provable at G3 has to run on attested confidential compute.</li>
+<li><b>Ledger.</b> A hosted transparency service becomes the place where rule versions, agent releases, node admissions and batches of action records are registered, across many customers and industries, not only software supply chains.</li>
+<li><b>Hybrid and on-premises.</b> The same chain covers nodes a provider manages at customer sites, so one verification model spans cloud, edge and the customer's own data center, and sovereign deployments get evidence of where they run.</li>
+<li><b>A neutral reference.</b> Because the framework names no vendor, a provider that implements it early can show regulators and enterprise customers a chain they can check independently.</li>
+</ul>
+<p class="asks" style="margin-top:12px"><b>What the framework asks in return:</b> one attestation result covering CPU and accelerators together; third-party statement types on the ledger; references across ledgers; and acceptance of location evidence from facility operators.</p>
+</div>
+<div class="player"><span class="tag">Chip makers</span><h3>Silicon, Platform</h3><p class="gets"><b>Gains:</b> provenance and attestation that agent operators and regulators consume directly.</p><p class="asks"><b>Asked:</b> publish the binding between factory identity and attestation key; provenance for accelerators; a firmware minimum that verifiers can enforce.</p></div>
+<div class="player"><span class="tag">Facility and co-location operators</span><h3>Place</h3><p class="gets"><b>Gains:</b> a new service, location attestation, independent of the clouds on their floor.</p><p class="asks"><b>Asked:</b> sign install, move and retire records for each chip, on a ledger the platform operator does not run.</p></div>
+<div class="player"><span class="tag">Identity providers and standards bodies</span><h3>Agent, Authority</h3><p class="gets"><b>Gains:</b> agent identities and mandates that mean more because they are tied to an attested runtime.</p><p class="asks"><b>Asked:</b> agent identifiers bound to attested instances; mandate status events; signals that place holds.</p></div>
+<div class="player"><span class="tag">Agent runtimes and governing kernels</span><h3>Kernel, Authority, Rule, Action</h3><p class="gets"><b>Gains:</b> one admission and record format that every relying party understands.</p><p class="asks"><b>Asked:</b> admission that consumes hardware evidence; records that cite mandate, rule version and node admission.</p></div>
+<div class="player"><span class="tag">Model and agent providers</span><h3>Agent</h3><p class="gets"><b>Gains:</b> releases that customers can verify ran unmodified.</p><p class="asks"><b>Asked:</b> signed releases registered on a ledger; attestable inference services.</p></div>
+<div class="player"><span class="tag">Regulators, auditors, integrators</span><h3>Rule, verification, operation</h3><p class="gets"><b>Gains:</b> evidence that can be checked offline, without trusting the operator.</p><p class="asks"><b>Asked:</b> machine-readable rules; acceptance of ledger receipts as evidence; reference deployments that operate the chain.</p></div>
+</div>
+</section>
+
+<section id="status">
+<div class="eyebrow">Maturity</div>
+<h2>What exists today, and what is missing</h2>
+<table class="layers status">
+<tr><th>Layer</th><th>Building blocks</th><th>Status</th></tr>
+<tr><td>1 Silicon</td><td>Device identity, signed provenance; certificate and endorsement slots for binding identity to the attestation key</td><td><span class="st draft">Slots exist, unused</span></td></tr>
+<tr><td>2 Place</td><td>Location claims in attestation results; facility install records</td><td><span class="st gap">Gap</span></td></tr>
+<tr><td>3 Platform</td><td>Confidential VMs, attestation results, device-assignment profiles</td><td><span class="st prod">CPU in production</span></td></tr>
+<tr><td>4 Kernel</td><td>Measured boot, integrity enforcement</td><td><span class="st draft">Profiles in draft</span></td></tr>
+<tr><td>5–6 Agent, Authority</td><td>Workload identity, token exchange, shared signals, mandate formats</td><td><span class="st draft">RFCs and drafts</span></td></tr>
+<tr><td>7 Rule</td><td>Law-as-code and legal-rule formats</td><td><span class="st draft">Drafts, pilots</span></td></tr>
+<tr><td>8 Action</td><td>Action records, local logs with registered checkpoints</td><td><span class="st draft">Drafts</span></td></tr>
+<tr><td>Ledger</td><td>SCITT architecture and receipts</td><td><span class="st prod">RFCs, hosted previews</span></td></tr>
+</table>
+<p style="max-width:760px;margin-top:14px">The draft lists thirteen specific gaps. The ones that matter most for a first deployment: one attestation result covering CPU and accelerators on every platform, a standard node-admission statement, references across ledgers, and a ledger proof that a statement is still the latest for its subject.</p>
+</section>
+
+<section id="related">
+<div class="eyebrow">Related work</div>
+<h2>Composes, does not compete</h2>
+<p style="max-width:760px">S2A sits alongside existing work and cites it: the IETF RATS architecture and its attestation-result formats, SCITT and its receipts, continuous-attestation frameworks for confidential computing, agent identity frameworks, and drafts on action evidence, action records and local logs whose checkpoints are registered on SCITT. Those documents go deep on one or two layers; S2A defines what each layer must hand to the next so that the whole chain can be checked.</p>
+</section>
+
+<section id="next">
+<div class="eyebrow">Next</div>
+<h2>Status and how to take part</h2>
+<dl class="details">
+<div class="row"><dt>Now</dt><dd>draft-sato-s2a-trust-chain-00, individual Informational Internet-Draft (11 December 2026)</dd></div>
+<div class="row"><dt>Next revision</dt><dd>Facility operators as location endorsers, on a separate ledger; links to SCITT record-layer drafts; the choice of independent check for G3</dd></div>
+<div class="row"><dt>Venues</dt><dd>IETF (RATS, SCITT), OpenID Foundation Shared Signals WG</dd></div>
+<div class="row"><dt>Looking for</dt><dd>Co-authors and implementers, especially platform, chip, ledger and facility operators</dd></div>
+</dl>
+<div class="btns"><a class="btn" href="mailto:tomsato@myauberge.jp?subject=S2A%20trust%20chain">Contact the editor</a><a class="btn alt" href="https://datatracker.ietf.org/doc/draft-sato-s2a-trust-chain/">Datatracker</a><a class="btn alt" href="/frameworks/">All frameworks</a></div>
+<p class="note" style="margin-top:28px">The framework names no company or product, SOOS included, and none is required to implement it. This page is hosted by the SOOS project for convenience; listing it here does not imply endorsement by any standards body or organization. Last updated 14 December 2026.</p>
+</section>
+
+</main>
+<footer>
+<div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/frameworks/">Frameworks</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
+</footer>
+</body>
+</html>
