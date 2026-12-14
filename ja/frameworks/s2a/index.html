@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silicon-to-Action トラストチェーン（S2A）— Sovereign Object OS Project</title>
+<meta name="description" content="AIエージェントが動くチップから一つひとつの行動までをつなぐ、ベンダー中立なフレームワーク：8つの層、層間の接続、検証の手順、証拠のグレード。">
+<meta property="og:title" content="Silicon-to-Action トラストチェーン（S2A）">
+<meta property="og:description" content="AIエージェントが動くチップから一つひとつの行動までをつなぐ、ベンダー中立なフレームワーク：8つの層、層間の接続、検証の手順、証拠のグレード。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#3451b2;--brand-dark:#2a3f8f;--brand-soft:#eef1fb;--bg:#fff;--surface:#f6f6f7;--border:#e2e2e5;--text:#1b1b1f;--muted:#5f5f6b;--dim:#8a8a96;
+--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{font-size:16px;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--brand)}
+nav{border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+.nav-brand{font-weight:600;font-size:15px;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+main{flex:1;max-width:960px;margin:0 auto;padding:64px 24px 80px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:20px;max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin-bottom:32px}
+p{color:var(--muted);margin-bottom:14px}
+p strong{color:var(--text)}
+section{margin-top:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.alt{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.alt:hover{border-color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--brand)}
+.card .body{font-size:14px;color:var(--muted);line-height:1.65}
+.card .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--brand)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.event-card{background:var(--brand-soft);border-color:#d5dcf4}
+.analogy{background:var(--brand-soft);border-radius:12px;padding:20px 24px;max-width:640px;margin-top:40px}
+.analogy-eq{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brand);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.analogy-eq .sep{color:var(--dim)}
+.analogy-prose{font-size:15px;color:var(--text)}
+.details{border-top:1px solid var(--border);margin:24px 0}
+.row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.row dt{color:var(--dim);font-weight:600}
+.row dd{color:var(--text)}
+ul.sessions{list-style:none;display:grid;gap:10px;margin:16px 0 8px}
+ul.sessions li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:15px}
+ul.sessions li span{display:block;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--dim);font-style:italic}
+hr{border:0;border-top:1px solid var(--border);margin:56px 0}
+.form-row{display:flex;max-width:460px;border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.form-row input{flex:1;border:0;padding:0 18px;min-height:44px;font:inherit;font-size:14px;outline:none}
+.form-row button{border:0;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 20px;cursor:pointer}
+.form-row button:hover{background:var(--brand-dark)}
+.form-caption{font-size:12px;color:var(--dim);margin-top:8px}
+.form-msg{display:none;font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+footer .links{display:flex;gap:20px}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+</style>
+<style>
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 10px}
+table.layers{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}
+table.layers th,table.layers td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+table.layers th{color:var(--dim);font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--dim);margin:22px 0 0}
+.hero-meta span strong{color:var(--text);font-weight:600}
+blockquote.chain{border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 12px 12px 0;padding:18px 22px;font-size:17px;line-height:1.6;color:var(--text);max-width:760px;margin:18px 0}
+ul.plain{margin:10px 0 0 20px;color:var(--muted);font-size:15px;display:grid;gap:6px;max-width:760px}
+ul.plain strong{color:var(--text)}
+.stack{display:grid;grid-template-columns:1fr 64px 64px 64px;gap:10px;margin-top:24px;max-width:860px}
+.stack .layers{display:grid;gap:6px}
+.lay{display:grid;grid-template-columns:34px 130px 1fr;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:14px}
+.lay .n{font-family:var(--mono);color:var(--brand);font-weight:500}
+.lay .name{font-weight:600;color:var(--text)}
+.lay .ask{color:var(--muted)}
+.lay.g-claim{background:#fff}
+.lay.g-record{background:var(--brand-soft);border-color:#d5dcf4}
+.cross{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;font-size:14px;letter-spacing:.04em}
+.cross.c2{background:#5a6fc4}.cross.c3{background:#8090d4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border);vertical-align:-1px;margin-right:6px}
+ol.walk{counter-reset:w;list-style:none;display:grid;gap:8px;margin-top:16px;max-width:760px}
+ol.walk li{counter-increment:w;display:grid;grid-template-columns:30px 110px 1fr;gap:10px;font-size:15px;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--border)}
+ol.walk li::before{content:counter(w);font-family:var(--mono);color:var(--brand)}
+ol.walk li b{color:var(--text)}
+.grades td:first-child{font-family:var(--mono);font-weight:500;color:var(--brand);white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.rule{border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.rule h3{font-size:16px}
+.rule p{font-size:14.5px;margin:6px 0 0}
+.rule .badge{margin-bottom:8px}
+.player{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.player h3{font-size:16px}
+.player p{font-size:14px;margin:6px 0 0}
+.player .gets,.player .asks{font-size:14px;color:var(--muted);margin-top:8px}
+.player .gets b,.player .asks b{color:var(--text);font-weight:600}
+.player.wide{grid-column:1/-1;background:var(--brand-soft);border-color:#d5dcf4}
+.player.wide h3{font-size:18px}
+.player.wide ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.player.wide ul b{color:var(--text)}
+table.status td:nth-child(3){white-space:nowrap}
+.st{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;padding:2px 8px}
+.st.prod{background:#e5f4e4;color:#24663a}.st.draft{background:#f9eeda;color:#8a5a00}.st.gap{background:#fbebeb;color:#9b2c2c}
+@media (max-width:760px){.stack{grid-template-columns:1fr 40px 40px 40px}.lay{grid-template-columns:26px 1fr}.lay .ask{grid-column:2}.rules{grid-template-columns:1fr}ol.walk li{grid-template-columns:24px 1fr}ol.walk li span{grid-column:2}}
+</style>
+</head>
+<body>
+<nav><a class="nav-brand" href="/ja/">Sovereign Object OS Project</a><div class="nav-links"><a href="/ja/frameworks/" aria-current="page">フレームワーク</a><a href="https://soosproject.ai/early-adopter">早期導入プログラム</a><a href="https://soosproject.ai/drafts" class="hide-sm">ドラフト</a><a href="/ja/">日本語トップ</a><a href="/frameworks/s2a/">English</a></div></nav>
+<main>
+
+<section style="margin-top:0">
+<div class="eyebrow"><a href="/ja/frameworks/" style="text-decoration:none">フレームワーク</a> / S2A</div>
+<h1>Silicon-to-Action トラストチェーン</h1>
+<p class="lead">AIエージェントが動くチップから、エージェントが行う一つひとつの行動までを、一本の検証可能なチェーンでつなぎます。規制当局、監査人、取引相手は、エージェントの運用者を信頼しなくても、その行動を自ら確認できます。</p>
+<div class="btns"><a class="btn" href="https://datatracker.ietf.org/doc/draft-sato-s2a-trust-chain/">Internet-Draftを読む</a><a class="btn alt" href="#players">各プレイヤーにとっての意味</a><a class="btn alt" href="mailto:tomsato@myauberge.jp">編集者に連絡</a></div>
+<div class="hero-meta"><span><strong>状態</strong> IETF 個人提出 Informational ドラフト -00（2026年12月11日）</span><span><strong>定めるもの</strong> 層、層間の接続、検証の手順、証拠のグレード</span><span><strong>定めないもの</strong> 新しいプロトコル</span></div>
+</section>
+
+<section id="question">
+<div class="eyebrow">問い</div>
+<h2>エージェントが何をしたか、それが許されていたかを、誰が証明できるか</h2>
+<p style="max-width:760px">AIエージェントはすでに、支払いを承認し、本番システムを変更し、企業の代わりに行動しています。その行動に異議が出たとき、「どの認証情報が提示されたか」だけでは足りません。どのエージェントが、誰の権限で、どのルールに従い、どのソフトウェアとハードウェアの上で、どこで行動したのかが問われます。S2Aは、それに答える証拠を、第三者が一つずつ確認できる一文として示します。</p>
+<blockquote class="chain">この行動は、<strong>このエージェント</strong>が、<strong>この委任者のマンデート</strong>のもとで、<strong>このルールのこの版</strong>に従い、<strong>検証済みのカーネル</strong>で、<strong>封印された実行環境</strong>で、<strong>本物のチップ</strong>の上で、<strong>この法域</strong>で行った。</blockquote>
+<p style="max-width:760px">それぞれのつながりを担う技術は、すでに存在するか標準化が進んでいます。チップの識別とハードウェア部品表（HBOM）、コンフィデンシャル・コンピューティングとリモートアテステーション、ワークロードとエージェントの識別、権限の委任、機械可読なルール、透明性台帳です。欠けているのは、それらのつなぎ方です。</p>
+<ul class="plain">
+<li>エージェントのアクセストークンは、それがどのマシンで動いたかを何も示しません。</li>
+<li>ワークロードの識別子は、多くの場合、ハードウェアを確認せずにプラットフォームが発行しています。</li>
+<li>チップの来歴は、その上で動いたエージェントや従ったルールについて何も示しません。</li>
+<li>各組織は自社のログを持っていますが、他者はそれを検証できません。</li>
+</ul>
+</section>
+
+<section id="chain">
+<div class="eyebrow">チェーン</div>
+<h2>8つの層と、層をまたぐ3つの要素</h2>
+<p style="max-width:760px">下から読むと信頼がどう積み上がるかが、上から読むと監査人が一つの行動をどう確認するかが分かります。各層は上の層に参照を渡します。ダイジェストと、上位のグレードでは台帳のレシートで、オフラインで確認できます。</p>
+<div class="stack" role="img" aria-label="下のSiliconから上のActionまでの8つの層と、それらすべてをまたぐLedger、Signals、Jurisdiction">
+<div class="layers">
+<div class="lay g-record"><span class="n">8</span><span class="name">Action</span><span class="ask">エージェントは何をしたか</span></div>
+<div class="lay g-claim"><span class="n">7</span><span class="name">Rule</span><span class="ask">どのルールのどの版が適用されたか</span></div>
+<div class="lay g-claim"><span class="n">6</span><span class="name">Authority</span><span class="ask">誰が何を委任し、それはまだ有効だったか</span></div>
+<div class="lay g-claim"><span class="n">5</span><span class="name">Agent</span><span class="ask">どのエージェント、モデル、スキルが動いたか</span></div>
+<div class="lay"><span class="n">4</span><span class="name">Kernel</span><span class="ask">エージェントを統制するソフトウェアは計測どおりか</span></div>
+<div class="lay"><span class="n">3</span><span class="name">Platform</span><span class="ask">どの封印された実行環境とファームウェアで、どのアクセラレータと共に動いたか</span></div>
+<div class="lay"><span class="n">2</span><span class="name">Place</span><span class="ask">チップはどこに設置されているか</span></div>
+<div class="lay"><span class="n">1</span><span class="name">Silicon</span><span class="ask">どのチップか、誰がどの部品で作ったか</span></div>
+</div>
+<div class="cross">Ledger</div><div class="cross c2">Signals</div><div class="cross c3">Jurisdiction</div>
+</div>
+<div class="legend"><span><i style="background:var(--surface)"></i>計測とアテステーションで証明</span><span><i style="background:#fff"></i>説明責任を負う発行者の署名付き主張で証明</span><span><i style="background:var(--brand-soft)"></i>それらすべてを引用する記録</span></div>
+<ul class="plain" style="margin-top:18px">
+<li><strong>Ledger（台帳）：</strong>各層の主要な声明を登録する透明性サービス。声明が存在し、その後変更されていないことを誰でも確認できます。</li>
+<li><strong>Signals（シグナル）：</strong>いずれかの層が壊れたとき、影響を受けるエージェントを保留にするイベント。チップのリコール、脆弱なファームウェア、侵害されたカーネル、取り消されたマンデートなど。取り消しは、検証済みの判断によってのみ行います。</li>
+<li><strong>Jurisdiction（法域）：</strong>どの法律が適用されるかを決める事実を、複数の層から集めたもの。チップの所在地、インフラの運営者、エージェントと委任者の設立地、行動が効力を持つ場所です。</li>
+</ul>
+</section>
+
+<section id="walk">
+<div class="eyebrow">検証</div>
+<h2>監査人は一つの行動をどう確認するか</h2>
+<p style="max-width:760px">一つの行動記録から始めて、下へたどります。各段階は、登録済みの声明とレシートに照らしてオフラインで確認します。</p>
+<ol class="walk">
+<li><b>Action</b><span>記録そのもの、署名付きブロック内での位置、そのブロックのレシート。</span></li>
+<li><b>Rule</b><span>行動が引用するルールの正確な版と、その版のレシート。</span></li>
+<li><b>Authority</b><span>エージェントが持っていたマンデート、その委任の連鎖、当時有効だったこと。</span></li>
+<li><b>Agent</b><span>実際に動いたエージェント、モデル、スキルのリリースと、そのレシート。</span></li>
+<li><b>Kernel</b><span>統制カーネルが計測済みで改変されていないことを示すノード受け入れ声明。</span></li>
+<li><b>Platform</b><span>受け入れの根拠となったCPUとアクセラレータのアテステーション（ファームウェアのレベルを含む）。</span></li>
+<li><b>Place</b><span>ルールが法域を求める場合の、所在地の証拠。</span></li>
+<li><b>Silicon</b><span>チップの来歴レシートと、チップの識別子がそれと一致すること。</span></li>
+<li><b>Jurisdiction</b><span>ルールの根拠となった法律が、たどる途中で得た法域の事実と整合すること。</span></li>
+</ol>
+<p style="max-width:760px;margin-top:14px">つながりが一つ切れても、その部分だけが「未検証」になり、残りは有効です。各層にどこまで証明を求めるかは、依拠する側のポリシーが決めます。</p>
+</section>
+
+<section id="grades">
+<div class="eyebrow">証拠のグレード</div>
+<h2>すべての行動にチェーン全体が必要なわけではない</h2>
+<table class="layers grades">
+<tr><th>グレード</th><th>意味</th></tr>
+<tr><td>G0</td><td>自己申告、署名なし</td></tr>
+<tr><td>G1</td><td>発行者が署名</td></tr>
+<tr><td>G2</td><td>署名され、台帳に登録済み（レシートあり）</td></tr>
+<tr><td>G3</td><td>G2に加え、チップメーカーが定める最新の最低ファームウェアレベル以上でのハードウェア由来のアテステーションと、ホストが書き換えられない独立した確認を一つ以上</td></tr>
+</table>
+<p style="max-width:760px;margin-top:14px"><strong>ポリシーの例。</strong>社内向けの読み取り専用の検索エージェントなら、層5〜8でG1。規制対象の行動なら、層5〜8でG2、層3と4でG3、データが特定の法域に紐づく場合は所在地の証拠も求めます。</p>
+</section>
+
+<section id="rules">
+<div class="eyebrow">設計ルール</div>
+<h2>実務で効く4つのルール</h2>
+<div class="rules">
+<div class="rule"><h3>エージェントの基点は一つ</h3><p>エージェントは、一つのCPUのアテステーションに根ざした一つのコンフィデンシャルVMを基点とします。GPUは受け入れ時に記録されるアテステーション済みの組として、そこに接続します。GPUは共有され再割り当てされるため、基点にはなりません。GPUの識別子は照合用のキーであり、証明ではありません。共有の推論サービスは独自の基点を持ち、受け入れるのではなく引用します。</p></div>
+<div class="rule"><h3>最低ファームウェアと、独立した確認</h3><p>古いファームウェアのホストでは、コンフィデンシャルVMの起動時計測値が偽造された攻撃が公表されています。そこで受け入れ時には、チップメーカーの最低ファームウェアレベルを強制し、それ未満では拒否し、レベルを記録します。次の脆弱性が公表されたとき、影響を受ける行動をすべて特定できます。</p></div>
+<div class="rule"><span class="badge">-01で追加予定</span><h3>所在地は施設が証明する</h3><p>チップがどこに設置されているかを知っているのは、施設の所有者だけです。データセンターやコロケーション事業者、あるいは企業自身です。施設が設置記録に署名し、自らの台帳か中立の台帳に登録します。プラットフォーム事業者の台帳には登録しません。だからこそ独立した確認として機能します。</p></div>
+<div class="rule"><h3>台帳に載せるのは指紋だけ</h3><p>台帳にはダイジェストと最小限のメタデータだけを載せます。公開の成果物（ルールの版、リリース、ノード受け入れ）は識別子を含められますが、行動記録のブロックに対するコミットメントは、識別情報も内容も含みません。詳細な記録は所有者の手元に残ります。</p></div>
+</div>
+</section>
+
+<section id="players">
+<div class="eyebrow">誰が何を得るか</div>
+<h2>各プレイヤーの位置づけ</h2>
+<p style="max-width:760px">どのプレイヤーも、すでに1つか2つの層を担っています。価値は層と層のつなぎ目にあり、共通のチェーンが生む、各プレイヤーの証拠への需要にあります。</p>
+<div class="cards two" style="margin-top:20px">
+<div class="player wide">
+<span class="tag">クラウド・プラットフォーム事業者</span>
+<h3>コンフィデンシャル・コンピューティングが、規制対象のエージェントが引用すべき証拠になる</h3>
+<ul>
+<li><b>Platform層。</b>コンフィデンシャルVM、コンフィデンシャルGPU、アテステーションサービスは、まさにG3が求めるものです。G3での証明が必要な行動は、アテステーション済みのコンフィデンシャル環境で動かす必要があります。</li>
+<li><b>台帳。</b>ホスト型の透明性サービスが、ルールの版、エージェントのリリース、ノード受け入れ、行動記録のバッチを登録する場所になります。ソフトウェアサプライチェーンに限らず、多くの顧客と業種にまたがります。</li>
+<li><b>ハイブリッドとオンプレミス。</b>事業者が顧客拠点で管理するノードにも同じチェーンが及びます。クラウド、エッジ、顧客自身のデータセンターを一つの検証モデルでカバーでき、ソブリンな導入では動作場所の証拠が得られます。</li>
+<li><b>中立な参照モデル。</b>このフレームワークは特定のベンダーを名指ししないため、早く実装した事業者は、規制当局や企業顧客が独立して確認できるチェーンを示せます。</li>
+</ul>
+<p class="asks" style="margin-top:12px"><b>見返りに求めること：</b>CPUとアクセラレータを一つにまとめたアテステーション結果、台帳での第三者の声明タイプ、台帳をまたぐ参照、施設事業者による所在地の証拠の受け入れ。</p>
+</div>
+<div class="player"><span class="tag">チップメーカー</span><h3>Silicon、Platform</h3><p class="gets"><b>得るもの：</b>エージェント運用者や規制当局が直接使う来歴とアテステーション。</p><p class="asks"><b>求められること：</b>工場出荷時の識別子とアテステーション鍵の結びつきの公開、アクセラレータの来歴、検証者が強制できる最低ファームウェア。</p></div>
+<div class="player"><span class="tag">施設・コロケーション事業者</span><h3>Place</h3><p class="gets"><b>得るもの：</b>新しいサービスとしての所在地アテステーション。フロアで動くクラウドからは独立しています。</p><p class="asks"><b>求められること：</b>チップごとの設置・移設・撤去の記録に署名し、プラットフォーム事業者が運営しない台帳に登録すること。</p></div>
+<div class="player"><span class="tag">IDプロバイダーと標準化団体</span><h3>Agent、Authority</h3><p class="gets"><b>得るもの：</b>アテステーション済みの実行環境に結びつくことで、より意味を持つエージェントIDとマンデート。</p><p class="asks"><b>求められること：</b>アテステーション済みのインスタンスに結びつくエージェント識別子、マンデートの状態イベント、保留を指示するシグナル。</p></div>
+<div class="player"><span class="tag">エージェント実行基盤・統制カーネル</span><h3>Kernel、Authority、Rule、Action</h3><p class="gets"><b>得るもの：</b>依拠するすべての側が理解できる、一つの受け入れ・記録形式。</p><p class="asks"><b>求められること：</b>ハードウェアの証拠を取り込む受け入れ処理、マンデート・ルールの版・ノード受け入れを引用する記録。</p></div>
+<div class="player"><span class="tag">モデル・エージェント提供者</span><h3>Agent</h3><p class="gets"><b>得るもの：</b>改変されずに動いたことを顧客が確認できるリリース。</p><p class="asks"><b>求められること：</b>台帳に登録した署名付きリリース、アテステーション可能な推論サービス。</p></div>
+<div class="player"><span class="tag">規制当局・監査人・SIer</span><h3>Rule、検証、運用</h3><p class="gets"><b>得るもの：</b>運用者を信頼せずにオフラインで確認できる証拠。</p><p class="asks"><b>求められること：</b>機械可読なルール、台帳レシートの証拠としての受け入れ、チェーンを運用する参照導入。</p></div>
+</div>
+</section>
+
+<section id="status">
+<div class="eyebrow">成熟度</div>
+<h2>今あるもの、足りないもの</h2>
+<table class="layers status">
+<tr><th>層</th><th>構成要素</th><th>状態</th></tr>
+<tr><td>1 Silicon</td><td>デバイス識別、署名付きの来歴。識別子とアテステーション鍵を結びつける証明書・エンドースメントの枠</td><td><span class="st draft">枠はあるが未使用</span></td></tr>
+<tr><td>2 Place</td><td>アテステーション結果の所在地クレーム、施設の設置記録</td><td><span class="st gap">ギャップ</span></td></tr>
+<tr><td>3 Platform</td><td>コンフィデンシャルVM、アテステーション結果、デバイス割り当てのプロファイル</td><td><span class="st prod">CPUは実用段階</span></td></tr>
+<tr><td>4 Kernel</td><td>計測付きブート、完全性の強制</td><td><span class="st draft">プロファイルは草案</span></td></tr>
+<tr><td>5–6 Agent、Authority</td><td>ワークロードID、トークン交換、共有シグナル、マンデート形式</td><td><span class="st draft">RFCと草案</span></td></tr>
+<tr><td>7 Rule</td><td>Law-as-codeと法令ルールの形式</td><td><span class="st draft">草案・実証</span></td></tr>
+<tr><td>8 Action</td><td>行動記録、チェックポイントを登録するローカルログ</td><td><span class="st draft">草案</span></td></tr>
+<tr><td>Ledger</td><td>SCITTのアーキテクチャとレシート</td><td><span class="st prod">RFC、ホスト型はプレビュー</span></td></tr>
+</table>
+<p style="max-width:760px;margin-top:14px">ドラフトは13の具体的なギャップを挙げています。最初の導入で特に重要なのは、すべてのプラットフォームでCPUとアクセラレータを一つにまとめたアテステーション結果、標準のノード受け入れ声明、台帳をまたぐ参照、そしてある声明がその対象について今も最新であることを示す台帳上の証明です。</p>
+</section>
+
+<section id="related">
+<div class="eyebrow">関連する取り組み</div>
+<h2>競合ではなく、組み合わせる</h2>
+<p style="max-width:760px">S2Aは既存の取り組みと並び、それらを引用します。IETF RATSのアーキテクチャとアテステーション結果の形式、SCITTとそのレシート、コンフィデンシャル・コンピューティングの継続的アテステーションのフレームワーク、エージェントIDのフレームワーク、そして行動の証拠、行動記録、SCITTにチェックポイントを登録するローカルログに関する草案です。これらは1つか2つの層を深く扱います。S2Aは、チェーン全体を確認できるように、各層が次の層に何を渡すかを定めます。</p>
+</section>
+
+<section id="next">
+<div class="eyebrow">今後</div>
+<h2>現状と参加の方法</h2>
+<dl class="details">
+<div class="row"><dt>現在</dt><dd>draft-sato-s2a-trust-chain-00、IETF 個人提出 Informational ドラフト（2026年12月11日）</dd></div>
+<div class="row"><dt>次の版</dt><dd>所在地の証明者としての施設事業者と別台帳への登録、SCITTの記録層の草案との接続、G3の独立した確認の選択肢</dd></div>
+<div class="row"><dt>検討の場</dt><dd>IETF（RATS、SCITT）、OpenID Foundation Shared Signals WG</dd></div>
+<div class="row"><dt>募集</dt><dd>共著者と実装者。特にプラットフォーム、チップ、台帳、施設の事業者</dd></div>
+</dl>
+<div class="btns"><a class="btn" href="mailto:tomsato@myauberge.jp?subject=S2A%20trust%20chain">編集者に連絡</a><a class="btn alt" href="https://datatracker.ietf.org/doc/draft-sato-s2a-trust-chain/">Datatracker</a><a class="btn alt" href="/ja/frameworks/">フレームワーク一覧</a></div>
+<p class="note" style="margin-top:28px">このフレームワークは、SOOSを含め、特定の企業や製品を名指ししません。実装にそれらは必要ありません。このページは便宜上SOOSプロジェクトが掲載しているもので、標準化団体や他の組織による推奨を意味しません。正式な内容は英語のInternet-Draftです。最終更新：2026年12月14日。</p>
+</section>
+
+</main>
+<footer>
+<div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/frameworks/">Frameworks</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
+</footer>
+</body>
+</html>
