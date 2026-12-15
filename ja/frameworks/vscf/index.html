@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>脆弱性サプライチェーン・フレームワーク（VSCF）— Sovereign Object OS Project</title>
+<meta name="description" content="脆弱性の状態を、部品の作り手からネットワーク運用者まで証拠とともに届ける、ベンダー中立な運用プラクティス：6つの段階、一つの共通キー、シグナルを攻撃情報にしないための統制。">
+<meta property="og:title" content="脆弱性サプライチェーン・フレームワーク（VSCF）">
+<meta property="og:description" content="脆弱性の状態を、部品の作り手からネットワーク運用者まで証拠とともに届ける、ベンダー中立な運用プラクティス：6つの段階、一つの共通キー、シグナルを攻撃情報にしないための統制。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#3451b2;--brand-dark:#2a3f8f;--brand-soft:#eef1fb;--bg:#fff;--surface:#f6f6f7;--border:#e2e2e5;--text:#1b1b1f;--muted:#5f5f6b;--dim:#8a8a96;
+--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{font-size:16px;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--brand)}
+nav{border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+.nav-brand{font-weight:600;font-size:15px;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+main{flex:1;max-width:960px;margin:0 auto;padding:64px 24px 80px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:20px;max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin-bottom:32px}
+p{color:var(--muted);margin-bottom:14px}
+p strong{color:var(--text)}
+section{margin-top:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.alt{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.alt:hover{border-color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--brand)}
+.card .body{font-size:14px;color:var(--muted);line-height:1.65}
+.card .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--brand)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.event-card{background:var(--brand-soft);border-color:#d5dcf4}
+.analogy{background:var(--brand-soft);border-radius:12px;padding:20px 24px;max-width:640px;margin-top:40px}
+.analogy-eq{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brand);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.analogy-eq .sep{color:var(--dim)}
+.analogy-prose{font-size:15px;color:var(--text)}
+.details{border-top:1px solid var(--border);margin:24px 0}
+.row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.row dt{color:var(--dim);font-weight:600}
+.row dd{color:var(--text)}
+ul.sessions{list-style:none;display:grid;gap:10px;margin:16px 0 8px}
+ul.sessions li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:15px}
+ul.sessions li span{display:block;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--dim);font-style:italic}
+hr{border:0;border-top:1px solid var(--border);margin:56px 0}
+.form-row{display:flex;max-width:460px;border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.form-row input{flex:1;border:0;padding:0 18px;min-height:44px;font:inherit;font-size:14px;outline:none}
+.form-row button{border:0;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 20px;cursor:pointer}
+.form-row button:hover{background:var(--brand-dark)}
+.form-caption{font-size:12px;color:var(--dim);margin-top:8px}
+.form-msg{display:none;font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+footer .links{display:flex;gap:20px}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+</style>
+<style>
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 10px}
+table.layers{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}
+table.layers th,table.layers td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+table.layers th{color:var(--dim);font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--dim);margin:22px 0 0}
+.hero-meta span strong{color:var(--text);font-weight:600}
+blockquote.chain{border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 12px 12px 0;padding:18px 22px;font-size:17px;line-height:1.6;color:var(--text);max-width:760px;margin:18px 0}
+ul.plain{margin:10px 0 0 20px;color:var(--muted);font-size:15px;display:grid;gap:6px;max-width:760px}
+ul.plain strong{color:var(--text)}
+.stack{display:grid;grid-template-columns:1fr 64px 64px 64px;gap:10px;margin-top:24px;max-width:860px}
+.stack .layers{display:grid;gap:6px}
+.lay{display:grid;grid-template-columns:34px 130px 1fr;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:14px}
+.lay .n{font-family:var(--mono);color:var(--brand);font-weight:500}
+.lay .name{font-weight:600;color:var(--text)}
+.lay .ask{color:var(--muted)}
+.lay.g-claim{background:#fff}
+.lay.g-record{background:var(--brand-soft);border-color:#d5dcf4}
+.cross{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;font-size:14px;letter-spacing:.04em}
+.cross.c2{background:#5a6fc4}.cross.c3{background:#8090d4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border);vertical-align:-1px;margin-right:6px}
+ol.walk{counter-reset:w;list-style:none;display:grid;gap:8px;margin-top:16px;max-width:760px}
+ol.walk li{counter-increment:w;display:grid;grid-template-columns:30px 110px 1fr;gap:10px;font-size:15px;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--border)}
+ol.walk li::before{content:counter(w);font-family:var(--mono);color:var(--brand)}
+ol.walk li b{color:var(--text)}
+.grades td:first-child{font-family:var(--mono);font-weight:500;color:var(--brand);white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.rule{border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.rule h3{font-size:16px}
+.rule p{font-size:14.5px;margin:6px 0 0}
+.rule .badge{margin-bottom:8px}
+.player{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.player h3{font-size:16px}
+.player p{font-size:14px;margin:6px 0 0}
+.player .gets,.player .asks{font-size:14px;color:var(--muted);margin-top:8px}
+.player .gets b,.player .asks b{color:var(--text);font-weight:600}
+.player.wide{grid-column:1/-1;background:var(--brand-soft);border-color:#d5dcf4}
+.player.wide h3{font-size:18px}
+.player.wide ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.player.wide ul b{color:var(--text)}
+table.status td:nth-child(3){white-space:nowrap}
+.st{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;padding:2px 8px}
+.st.prod{background:#e5f4e4;color:#24663a}.st.draft{background:#f9eeda;color:#8a5a00}.st.gap{background:#fbebeb;color:#9b2c2c}
+@media (max-width:760px){.stack{grid-template-columns:1fr 40px 40px 40px}.lay{grid-template-columns:26px 1fr}.lay .ask{grid-column:2}.rules{grid-template-columns:1fr}ol.walk li{grid-template-columns:24px 1fr}ol.walk li span{grid-column:2}}
+</style>
+<style>
+.loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.stage{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--surface);display:flex;flex-direction:column;gap:4px}
+.stage.inc{background:var(--brand-soft);border-color:#d5dcf4}
+.stage .n{font-family:var(--mono);font-size:12px;color:var(--brand);letter-spacing:.08em}
+.stage h3{font-size:17px;margin:0}
+.stage .by{font-size:13.5px;color:var(--text)}
+.stage .ask{font-size:13.5px;color:var(--muted)}
+.keybar{margin-top:12px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:600;padding:10px 16px;text-align:center}
+table.status td:first-child{white-space:nowrap}
+.keybar span{font-weight:400;opacity:.85}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.controls .rule ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.controls .rule ul b{color:var(--text)}
+body{font-family:'Inter','Noto Sans JP',system-ui,sans-serif}
+@media (max-width:760px){.loop,.controls{grid-template-columns:1fr}table.status td:nth-child(3){white-space:normal}}
+</style>
+</head>
+<body>
+<nav><a class="nav-brand" href="/ja/">Sovereign Object OS Project</a><div class="nav-links"><a href="/ja/frameworks/" aria-current="page">フレームワーク</a><a href="https://soosproject.ai/early-adopter">早期導入プログラム</a><a href="https://soosproject.ai/drafts" class="hide-sm">ドラフト</a><a href="/ja/">日本語トップ</a><a href="/frameworks/vscf/">English</a></div></nav>
+<main>
+
+<section style="margin-top:0">
+<div class="eyebrow"><a href="/ja/frameworks/" style="text-decoration:none">フレームワーク</a> / VSCF</div>
+<h1>脆弱性サプライチェーン・フレームワーク</h1>
+<p class="lead">脆弱性の状態を、部品の作り手からそれを運用する事業者まで、証拠とともに届けるための運用プラクティスです。運用者は「自分は影響を受けるのか」に数分で答えられ、「修正済み」は証拠があるときだけ受け入れます。</p>
+<div class="btns"><a class="btn" href="#loop">6つの段階を見る</a><a class="btn alt" href="#players">各プレイヤーにとっての意味</a><a class="btn alt" href="mailto:tomsato@myauberge.jp?subject=VSCF">編集者に連絡</a></div>
+<div class="hero-meta"><span><strong>状態</strong> IETF OPSEC コミュニティに提案（2026年12月5日）。個人提出 Informational ドラフトを準備中</span><span><strong>定めるもの</strong> 段階、共通のキー、運用プラクティス、統制</span><span><strong>定めないもの</strong> 新しいプロトコル</span></div>
+</section>
+
+<section id="question">
+<div class="eyebrow">問い</div>
+<h2>「影響を受けるのか。本当に直ったのか。」</h2>
+<p style="max-width:760px">ネットワーク機器や広く使われる部品に重大な欠陥が公表されると、すべての運用者が同じ二つの問いを抱えます。現在、その答えはベンダーのブログ、メーリングリスト、SNSを通じて伝わります。運用者はパッチを当てて「大丈夫だろう」と考えるか、念のためサービスを止めるしかありません。最近の事例にも同じ傾向が見られます。</p>
+<ul class="plain">
+<li><strong>境界のVPN機器</strong>が、パッチ適用済みの状態で攻撃され、修正は数週間にわたって段階的に提供された。「パッチ済み」は「安全」を意味しなかった。</li>
+<li><strong>ファイアウォールのゼロデイ</strong>で、仕込まれた改ざんが再起動やアップグレード後も残り、稼働中のイメージを確認しなければ発見できなかった。</li>
+<li><strong>通信事業者の境界ルーター</strong>が、何年も前に公表済みの脆弱性で侵害された。勧告と稼働中の機器を突き合わせられなかったためである。</li>
+<li><strong>広く使われるWebランタイムの欠陥</strong>で、事実上の公式な状態情報がSNSであり、ホスティング事業者は待たずにサイトを止めた。</li>
+</ul>
+<p style="max-width:760px;margin-top:14px">改善に必要な部品はすでに存在するか、標準化が進んでいます。部品構成の署名付き宣言、透明性ログ、リモート・アテステーション、CVEと機械可読な勧告（CSAF/VEX）、組織間のセキュリティ・シグナルです。欠けているのは、それらを一つのループにつなぐ運用プラクティスと、シグナルが攻撃者の地図にならないための統制です。</p>
+</section>
+
+<section id="loop">
+<div class="eyebrow">ループ</div>
+<h2>6つの段階と、一つの共通キー</h2>
+<p style="max-width:760px">段階1〜3は平時に行い、段階4〜6がインシデント時の流れです。各段階は既存の技術が担い、VSCFは各段階が次の段階に何を渡すべきかを定めます。</p>
+<div class="loop">
+<div class="stage"><span class="n">1</span><h3>Declare（宣言）</h3><p class="by">部品と対策済み脅威の署名付き記録（SBOM、HBOM、TMIF）</p><p class="ask">この製品は何を含み、何を主張しているか</p></div>
+<div class="stage"><span class="n">2</span><h3>Anchor（記録）</h3><p class="by">透明性ログと受領証（SCITT ほか）</p><p class="ask">記録が存在し、改ざんされていないと誰でも証明できるか</p></div>
+<div class="stage"><span class="n">3</span><h3>Verify（検証）</h3><p class="by">参照値に対するリモート・アテステーション（RATS）</p><p class="ask">機器は宣言どおりのイメージで実際に動いているか</p></div>
+<div class="stage inc"><span class="n">4</span><h3>Discover（発見）</h3><p class="by">CVEと製品ごとの状態（CSAF / VEX）</p><p class="ask">調査中・影響あり・影響なし・修正済みのどれか</p></div>
+<div class="stage inc"><span class="n">5</span><h3>Signal（通知）</h3><p class="by">組織間のセキュリティ・イベント（OpenID SSF）</p><p class="ask">今、誰が知る必要があり、誰には知らせないか</p></div>
+<div class="stage inc"><span class="n">6</span><h3>Respond（対応）</h3><p class="by">NOC・SOCの運用、資産台帳との照合</p><p class="ask">どの機器に、何をし、修正をどう証明するか</p></div>
+</div>
+<div class="keybar">アーティファクトの同一性：イメージや部品のダイジェスト <span>· SBOMで名称に、参照値で測定値に対応づけ</span></div>
+<p style="max-width:760px;margin-top:16px"><strong>フィードバック。</strong>欠陥が個々の製品ではなく仕様そのものにある場合は、仕様への正誤表として戻し、ベンダーは宣言を出し直します。誤りと判明した主張は、期限切れを待たずに訂正されます。</p>
+</section>
+
+<section id="case">
+<div class="eyebrow">代表的なユースケース</div>
+<h2>境界機器と、段階的に公表される一連の欠陥</h2>
+<p style="max-width:760px">最初の対象はネットワーク運用センター（NOC）です。境界のVPN、ファイアウォール、ロードバランサーには攻撃が集中しており、最近の事例はいずれも同じ箇所で破綻しています。</p>
+<ol class="walk">
+<li><b>初日</b><span>ベンダーが攻撃を検知。パッチがまだない段階で、「調査中」の状態が署名付きイベントとして顧客のNOCに届く。</span></li>
+<li><b>最初の修正</b><span>状態が「影響あり・一部修正」に変わる。勧告は透明性ログに登録される。</span></li>
+<li><b>機器の確認</b><span>NOCは保有機器のイメージのダイジェストを照合。アテステーションで、修正版が実際に動いている機器と、永続的な改ざんが残る機器を区別する。</span></li>
+<li><b>新たな欠陥</b><span>同じ連鎖の別の欠陥が公表され、同じダイジェストの状態が「影響あり」に戻る。ブログを読み直す必要はない。</span></li>
+<li><b>完了</b><span>「修正済み」は、ベンダーの受領証と新イメージのアテステーションがそろったときだけ受け入れる。サポート終了機器は交換対象として示される。</span></li>
+</ol>
+<p style="max-width:760px;margin-top:14px">同じループは、広く使われるランタイムの欠陥に直面するホスティング事業者や、多くのベンダーの機器に共通する部品にも適用できます。後者では、各ベンダーが自社製品について答えます。</p>
+</section>
+
+<section id="controls">
+<div class="eyebrow">安全性</div>
+<h2>シグナルを攻撃情報にしない</h2>
+<p style="max-width:760px">「まだ脆弱なのは誰か」という情報は、防御側と同じくらい攻撃者にも役立ちます。VSCFは、公開してよい製品の事実と、必要な相手だけが知るべき導入状況の事実とを分け、統制を二つに整理します。</p>
+<div class="controls">
+<div class="rule"><span class="badge">運用プラクティス</span><h3>運用者とベンダーが行うこと</h3><ul>
+<li><b>段階的な開示：</b>影響を受ける顧客が先に知り、一般公開は後。</li>
+<li><b>前方一致の照会とまとめての配信：</b>照会や通信から、どの資産を調べているかが漏れない。</li>
+<li><b>勧告の安全な取得：</b>行動する前に勧告そのものを検証する。</li>
+<li><b>単一のシグナルで自動停止しない：</b>調査してから行動する。</li>
+</ul></div>
+<div class="rule"><span class="badge">所管グループへ</span><h3>他の場でプロトコル作業が必要なもの</h3><ul>
+<li><b>必要な範囲での購読：</b>受信者は自分が運用するものの状態だけを受け取る。</li>
+<li><b>非対称な検証：</b>「修正済み」には「影響あり」より強い証拠を求める。</li>
+<li><b>利用目的の拘束：</b>透明性ログに記録し、マーケティングや格付けへの転用を防ぐ。</li>
+</ul></div>
+</div>
+</section>
+
+<section id="players">
+<div class="eyebrow">誰が何を得るか</div>
+<h2>各プレイヤーの位置づけ</h2>
+<div class="cards two" style="margin-top:20px">
+<div class="player wide">
+<span class="tag">ネットワーク運用者・NOC</span>
+<h3>「当てて祈る」から、行動できる状態情報と、修正の証明へ</h3>
+<ul>
+<li><b>早い警告。</b>公表を待たず、パッチより前に署名付きの状態が届く。</li>
+<li><b>保有機器への答えが数分で。</b>ダイジェストで照合するため、製品群ではなく個々の機器について影響が分かる。</li>
+<li><b>修正の証明。</b>稼働中イメージのアテステーションで「パッチ済み」と「修正済み」の差を埋める。アップグレード後も残る改ざんにも対応する。</li>
+<li><b>監査・規制当局への証拠。</b>いつ知り、何をし、いつ確認したかを示せる。</li>
+</ul>
+<p class="asks" style="margin-top:12px"><b>フレームワークがお願いすること：</b>ダイジェストで資産台帳を持つこと、運用しているものだけを購読すること、OPSECのリストで運用の経験を共有し、プラクティスを実際の運用に合ったものにすること。</p>
+</div>
+<div class="player"><span class="tag">機器・ソフトウェアのベンダー</span><h3>宣言・記録・発見</h3><p class="gets"><b>得るもの：</b>影響を受ける顧客に、速く、非公開で、検証可能に届く一つの経路。</p><p class="asks"><b>お願い：</b>署名付きの宣言と製品ごとの状態（VEX）を透明性ログに登録すること。アテステーション可能なイメージ。</p></div>
+<div class="player"><span class="tag">ホスティング・クラウド事業者</span><h3>対応・通知</h3><p class="gets"><b>得るもの：</b>念のための停止に頼らず、顧客のワークロードに対応できる根拠。</p><p class="asks"><b>お願い：</b>提供するランタイムやイメージについて状態を受け取り、中継すること。</p></div>
+<div class="player"><span class="tag">CVE・勧告の発行者</span><h3>発見</h3><p class="gets"><b>得るもの：</b>完全性を保ったまま適切な運用者に届く勧告。</p><p class="asks"><b>お願い：</b>欠陥がある仕様や機能を名指しする方法。時間とともに変わる状態。</p></div>
+<div class="player"><span class="tag">透明性ログ・アテステーションの提供者</span><h3>記録・検証</h3><p class="gets"><b>得るもの：</b>価値の高い新しい種類のステートメントと評価。</p><p class="asks"><b>お願い：</b>勧告と宣言のためのプロファイル。過去の評価が無効になったときの通知。</p></div>
+<div class="player"><span class="tag">SOCツール・資産グラフ</span><h3>対応</h3><p class="gets"><b>得るもの：</b>他組織から届く状態を、すでに持つ資産台帳と照合できる。</p><p class="asks"><b>お願い：</b>署名付き状態イベントの受け口。受領証を証拠として保存すること。</p></div>
+<div class="player"><span class="tag">各国のCSIRT・規制当局</span><h3>ループ全体</h3><p class="gets"><b>得るもの：</b>分野全体で、公表から修正確認までの時間を測れる。</p><p class="asks"><b>お願い：</b>署名付きの状態と受領証を証拠として認めること。ベンダーに機械可読な状態の公開を促すこと。</p></div>
+</div>
+</section>
+
+<section id="status">
+<div class="eyebrow">成熟度</div>
+<h2>今あるもの、足りないもの</h2>
+<table class="layers status">
+<tr><th>段階</th><th>構成要素</th><th>状態</th></tr>
+<tr><td>1 宣言</td><td>SBOM・HBOMの形式、部品の透明性メタデータ記録</td><td><span class="st draft">形式あり・草案</span></td></tr>
+<tr><td>2 記録</td><td>SCITTのアーキテクチャと受領証、その他の透明性ログ</td><td><span class="st prod">RFC・提供中</span></td></tr>
+<tr><td>3 検証</td><td>RATSのアーキテクチャ、アテステーション結果、ネットワーク機器ファームウェアのアテステーション</td><td><span class="st prod">RFC</span></td></tr>
+<tr><td>4 発見</td><td>CVE、CSAF、VEX</td><td><span class="st prod">運用中</span></td></tr>
+<tr><td>5 通知</td><td>OpenID Shared Signals Framework、ワークロード向けセキュリティ・イベントのプロファイル</td><td><span class="st draft">本体は最終版・プロファイルは草案</span></td></tr>
+<tr><td>6 対応</td><td>セキュリティ運用のガイダンス、資産グラフ</td><td><span class="st draft">草案・オープンソース</span></td></tr>
+<tr><td>接続</td><td>状態イベント中のダイジェスト、機器・ネットワーク機器向けシグナル、仕様レベルの欠陥の識別子、無効になった評価の通知</td><td><span class="st gap">未整備</span></td></tr>
+</table>
+<p style="max-width:760px;margin-top:14px">作業メモでは14の不足点を挙げています。いずれもOPSECでのプロトコル作業ではありません。各不足点は、その部品を所管するグループ（SCITT、RATS、OpenID Shared Signals WG、CVEコミュニティ、IETF仕様の欠陥を扱うディスパッチの手続き）に戻し、VSCFは名前を挙げるだけです。</p>
+</section>
+
+<section id="related">
+<div class="eyebrow">関連する取り組み</div>
+<h2>組み合わせるもので、競合しない</h2>
+<p style="max-width:760px">既存の取り組みはループの一部を扱っています。ネットワーク機器のソフトウェア構成情報、製品メタデータの透明性交換API、オープンソースの資産グラフ、CSAF、署名やビルド来歴の仕組みなどです。資産グラフは一つの組織の中で「何を運用しているか」に答えます。VSCFはそこに、組織をまたいで届く、ダイジェストをキーとした署名付きの状態と、その周りの運用プラクティスを加えます。またVSCFは、提案中のOPSEC憲章にある二つの項目、ベンダー側の協調的脆弱性開示と、運用者側のセキュリティ運用をつなぐ位置にあります。</p>
+</section>
+
+<section id="next">
+<div class="eyebrow">今後</div>
+<h2>現状と参加の方法</h2>
+<dl class="details">
+<div class="row"><dt>現在</dt><dd>IETF の OPSEC と practical-cybersecurity のメーリングリストで、再開予定の OPSEC WG の作業候補として提案（2026年12月5日）</dd></div>
+<div class="row"><dt>次</dt><dd>個人提出 Informational Internet-Draft（-00）：問題提起、6つの段階、NOCの運用プラクティスと統制、不足点の一覧</dd></div>
+<div class="row"><dt>検討の場</dt><dd>IETF OPSEC（提案中）。不足点は SCITT、RATS、OpenID Shared Signals WG、CVEコミュニティへ</dd></div>
+<div class="row"><dt>募集</dt><dd>共著者とレビュアー。特にネットワーク運用者とNOC・SOCの実務者。ベンダー、勧告の発行者、ログの運用者も歓迎</dd></div>
+</dl>
+<div class="btns"><a class="btn" href="mailto:tomsato@myauberge.jp?subject=VSCF">編集者に連絡</a><a class="btn alt" href="https://mailarchive.ietf.org/arch/browse/opsec/">OPSEC リストのアーカイブ</a><a class="btn alt" href="/ja/frameworks/">フレームワーク一覧</a></div>
+<p class="note" style="margin-top:28px">このフレームワークは、SOOSを含め、特定の企業や製品を名指ししません。実装にそれらは必要ありません。このページは便宜上SOOSプロジェクトが掲載しているもので、標準化団体や他の組織による推奨を意味しません。正式な内容は英語のInternet-Draft（準備中）です。最終更新：2026年12月15日。</p>
+</section>
+
+</main>
+<footer>
+<div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/frameworks/">Frameworks</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
+</footer>
+</body>
+</html>
