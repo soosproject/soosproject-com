@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vulnerability Supply Chain Framework (VSCF) — Sovereign Object OS Project</title>
+<meta name="description" content="A vendor-neutral operational practice that carries vulnerability status, with evidence, from component makers to network operators: six stages, one shared key, and controls so signals do not become attack intelligence.">
+<meta property="og:title" content="Vulnerability Supply Chain Framework (VSCF)">
+<meta property="og:description" content="A vendor-neutral operational practice that carries vulnerability status, with evidence, from component makers to network operators: six stages, one shared key, and controls so signals do not become attack intelligence.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#3451b2;--brand-dark:#2a3f8f;--brand-soft:#eef1fb;--bg:#fff;--surface:#f6f6f7;--border:#e2e2e5;--text:#1b1b1f;--muted:#5f5f6b;--dim:#8a8a96;
+--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{font-size:16px;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--brand)}
+nav{border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+.nav-brand{font-weight:600;font-size:15px;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+main{flex:1;max-width:960px;margin:0 auto;padding:64px 24px 80px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:20px;max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin-bottom:32px}
+p{color:var(--muted);margin-bottom:14px}
+p strong{color:var(--text)}
+section{margin-top:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.alt{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.alt:hover{border-color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--brand)}
+.card .body{font-size:14px;color:var(--muted);line-height:1.65}
+.card .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--brand)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.event-card{background:var(--brand-soft);border-color:#d5dcf4}
+.analogy{background:var(--brand-soft);border-radius:12px;padding:20px 24px;max-width:640px;margin-top:40px}
+.analogy-eq{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brand);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.analogy-eq .sep{color:var(--dim)}
+.analogy-prose{font-size:15px;color:var(--text)}
+.details{border-top:1px solid var(--border);margin:24px 0}
+.row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.row dt{color:var(--dim);font-weight:600}
+.row dd{color:var(--text)}
+ul.sessions{list-style:none;display:grid;gap:10px;margin:16px 0 8px}
+ul.sessions li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:15px}
+ul.sessions li span{display:block;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--dim);font-style:italic}
+hr{border:0;border-top:1px solid var(--border);margin:56px 0}
+.form-row{display:flex;max-width:460px;border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.form-row input{flex:1;border:0;padding:0 18px;min-height:44px;font:inherit;font-size:14px;outline:none}
+.form-row button{border:0;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 20px;cursor:pointer}
+.form-row button:hover{background:var(--brand-dark)}
+.form-caption{font-size:12px;color:var(--dim);margin-top:8px}
+.form-msg{display:none;font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+footer .links{display:flex;gap:20px}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+</style>
+<style>
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 10px}
+table.layers{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}
+table.layers th,table.layers td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+table.layers th{color:var(--dim);font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--dim);margin:22px 0 0}
+.hero-meta span strong{color:var(--text);font-weight:600}
+blockquote.chain{border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 12px 12px 0;padding:18px 22px;font-size:17px;line-height:1.6;color:var(--text);max-width:760px;margin:18px 0}
+ul.plain{margin:10px 0 0 20px;color:var(--muted);font-size:15px;display:grid;gap:6px;max-width:760px}
+ul.plain strong{color:var(--text)}
+.stack{display:grid;grid-template-columns:1fr 64px 64px 64px;gap:10px;margin-top:24px;max-width:860px}
+.stack .layers{display:grid;gap:6px}
+.lay{display:grid;grid-template-columns:34px 130px 1fr;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:14px}
+.lay .n{font-family:var(--mono);color:var(--brand);font-weight:500}
+.lay .name{font-weight:600;color:var(--text)}
+.lay .ask{color:var(--muted)}
+.lay.g-claim{background:#fff}
+.lay.g-record{background:var(--brand-soft);border-color:#d5dcf4}
+.cross{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;font-size:14px;letter-spacing:.04em}
+.cross.c2{background:#5a6fc4}.cross.c3{background:#8090d4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border);vertical-align:-1px;margin-right:6px}
+ol.walk{counter-reset:w;list-style:none;display:grid;gap:8px;margin-top:16px;max-width:760px}
+ol.walk li{counter-increment:w;display:grid;grid-template-columns:30px 110px 1fr;gap:10px;font-size:15px;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--border)}
+ol.walk li::before{content:counter(w);font-family:var(--mono);color:var(--brand)}
+ol.walk li b{color:var(--text)}
+.grades td:first-child{font-family:var(--mono);font-weight:500;color:var(--brand);white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.rule{border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.rule h3{font-size:16px}
+.rule p{font-size:14.5px;margin:6px 0 0}
+.rule .badge{margin-bottom:8px}
+.player{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.player h3{font-size:16px}
+.player p{font-size:14px;margin:6px 0 0}
+.player .gets,.player .asks{font-size:14px;color:var(--muted);margin-top:8px}
+.player .gets b,.player .asks b{color:var(--text);font-weight:600}
+.player.wide{grid-column:1/-1;background:var(--brand-soft);border-color:#d5dcf4}
+.player.wide h3{font-size:18px}
+.player.wide ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.player.wide ul b{color:var(--text)}
+table.status td:nth-child(3){white-space:nowrap}
+.st{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;padding:2px 8px}
+.st.prod{background:#e5f4e4;color:#24663a}.st.draft{background:#f9eeda;color:#8a5a00}.st.gap{background:#fbebeb;color:#9b2c2c}
+@media (max-width:760px){.stack{grid-template-columns:1fr 40px 40px 40px}.lay{grid-template-columns:26px 1fr}.lay .ask{grid-column:2}.rules{grid-template-columns:1fr}ol.walk li{grid-template-columns:24px 1fr}ol.walk li span{grid-column:2}}
+</style>
+<style>
+.loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.stage{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--surface);display:flex;flex-direction:column;gap:4px}
+.stage.inc{background:var(--brand-soft);border-color:#d5dcf4}
+.stage .n{font-family:var(--mono);font-size:12px;color:var(--brand);letter-spacing:.08em}
+.stage h3{font-size:17px;margin:0}
+.stage .by{font-size:13.5px;color:var(--text)}
+.stage .ask{font-size:13.5px;color:var(--muted)}
+.keybar{margin-top:12px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:600;padding:10px 16px;text-align:center}
+table.status td:first-child{white-space:nowrap}
+.keybar span{font-weight:400;opacity:.85}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.controls .rule ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.controls .rule ul b{color:var(--text)}
+@media (max-width:760px){.loop,.controls{grid-template-columns:1fr}table.status td:nth-child(3){white-space:normal}}
+</style>
+</head>
+<body>
+<nav><a class="nav-brand" href="/">Sovereign Object OS Project</a><div class="nav-links"><a href="/frameworks/" aria-current="page">Frameworks</a><a href="https://soosproject.ai/early-adopter">Early Adopters</a><a href="https://soosproject.ai/drafts" class="hide-sm">Drafts</a><a href="/events/">Events</a><a href="/ja/frameworks/vscf/">日本語</a><a href="https://github.com/soosproject" class="hide-sm">GitHub</a></div></nav>
+<main>
+
+<section style="margin-top:0">
+<div class="eyebrow"><a href="/frameworks/" style="text-decoration:none">Frameworks</a> / VSCF</div>
+<h1>Vulnerability Supply Chain Framework</h1>
+<p class="lead">An operational practice that carries vulnerability status, with evidence, from the people who build a component to the operators who run it, so an operator can answer "am I affected?" in minutes and accept "fixed" only with proof.</p>
+<div class="btns"><a class="btn" href="#loop">See the six stages</a><a class="btn alt" href="#players">What it means for you</a><a class="btn alt" href="mailto:tomsato@myauberge.jp?subject=VSCF">Contact the editor</a></div>
+<div class="hero-meta"><span><strong>Status</strong> Proposed to the IETF OPSEC community (5 December 2026); individual Informational draft in preparation</span><span><strong>Defines</strong> stages, a shared key, operating practice and controls</span><span><strong>Does not define</strong> any new protocol</span></div>
+</section>
+
+<section id="question">
+<div class="eyebrow">The question</div>
+<h2>"Am I affected, and is it really fixed?"</h2>
+<p style="max-width:760px">When a serious flaw is disclosed in a network appliance or a widely used component, every operator asks the same two questions. Today the answers travel by vendor blog posts, mailing lists and social media. Operators patch and assume, or take services offline as a precaution. Recent cases show the pattern:</p>
+<ul class="plain">
+<li><strong>Edge VPN appliances</strong> exploited while fully patched, with fixes arriving in stages over several weeks, so "patched" did not mean safe.</li>
+<li><strong>Firewall zero-days</strong> whose implants survived reboots and upgrades, which only a check of the running image could reveal.</li>
+<li><strong>Telecom edge routers</strong> compromised through vulnerabilities that had been public for years, because nobody could match the advisories to the devices in service.</li>
+<li><strong>A widely used web runtime flaw</strong> where the authoritative status signal was effectively social media, and hosting providers shut sites down rather than wait.</li>
+</ul>
+<p style="max-width:760px;margin-top:14px">Each piece needed to do better already exists or is being standardized: signed declarations of what a component contains, transparency logs, remote attestation, CVE and machine-readable advisories (CSAF/VEX), and shared security signals between organizations. What is missing is the practice that joins them into one loop, and the controls that stop the signals from becoming a map for attackers.</p>
+</section>
+
+<section id="loop">
+<div class="eyebrow">The loop</div>
+<h2>Six stages, one shared key</h2>
+<p style="max-width:760px">Stages 1 to 3 happen before anything goes wrong. Stages 4 to 6 are the incident path. Each stage is carried by existing work; VSCF says what each stage must hand to the next.</p>
+<div class="loop">
+<div class="stage"><span class="n">1</span><h3>Declare</h3><p class="by">Signed records of components and mitigated threats (SBOM, HBOM, TMIF)</p><p class="ask">What does this product contain and claim?</p></div>
+<div class="stage"><span class="n">2</span><h3>Anchor</h3><p class="by">Transparency logs and receipts (SCITT, or other logs)</p><p class="ask">Can anyone prove the record existed and was not changed?</p></div>
+<div class="stage"><span class="n">3</span><h3>Verify</h3><p class="by">Remote attestation against reference values (RATS)</p><p class="ask">Is the device actually running the declared image?</p></div>
+<div class="stage inc"><span class="n">4</span><h3>Discover</h3><p class="by">CVE plus per-product status (CSAF / VEX)</p><p class="ask">Under investigation, affected, not affected, or fixed?</p></div>
+<div class="stage inc"><span class="n">5</span><h3>Signal</h3><p class="by">Shared security events between organizations (OpenID SSF)</p><p class="ask">Who needs to know now, and only them?</p></div>
+<div class="stage inc"><span class="n">6</span><h3>Respond</h3><p class="by">NOC and SOC practice, inventory matching</p><p class="ask">Which of my devices, what action, and with what proof of fix?</p></div>
+</div>
+<div class="keybar">Artifact identity: the digest of the image or component <span>· mapped to names through the SBOM and to measurements through reference values</span></div>
+<p style="max-width:760px;margin-top:16px"><strong>Feedback.</strong> When a flaw turns out to be in a specification rather than one product, it goes back to the specification as an erratum, and vendors re-issue their declarations, so a claim that proved false is corrected rather than left to expire.</p>
+</section>
+
+<section id="case">
+<div class="eyebrow">Lead use case</div>
+<h2>An edge appliance, a flaw chain disclosed in stages</h2>
+<p style="max-width:760px">Network operations centres are the first audience: edge VPNs, firewalls and load balancers are where attackers have concentrated, and every recent case breaks at the same points.</p>
+<ol class="walk">
+<li><b>Day 0</b><span>The vendor sees exploitation. Status <em>under investigation</em> reaches its customers' NOCs as a signed event, before any patch exists.</span></li>
+<li><b>First fix</b><span>Status moves to <em>affected, partially fixed</em>, with the advisory registered on a transparency log.</span></li>
+<li><b>Fleet check</b><span>The NOC matches image digests across its fleet. Attestation shows which devices really run the fixed image, and which show persistent modification.</span></li>
+<li><b>New flaws</b><span>Further flaws in the chain are disclosed. Status returns to <em>affected</em> for the same digests, without anyone re-reading blog posts.</span></li>
+<li><b>Closure</b><span><em>Fixed</em> is accepted only with the vendor's receipt and attestation of the new image. End-of-support devices are flagged for replacement.</span></li>
+</ol>
+<p style="max-width:760px;margin-top:14px">The same loop covers hosting providers facing a widely used runtime flaw, and components shared by many vendors' devices, where each vendor must answer for its own products.</p>
+</section>
+
+<section id="controls">
+<div class="eyebrow">Safety</div>
+<h2>Signals must not become attack intelligence</h2>
+<p style="max-width:760px">A feed of "who is still vulnerable" is as useful to an attacker as to a defender. VSCF separates product facts, which can be public, from deployment facts, which are need-to-know, and sets out controls in two groups.</p>
+<div class="controls">
+<div class="rule"><span class="badge">Operating practice</span><h3>What operators and vendors do</h3><ul>
+<li><b>Tiered disclosure:</b> affected customers hear first, the public later.</li>
+<li><b>Prefix lookups and batched delivery,</b> so queries and traffic do not reveal which asset is being checked.</li>
+<li><b>Safe advisory fetch:</b> verify the advisory before acting on it.</li>
+<li><b>No automatic shutdown on a single signal:</b> investigate, then act.</li>
+</ul></div>
+<div class="rule"><span class="badge">Sent to owning groups</span><h3>What needs protocol work elsewhere</h3><ul>
+<li><b>Need-to-know subscription:</b> receivers get status only for what they run.</li>
+<li><b>Asymmetric verification:</b> "fixed" needs more proof than "affected".</li>
+<li><b>Purpose binding,</b> recorded on the transparency log, so signals are not reused for marketing or scoring.</li>
+</ul></div>
+</div>
+</section>
+
+<section id="players">
+<div class="eyebrow">Who gains what</div>
+<h2>Where each player fits</h2>
+<div class="cards two" style="margin-top:20px">
+<div class="player wide">
+<span class="tag">Network operators and NOCs</span>
+<h3>From "patch and hope" to status you can act on, and proof the fix is real</h3>
+<ul>
+<li><b>Earlier warning.</b> Signed status arrives before a patch exists, without waiting for public disclosure.</li>
+<li><b>Fleet answers in minutes.</b> Matching by digest says which devices are affected, not just which product lines.</li>
+<li><b>Proof of fix.</b> Attestation of the running image closes the gap between "patched" and "fixed", including implants that survive upgrades.</li>
+<li><b>Evidence for auditors and regulators</b> of when you knew, what you did and when it was verified.</li>
+</ul>
+<p class="asks" style="margin-top:12px"><b>What the framework asks in return:</b> keep an inventory by digest, subscribe only to what you run, and share operator experience on the OPSEC list so the practice reflects real operations.</p>
+</div>
+<div class="player"><span class="tag">Equipment and software vendors</span><h3>Declare, Anchor, Discover</h3><p class="gets"><b>Gains:</b> one channel to reach affected customers quickly, privately and verifiably.</p><p class="asks"><b>Asked:</b> signed declarations and per-product status (VEX), registered on a transparency log; attestable images.</p></div>
+<div class="player"><span class="tag">Hosting and cloud providers</span><h3>Respond, Signal</h3><p class="gets"><b>Gains:</b> a basis for acting on customer workloads without precautionary shutdowns.</p><p class="asks"><b>Asked:</b> receive and relay status for the runtimes and images you provide.</p></div>
+<div class="player"><span class="tag">CVE and advisory publishers</span><h3>Discover</h3><p class="gets"><b>Gains:</b> advisories that reach the right operators with integrity intact.</p><p class="asks"><b>Asked:</b> a way to name the specification or feature a flaw lives in; status that changes over time.</p></div>
+<div class="player"><span class="tag">Transparency log and attestation providers</span><h3>Anchor, Verify</h3><p class="gets"><b>Gains:</b> a new, high-value class of statements and appraisals.</p><p class="asks"><b>Asked:</b> profiles for advisory and declaration statements; a push when an earlier appraisal stops being valid.</p></div>
+<div class="player"><span class="tag">SOC tooling and inventory graphs</span><h3>Respond</h3><p class="gets"><b>Gains:</b> pushed status from other organizations to match against the inventory you already build.</p><p class="asks"><b>Asked:</b> intake for signed status events; storing receipts as evidence.</p></div>
+<div class="player"><span class="tag">National CSIRTs and regulators</span><h3>Across the loop</h3><p class="gets"><b>Gains:</b> measurable time from disclosure to verified fix, across a sector.</p><p class="asks"><b>Asked:</b> accept signed status and receipts as evidence; encourage vendors to publish machine-readable status.</p></div>
+</div>
+</section>
+
+<section id="status">
+<div class="eyebrow">Maturity</div>
+<h2>What exists today, and what is missing</h2>
+<table class="layers status">
+<tr><th>Stage</th><th>Building blocks</th><th>Status</th></tr>
+<tr><td>1 Declare</td><td>SBOM and HBOM formats; transparency metadata records for components</td><td><span class="st draft">Formats exist; drafts</span></td></tr>
+<tr><td>2 Anchor</td><td>SCITT architecture and receipts; other transparency logs</td><td><span class="st prod">RFCs, hosted services</span></td></tr>
+<tr><td>3 Verify</td><td>RATS architecture, attestation results, network-device firmware attestation</td><td><span class="st prod">RFCs</span></td></tr>
+<tr><td>4 Discover</td><td>CVE, CSAF, VEX</td><td><span class="st prod">In production</span></td></tr>
+<tr><td>5 Signal</td><td>OpenID Shared Signals Framework; workload security event profile</td><td><span class="st draft">Final spec; profile in draft</span></td></tr>
+<tr><td>6 Respond</td><td>Security operations guidance; inventory graphs</td><td><span class="st draft">Drafts, open source</span></td></tr>
+<tr><td>Joins</td><td>Digest in status events; device and network-equipment signals; spec-level flaw identifiers; push of invalidated appraisals</td><td><span class="st gap">Gap</span></td></tr>
+</table>
+<p style="max-width:760px;margin-top:14px">The working notes list fourteen gaps. None is OPSEC protocol work: each goes back to the group that owns the piece (SCITT, RATS, the OpenID Shared Signals WG, the CVE community, and the dispatch process for flaws in IETF specifications), and VSCF only names it.</p>
+</section>
+
+<section id="related">
+<div class="eyebrow">Related work</div>
+<h2>Composes, does not compete</h2>
+<p style="max-width:760px">Prior work covers pieces of the loop: software inventories carried for network devices, transparency exchange APIs for product metadata, open-source inventory graphs, CSAF, signing and build-provenance schemes. An inventory graph answers "what do I run?" inside one organization; VSCF adds what feeds it across organizations: pushed, signed status keyed by digest, and the operating practice around it. VSCF also sits between two items in the proposed OPSEC charter, coordinated vulnerability disclosure on the vendor side and security operations on the operator side, and connects them.</p>
+</section>
+
+<section id="next">
+<div class="eyebrow">Next</div>
+<h2>Status and how to take part</h2>
+<dl class="details">
+<div class="row"><dt>Now</dt><dd>Proposed on the IETF OPSEC and practical-cybersecurity lists (5 December 2026) as candidate work for a reopened OPSEC working group</dd></div>
+<div class="row"><dt>Next</dt><dd>Individual Informational Internet-Draft (-00): problem statement, the six stages, NOC practice and controls, gap list</dd></div>
+<div class="row"><dt>Venues</dt><dd>IETF OPSEC (proposed); gaps to SCITT, RATS, OpenID Shared Signals WG and the CVE community</dd></div>
+<div class="row"><dt>Looking for</dt><dd>Co-authors and reviewers, above all network operators and NOC/SOC practitioners; also vendors, advisory publishers and log operators</dd></div>
+</dl>
+<div class="btns"><a class="btn" href="mailto:tomsato@myauberge.jp?subject=VSCF">Contact the editor</a><a class="btn alt" href="https://mailarchive.ietf.org/arch/browse/opsec/">OPSEC list archive</a><a class="btn alt" href="/frameworks/">All frameworks</a></div>
+<p class="note" style="margin-top:28px">The framework names no company or product, SOOS included, and none is required to implement it. This page is hosted by the SOOS project for convenience; listing it here does not imply endorsement by any standards body or organization. Last updated 15 December 2026.</p>
+</section>
+
+</main>
+<footer>
+<div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/frameworks/">Frameworks</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
+</footer>
+</body>
+</html>
