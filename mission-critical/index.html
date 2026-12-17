@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What it takes to run AI agents in mission-critical environments — Sovereign Object OS Project</title>
-<meta name="description" content="Agents are kept out of mission-critical systems by the ground they run on, not the models. Five key components: confidential execution in a TEE, agent identity, deterministic programming, governance as rules as code, and tamper-evident audit.">
+<meta name="description" content="Agents are kept out of mission-critical systems by the ground they run on, not the models. Six key components: confidential execution in a TEE, agent identity, deterministic programming, governance as rules as code, tamper-evident audit, and remediation across the supply chain.">
 <meta property="og:title" content="What does it take to run AI agents in mission-critical environments?">
-<meta property="og:description" content="Five key components: confidential execution, agent identity, deterministic programming, governance as rules as code, and tamper-evident audit.">
+<meta property="og:description" content="Six key components: confidential execution, agent identity, deterministic programming, governance as rules as code, tamper-evident audit, and remediation.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -123,7 +123,7 @@ table.status td:nth-child(3){white-space:nowrap}
 .stage .ask{font-size:13.5px;color:var(--muted)}
 .keybar{margin-top:12px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:600;padding:10px 16px;text-align:center}
 table.status td:first-child{white-space:nowrap}
-.keybar span{font-weight:400;opacity:.85}
+.keybar a{font-weight:600}.keybar span{font-weight:400;opacity:.85}
 .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
 .controls .rule ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
 .controls .rule ul b{color:var(--text)}
@@ -158,7 +158,7 @@ ol.qs{list-style:none;counter-reset:q;display:grid;gap:14px;margin-top:20px;max-
 ol.qs li{counter-increment:q;border-left:3px solid var(--brand);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 18px;font-size:15px;color:var(--muted)}
 ol.qs li b{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
 ol.qs li b::before{content:"Q" counter(q) "  ";font-family:var(--mono);color:var(--brand);font-weight:500}
-.comp-index{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
+.comp-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
 .comp-index a{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface);text-decoration:none;color:var(--text);font-weight:600;font-size:15px;display:flex;flex-direction:column;gap:6px}
 .comp-index a:hover{border-color:var(--brand)}
 .comp-index span{font-family:var(--mono);font-size:12px;color:var(--brand);font-weight:500}
@@ -193,8 +193,8 @@ section.comp{border-top:1px solid var(--border);padding-top:48px;margin-top:56px
 <section style="margin-top:0">
 <div class="eyebrow">Discussion</div>
 <h1>What does it take to run AI agents in mission-critical environments?</h1>
-<p class="lead">Agents are kept out of the systems that matter most because of the ground they run on, not because of the models. We see five key components that have to be in place: confidential execution, agent identity, deterministic programming, governance, and tamper-evident audit. This page sets out each one, and the questions we think are still open.</p>
-<div class="btns"><a class="btn" href="#components">The five components</a><a class="btn alt" href="#open">Open questions</a><a class="btn alt" href="mailto:tomsato@myauberge.jp?subject=Mission-critical%20agents">Discuss with us</a></div>
+<p class="lead">Agents are kept out of the systems that matter most because of the ground they run on, not because of the models. We see six key components that have to be in place: confidential execution, agent identity, deterministic programming, governance, tamper-evident audit, and remediation when something goes bad. This page sets out each one, and the questions we think are still open.</p>
+<div class="btns"><a class="btn" href="#components">The six components</a><a class="btn alt" href="#open">Open questions</a><a class="btn alt" href="mailto:tomsato@myauberge.jp?subject=Mission-critical%20agents">Discuss with us</a></div>
 <div class="hero-meta"><span><strong>Audience</strong> CISOs, system integrators, model and platform providers, regulators</span><span><strong>Position of</strong> the SOOS project</span><span><strong>Status</strong> Open for discussion, December 2026</span></div>
 </section>
 
@@ -213,7 +213,7 @@ section.comp{border-top:1px solid var(--border);padding-top:48px;margin-top:56px
 
 <section id="components">
 <div class="eyebrow">The answer</div>
-<h2>Five key components of a mission-critical agent</h2>
+<h2>Six key components of a mission-critical agent</h2>
 <p style="max-width:760px">Each component answers a question a CISO asks before saying yes. None of them can live inside the model or inside one company's gateway, and none is enough alone: they hold together or not at all.</p>
 <div class="comp-index">
 <a href="#c-tee"><span>1</span>Confidential execution<em>Where do the agent, the model and the data live?</em></a>
@@ -221,6 +221,7 @@ section.comp{border-top:1px solid var(--border);padding-top:48px;margin-top:56px
 <a href="#c-code"><span>3</span>Deterministic programming<em>Can I review and test what it will do?</em></a>
 <a href="#c-gov"><span>4</span>Governance<em>Which rules apply, and who checks every move?</em></a>
 <a href="#c-audit"><span>5</span>Audit and compliance<em>Can anyone prove what happened?</em></a>
+<a href="#c-remed"><span>6</span>Remediation<em>What if something in the stack goes bad?</em></a>
 </div>
 </section>
 
@@ -259,7 +260,7 @@ section.comp{border-top:1px solid var(--border);padding-top:48px;margin-top:56px
 <div class="card"><span class="tag">Mandate</span><h3>What it may do</h3><div class="body">A signed token stating on whose behalf, for which task, within which limits and until when. Delegating to a sub-agent can only narrow a mandate, never widen it, and every link is checked against its live parent.</div></div>
 </div>
 <ul class="plain" style="margin-top:20px">
-<li><strong>A mandate can be stopped everywhere.</strong> Its principal, the kernel (on its own verified evidence) or the operator can suspend or revoke it. The change travels as a signed event over Shared Signals, so every domain the agent works in stops acting on it at once, without waiting for a token to expire.</li>
+<li><strong>A mandate can be stopped everywhere.</strong> Its principal, the kernel (on its own verified evidence) or the operator can suspend or revoke it, and every domain the agent works in stops acting on it at once. See <a href="#c-remed">remediation</a>.</li>
 <li><strong>Other organizations can ask.</strong> A receiving site can ask the kernel "is this your agent, and what is its mandate?", and report a violation back.</li>
 </ul>
 <p class="refs">Specifications: <a href="https://soosproject.ai/drafts/mjwt">MJWT</a> (mandate) · <a href="https://soosproject.ai/drafts/mad">MAD</a> (delegation) · Party Registry · <a href="/frameworks/#liveness">agent liveness</a> · <a href="/frameworks/#suspension">cross-domain suspension</a> · <a href="/frameworks/#pah">proof of accountable human</a></p>
@@ -320,10 +321,33 @@ section.comp{border-top:1px solid var(--border);padding-top:48px;margin-top:56px
 <p class="refs">Specifications: <a href="https://soosproject.ai/drafts/gar">GAR</a> · <a href="https://soosproject.ai/drafts/hem">HEM</a> · <a href="/frameworks/#refarch">audit reference architecture</a></p>
 </section>
 
+<section id="c-remed" class="comp">
+<div class="comp-head"><span class="num">6</span><div><div class="eyebrow" style="margin:0">Component</div><h2>Remediation: when something in the stack goes bad</h2></div></div>
+<p class="lead" style="margin-bottom:18px">In a mission-critical setting, something will fail: a chip firmware flaw, a TEE vulnerability, a compromised model, a library in the kernel, a rogue agent. The question is not whether, but how fast the operator knows which agents are affected, stops them everywhere, and proves the fix is real.</p>
+<div class="loop" style="max-width:900px">
+<div class="stage"><span class="n">1</span><h3>Declare</h3><p class="by">Signed records of what each layer contains: chip, firmware, kernel build, model, agent code, tools</p></div>
+<div class="stage"><span class="n">2</span><h3>Anchor</h3><p class="by">Registered on a transparency ledger, so no one can change a declaration after the fact</p></div>
+<div class="stage"><span class="n">3</span><h3>Verify</h3><p class="by">Attestation that the kernel and agents actually run what was declared</p></div>
+<div class="stage inc"><span class="n">4</span><h3>Discover</h3><p class="by">A flaw is disclosed; status per component: under investigation, affected, fixed</p></div>
+<div class="stage inc"><span class="n">5</span><h3>Signal</h3><p class="by">Signed events reach every domain that runs the affected component, and only them</p></div>
+<div class="stage inc"><span class="n">6</span><h3>Respond</h3><p class="by">The kernel finds affected agents, holds or stops them, and restarts them on a verified fix</p></div>
+</div>
+<div class="keybar">The same loop as <a href="/frameworks/vscf/" style="color:#fff">VSCF</a>, extended from network equipment to every layer an agent depends on</div>
+<ul class="plain" style="margin-top:20px">
+<li><strong>Agent management: know your fleet by digest.</strong> The kernel knows which agent instances run on which kernel build, model version and tools, and on which hardware. "Which of my agents are affected?" takes minutes, not an investigation.</li>
+<li><strong>The kill switch is in place before it is needed.</strong> Every agent can be suspended or stopped locally, and its mandates suspended across every domain it works in, by signed event over Shared Signals. Missing heartbeats stop an agent that cannot be reached.</li>
+<li><strong>Hold first, revoke on evidence.</strong> An unverified outside signal places agents on hold; the kernel revokes only on verified evidence, or on the principal's or operator's decision. A false alarm does not shut down a plant.</li>
+<li><strong>"Fixed" needs proof.</strong> An agent returns to work only on a kernel and components whose fix is attested, with mandates reissued. Patched is not the same as fixed.</li>
+<li><strong>Every step is recorded:</strong> when the operator knew, which agents were held, what was stopped and when the fix was verified. That record is what an auditor or regulator asks for after an incident.</li>
+<li><strong>Signals stay defensive.</strong> Which agent or component is still vulnerable is need-to-know: receivers get status only for what they run.</li>
+</ul>
+<p class="refs">Specifications: <a href="/frameworks/vscf/">VSCF</a> · <a href="/frameworks/#suspension">cross-domain suspension (kill switch)</a> · <a href="/frameworks/#liveness">agent liveness</a> · <a href="https://soosproject.ai/drafts/grp">GRP</a> (remediation) · <a href="https://soosproject.ai/drafts/kia">KIA</a></p>
+</section>
+
 <section id="task">
 <div class="eyebrow">Putting it together</div>
 <h2>One task across two domains, from start to stop</h2>
-<p style="max-width:760px">The procurement order again, with all five components in place.</p>
+<p style="max-width:760px">The procurement order again, with all six components in place.</p>
 <ol class="walk">
 <li><b>Spawn</b><span>Domain A's kernel starts the agent with a mandate and references to the rules that apply, by issuer and version.</span></li>
 <li><b>Request</b><span>The agent presents its request to Domain B, with its mandate and evidence of where and how it runs.</span></li>
@@ -359,7 +383,7 @@ section.comp{border-top:1px solid var(--border);padding-top:48px;margin-top:56px
 <li><b>Who operates the ledgers?</b>Transparency logs must be trusted by both sides of a boundary. Is one per sector enough, does each jurisdiction need its own, and how do they cross-check?</li>
 <li><b>Where does the human decide, and how do we keep that meaningful?</b>Escalation to a person must not become rubber-stamping at scale. What makes a human decision accountable rather than ceremonial?</li>
 <li><b>How do risk signals stay defensive?</b>A feed of which agent or component is compromised is useful to attackers too. How far should need-to-know delivery and purpose binding go?</li>
-<li><b>What is missing from these five?</b>Certification, liability terms, operations runbooks, incident response: tell us what still stops you from taking agents into critical systems today.</li>
+<li><b>What is missing from these six?</b>Certification, liability terms, operations runbooks, incident response: tell us what still stops you from taking agents into critical systems today.</li>
 </ol>
 </section>
 
