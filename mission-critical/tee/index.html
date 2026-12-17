@@ -272,7 +272,7 @@ table.layers td:first-child{white-space:nowrap}
 <tr><th>What</th><th>Where</th><th>Protected by</th></tr>
 <tr><td><strong>Kernel</strong></td><td>CPU TEE</td><td>Measured launch; keys released only after attestation</td></tr>
 <tr><td><strong>Agents</strong></td><td>CPU TEE, managed by the kernel</td><td>Per-agent identity; can act only through the gateway</td></tr>
-<tr><td><strong>Model</strong></td><td>GPU TEE, or an external API for cleared data</td><td>GPU confidential computing; weights encrypted at rest</td></tr>
+<tr><td><strong>Model</strong></td><td>GPU TEE, or an external API for cleared data (<a href="/mission-critical/models/">how the kernel chooses</a>)</td><td>GPU confidential computing; weights encrypted at rest</td></tr>
 <tr><td><strong>Kernel records (KGA)</strong></td><td>CPU TEE data store, anchored to a ledger</td><td>Written only by the kernel; append-only, signed, hash-chained</td></tr>
 <tr><td><strong>Agent outputs (AGA)</strong></td><td>CPU TEE data store</td><td>Lineage recorded; as restricted as the most restricted input</td></tr>
 <tr><td><strong>External data (EIA)</strong></td><td>CPU TEE data store</td><td>Tagged by origin; treated as data, never as instructions; expires with its source</td></tr>
