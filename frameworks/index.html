@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frameworks — Sovereign Object OS Project</title>
-<meta name="description" content="Vendor-neutral frameworks for agentic AI: trust chain, audit, cross-domain agent suspension, vulnerability supply chain, rules as code, proof of accountable human and agent liveness.">
+<meta name="description" content="Vendor-neutral frameworks for agentic AI, explained: what problem each one solves, where it sits in the trust chain, what exists today, and how to take part.">
 <meta property="og:title" content="Frameworks — Sovereign Object OS Project">
 <meta property="og:description" content="Vendor-neutral frameworks for agentic AI: trust chain, audit, cross-domain agent suspension, vulnerability supply chain, rules as code, proof of accountable human and agent liveness.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -85,17 +85,160 @@ table.layers th{color:var(--dim);font-weight:600}
 @media (max-width:760px){.principles{grid-template-columns:1fr}.fw .meta{grid-template-columns:1fr}}
 </style>
 
+<style>
+.example{display:grid;grid-template-columns:110px 1fr;gap:0;border-top:1px solid var(--border);margin-top:20px}
+.example>div{padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.example .when{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding-top:17px}
+.example .what{color:var(--text)}
+.example .what span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.example a{font-weight:600;text-decoration:none}
+.map{border-collapse:collapse;width:100%;font-size:14px;margin-top:20px}
+.map th,.map td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+.map th{color:var(--dim);font-weight:600;font-size:13px}
+.map td.layer{font-weight:600;color:var(--text);width:130px}
+.map td.layer span{display:block;font-weight:400;color:var(--dim);font-size:12.5px}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;border-radius:10px;padding:2px 10px;margin:2px 6px 2px 0;background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.chip.ps{background:#f3efe6;color:#6b5418}
+.map tr.cross td{background:var(--surface)}
+.scale{display:flex;flex-wrap:wrap;gap:0;margin-top:18px;font-size:13.5px}
+.scale div{flex:1 1 160px;border:1px solid var(--border);border-left:0;padding:12px 14px;color:var(--muted)}
+.scale div:first-child{border-left:1px solid var(--border);border-radius:10px 0 0 10px}
+.scale div:last-child{border-radius:0 10px 10px 0}
+.scale strong{display:block;color:var(--text);font-size:14px;margin-bottom:2px}
+.scale .n{font-family:var(--mono);font-size:11px;color:var(--brand)}
+.badge.ps{color:#6b5418;background:#f3efe6}
+@media (max-width:760px){.example{grid-template-columns:1fr}.example .when{padding-bottom:0;border-bottom:0}.scale div{border-left:1px solid var(--border);border-radius:0!important}}
+</style>
 </head>
 <body>
-<nav><a class="nav-brand" href="/">Sovereign Object OS Project</a><div class="nav-links"><a href="/frameworks/" aria-current="page">Frameworks</a><a href="https://soosproject.ai/early-adopter">Early Adopters</a><a href="https://soosproject.ai/drafts" class="hide-sm">Drafts</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject" class="hide-sm">GitHub</a></div></nav>
+<nav><a class="nav-brand" href="/">Sovereign Object OS Project</a><div class="nav-links"><a href="/frameworks/" aria-current="page">Frameworks</a><a href="https://soosproject.ai/early-adopter">Early Adopters</a><a href="https://soosproject.ai/drafts" class="hide-sm">Drafts</a><a href="/events/">Events</a><a href="/ja/frameworks/">日本語</a><a href="https://github.com/soosproject" class="hide-sm">GitHub</a></div></nav>
 <main>
 <section style="margin-top:0">
 <div class="eyebrow">Frameworks</div>
-<h1>Vendor-neutral frameworks for agentic AI</h1>
-<p class="lead">Each framework describes how existing open protocols fit together to solve one problem that no single company can solve alone. They are written for everyone who has to implement them, and they are developed in open standards venues.</p>
+<h1>Open frameworks for AI agents you can hold to account</h1>
+<p class="lead">When an AI agent acts for a person or a company, several questions have no shared answer yet. Who allowed it? Which rules applied? Can it be stopped everywhere at once? What did it actually do? Each framework here answers one of those questions by fitting existing open protocols together, so that competing vendors can all implement the same answer.</p>
+<div class="btns"><a class="btn" href="#example">See one example</a><a class="btn alt" href="#frameworks">Go to the frameworks</a></div>
 </section>
 
-<section style="margin-top:40px" id="neutrality">
+<section id="example" style="margin-top:56px">
+<div class="eyebrow">One example</div>
+<h2>An agent books a hotel and pays for it</h2>
+<p style="max-width:760px">Alice asks her travel agent, an AI agent run by a travel company, to book one room for two nights under a price limit and pay with her card. The hotel takes bookings through an agent of its own. Here is where each framework comes in.</p>
+<div class="example">
+<div class="when">Before</div>
+<div class="what">Alice gives the authority, with limits. <span>Which human authorized this, through which delegation chain, and within what limits? <a href="#pah">Proof of Accountable Human</a></span></div>
+<div class="when">Before</div>
+<div class="what">The agent finds which rules apply. <span>Cancellation terms, consumer rules and the travel company's own policy, published in a form the agent can evaluate and later prove it followed. <a href="#rac">Rules as Code</a></span></div>
+<div class="when">During</div>
+<div class="what">The hotel decides whether to trust the request. <span>What hardware, platform and organization the agent ran on, and what evidence backs each claim. <a href="#s2a">Silicon-to-Action Trust Chain</a></span></div>
+<div class="when">During</div>
+<div class="what">The travel company finds its agent has been compromised. <span>A stop order reaches the hotel and the payment provider, and each proves it closed the agent's access. <a href="#suspension">Agent Suspension</a></span></div>
+<div class="when">During</div>
+<div class="what">The agent goes quiet. <span>Is it still working, stalled or gone? A signed heartbeat answers without trusting the agent's own word. <a href="#liveness">Agent Liveness</a></span></div>
+<div class="when">After</div>
+<div class="what">Two weeks later, the hotel says no booking exists. <span>Each side holds its own tamper-evident record of what was dispatched and what was observed. An arbitrator can check both without trusting either. <a href="#refarch">AI Audit Reference Architecture</a></span></div>
+<div class="when">Any time</div>
+<div class="what">A flaw is found in a library the agent platform uses. <span>The news reaches the operators who run it, with evidence of who is affected and whether the fix is really in place. <a href="#vscf">Vulnerability Supply Chain</a></span></div>
+</div>
+</section>
+
+<section id="map" style="margin-top:56px">
+<div class="eyebrow">The map</div>
+<h2>Where each framework sits</h2>
+<p style="max-width:760px">The <a href="/frameworks/s2a/">Silicon-to-Action Trust Chain</a> divides an agent's action into layers, from the chip it ran on to the action it took. It is the map the other frameworks hang on. Each one covers the layers where its question is answered.</p>
+<table class="map">
+<tr><th>Layer</th><th>The question at this layer</th><th>Frameworks</th></tr>
+<tr><td class="layer">Action</td><td>What did the agent dispatch, and what actually happened?</td><td><a class="chip" href="#refarch">Audit Reference Architecture</a></td></tr>
+<tr><td class="layer">Rule</td><td>Which rules applied, and were they followed?</td><td><a class="chip" href="#rac">Rules as Code</a></td></tr>
+<tr><td class="layer">Authority</td><td>Who allowed this, and within what limits, at that moment?</td><td><a class="chip ps" href="#pah">Proof of Accountable Human</a> <a class="chip" href="#refarch">Audit Reference Architecture</a></td></tr>
+<tr><td class="layer">Agent</td><td>Which agent instance is this, and is it alive?</td><td><a class="chip ps" href="#liveness">Agent Liveness</a> <a class="chip" href="#suspension">Agent Suspension</a></td></tr>
+<tr><td class="layer">Kernel, Platform</td><td>What software did it run on, and was it intact?</td><td><a class="chip" href="#vscf">Vulnerability Supply Chain</a></td></tr>
+<tr><td class="layer">Place, Silicon</td><td>Where, and on what hardware?</td><td><a class="chip" href="#s2a">S2A</a> (all layers)</td></tr>
+<tr class="cross"><td class="layer">Signals <span>across layers</span></td><td>How do other organizations learn that something changed?</td><td><a class="chip" href="#suspension">Agent Suspension</a> <a class="chip" href="#vscf">Vulnerability Supply Chain</a></td></tr>
+<tr class="cross"><td class="layer">Ledger <span>across layers</span></td><td>How is evidence kept so that nobody can quietly change it?</td><td><a class="chip" href="#refarch">Audit Reference Architecture</a> <a class="chip" href="#vscf">Vulnerability Supply Chain</a></td></tr>
+</table>
+<p class="note" style="margin-top:12px">Simplified. The S2A explainer has the full layer definitions, the cross-cutting Jurisdiction element, and evidence grades.</p>
+</section>
+
+<section id="status" style="margin-top:56px">
+<div class="eyebrow">How far along</div>
+<h2>One scale for every framework</h2>
+<div class="scale">
+<div><span class="n">1</span><strong>Problem statement</strong>The problem and requirements are written down. No solution yet.</div>
+<div><span class="n">2</span><strong>In preparation</strong>A draft or proposal is being written. Co-authors welcome.</div>
+<div><span class="n">3</span><strong>Internet-Draft posted</strong>A public draft is in a standards venue, open for review.</div>
+<div><span class="n">4</span><strong>Adopted</strong>A working group has adopted it. The venue now controls the text.</div>
+</div>
+</section>
+
+<section id="frameworks" style="margin-top:56px">
+<div class="eyebrow">The frameworks</div>
+<h2>Five frameworks</h2>
+
+<article class="fw" id="s2a">
+<span class="badge">3 · Internet-Draft -00</span>
+<h3>Silicon-to-Action Trust Chain (S2A)</h3>
+<p class="q">How can anyone verify an agent's action all the way down to the hardware it ran on, and the jurisdiction it ran in?</p>
+<p>An eight-layer map from silicon to action (Silicon, Place, Platform, Kernel, Agent, Authority, Rule, Action), with Ledger, Signals and Jurisdiction cutting across them, and evidence grades for each layer. It shows each player where it fits and what evidence it must produce. Protocols are referenced, not defined.</p>
+<dl class="meta"><dt>For</dt><dd>Chip, cloud and platform vendors, agent developers, auditors</dd><dt>Today</dt><dd>Individual Informational draft at the IETF; explainer on this site</dd><dt>Venue</dt><dd>IETF (individual Informational draft); OpenID Shared Signals WG</dd><dt>Links</dt><dd><a href="/frameworks/s2a/">Explainer</a> · <a href="https://datatracker.ietf.org/doc/draft-sato-s2a-trust-chain/">draft-sato-s2a-trust-chain</a></dd></dl>
+</article>
+
+<article class="fw" id="refarch">
+<span class="badge">3 · Internet-Draft -03</span>
+<h3>AI Audit Reference Architecture</h3>
+<p class="q">When an agent acts, how does someone who wasn't there establish what actually happened, without trusting the agent's own account?</p>
+<p>Seven stages for producing, protecting and verifying records of an agent's delegated actions: intent and authority captured before acting, records made by a component the agent does not control, what was dispatched kept apart from what was observed, and six checks an outside reader can run. Records exist to give the person the agent acts for, and each counterparty, evidence of what was done in their name. Implementable today with published standards.</p>
+<dl class="meta"><dt>For</dt><dd>Agent runtime builders, operators, auditors, regulators</dd><dt>Today</dt><dd>Internet-Draft -03; a reference verifier with test vectors that other implementations have matched</dd><dt>Venue</dt><dd>IETF (individual draft, input to the proposed AUDIT work)</dd><dt>Links</dt><dd><a href="https://soosproject.ai/audit/">Overview</a> · <a href="https://datatracker.ietf.org/doc/draft-sato-agent-accountability-refarch/">draft-sato-agent-accountability-refarch</a> · <a href="https://github.com/TomSatoGH/agent-audit-refarch">GitHub and verifier</a></dd></dl>
+</article>
+
+<article class="fw" id="suspension">
+<span class="badge">2 · In preparation</span>
+<h3>Cross-Domain Agent Suspension and Revocation</h3>
+<p class="q">When an agent must be stopped, how does every organization it is acting in learn about it, act on it, and prove that it did?</p>
+<p>Suspending and revoking agents across trust domains with the OpenID Shared Signals Framework, with evidence that each receiving domain has closed the agent's access. Voluntary, and implementable by any model developer, cloud or enterprise.</p>
+<dl class="meta"><dt>For</dt><dd>Model developers, clouds, identity providers, enterprises running agents</dd><dt>Today</dt><dd>Framework text and a Mandate Lifecycle Events profile on GitHub</dd><dt>Venue</dt><dd>OpenID Foundation, Shared Signals WG</dd><dt>Links</dt><dd><a href="https://github.com/TomSatoGH/agent-suspension-framework">Framework</a> · <a href="https://github.com/soosproject/MLE">Mandate Lifecycle Events profile</a></dd></dl>
+</article>
+
+<article class="fw" id="vscf">
+<span class="badge">2 · In preparation</span>
+<h3>Vulnerability Supply Chain Framework (VSCF)</h3>
+<p class="q">How does a vulnerability in a component travel, with evidence, from the people who build it to the operators who must act on it?</p>
+<p>An operational practice in six stages: Declare, Anchor, Verify, Discover, Signal, Respond. It composes existing work (transparency logs, remote attestation, CVE, CSAF and VEX, and shared signals) around the identity of each artifact, and defines no new protocol.</p>
+<dl class="meta"><dt>For</dt><dd>Network and platform operators, software suppliers, security teams</dd><dt>Today</dt><dd>Explainer on this site; individual draft planned</dd><dt>Venue</dt><dd>IETF OPSEC (proposed). Co-authors welcome.</dd><dt>Links</dt><dd><a href="/frameworks/vscf/">Explainer</a></dd></dl>
+</article>
+
+<article class="fw" id="rac">
+<span class="badge">2 · In preparation</span>
+<h3>Rules as Code for AI Agents</h3>
+<p class="q">How can rules of any origin be published, discovered and evaluated by agents, and compliance be proved afterwards?</p>
+<p>Interoperability for machine-readable rules: publication, discovery, evaluation and proof of compliance. It does not write or interpret law; that stays with rule-makers.</p>
+<dl class="meta"><dt>For</dt><dd>Regulators and standards bodies, compliance teams, agent developers</dd><dt>Today</dt><dd>Side meeting held at IETF 127; research group proposal being written</dd><dt>Venue</dt><dd>IRTF (proposed research group)</dd><dt>Links</dt><dd>Proposal to follow</dd></dl>
+</article>
+
+<h2 style="margin-top:48px">Two problem statements</h2>
+<p style="max-width:760px">These name a problem and its requirements before anyone proposes a solution. Comments on the problem itself are the most useful input at this stage.</p>
+
+<article class="fw" id="pah">
+<span class="badge ps">1 · Problem statement</span>
+<h3>Proof of Accountable Human</h3>
+<p class="q">Not just whether a human is present, but which human authorized an action, through which delegation chain, and within what limits?</p>
+<p>Separates four questions that are often merged: uniqueness, liveness, authorship and accountability. Sets privacy requirements so that an agent's actions can be tied to an accountable human without a global identity.</p>
+<dl class="meta"><dt>For</dt><dd>Identity providers, relying parties, anyone accepting actions from agents</dd><dt>Today</dt><dd>Problem statement being written</dd><dt>Venue</dt><dd>Under discussion</dd><dt>Links</dt><dd>To follow</dd></dl>
+</article>
+
+<article class="fw" id="liveness">
+<span class="badge ps">1 · Problem statement</span>
+<h3>Agent Liveness</h3>
+<p class="q">Is my agent still alive and working, and can anyone check that without trusting the agent's own word?</p>
+<p>Signed heartbeats that let a principal, a gateway or another organization confirm an agent instance is running and healthy. Operational health (stalled, looping, gone) is kept separate from acting outside a mandate, which is a different signal.</p>
+<dl class="meta"><dt>For</dt><dd>Agent operators, gateways, organizations receiving agent traffic</dd><dt>Today</dt><dd>Problem statement on GitHub</dd><dt>Venue</dt><dd>Open. Implementer questions raised in the OpenID Shared Signals WG.</dd><dt>Links</dt><dd><a href="https://github.com/TomSatoGH/agent-liveness">GitHub</a></dd></dl>
+</article>
+
+<h3 style="margin-top:32px">Related</h3>
+<ul style="margin:10px 0 0 20px;color:var(--muted);font-size:14.5px"><li><a href="https://datatracker.ietf.org/doc/draft-mih-sato-agent-accountability-composition/">Agent Accountability Composition (CAN / WHO / WHAT / AUDIT)</a>: a co-authored IETF draft on how separately produced authority, action and audit records fit together</li><li><a href="/mission-critical/">What it takes to run AI agents in mission-critical environments</a>: a SOOS project discussion page on how these frameworks combine</li></ul>
+</section>
+
+<section id="neutrality">
 <div class="eyebrow">Why neutral</div>
 <h2>Frameworks belong to the people who implement them</h2>
 <p style="max-width:760px">A framework is only useful if competitors can all adopt it. So these frameworks follow the same rules, whoever proposes them.</p>
@@ -103,7 +246,7 @@ table.layers th{color:var(--dim);font-weight:600}
 <div><strong>No product inside</strong>The texts name no company and no product, SOOS included, and none requires SOOS to implement.</div>
 <div><strong>Reference, don't redefine</strong>Existing protocols from the IETF, OpenID Foundation and others are referenced as they are. A framework defines no new protocol unless there is a real gap.</div>
 <div><strong>Open venues, open rules</strong>Each is developed in a public standards venue under that venue's IPR rules (IETF Note Well, OpenID Foundation IPR policy). Once a venue adopts a document, the venue controls it.</div>
-<div><strong>Co-authors welcome</strong>Several frameworks are looking for co-authors and implementers. Contributions are made in the venue, not to MyAuberge K.K.</div>
+<div><strong>Co-authors welcome</strong>Several frameworks are looking for co-authors and implementers. Contributions are made in the venue, not to any company.</div>
 </div>
 <h3 style="margin-top:32px">Where SOOS fits</h3>
 <table class="layers">
@@ -112,73 +255,15 @@ table.layers th{color:var(--dim);font-weight:600}
 <tr><td><strong>Binding</strong></td><td>How one particular system implements a framework. Every implementer writes its own</td><td>With each implementation</td></tr>
 <tr><td><strong>Product</strong></td><td>A system that implements it. SOOS is one; others are welcome</td><td>Vendors, open source projects</td></tr>
 </table>
-<p class="note" style="margin-top:14px">This page is hosted by the SOOS project for convenience. Listing a framework here does not mean that any standards body or co-author endorses SOOS.</p>
-</section>
-
-<section style="margin-top:56px">
-<div class="eyebrow">The frameworks</div>
-<h2>Seven problems, seven frameworks</h2>
-<article class="fw" id="s2a">
-<span class="badge">IETF -00</span>
-<h3>Silicon-to-Action Trust Chain (S2A)</h3>
-<p class="q">How can anyone verify an agent&#x27;s action all the way down to the hardware it ran on, and the jurisdiction it ran in?</p>
-<p>An eight-layer map from silicon to action (Silicon, Place, Platform, Kernel, Agent, Authority, Rule, Action), with cross-cutting Ledger, Signals and Jurisdiction, and evidence grades for each layer. It shows each player where it fits and what evidence it must produce. Protocols are referenced, not defined.</p>
-<p><a href="/frameworks/s2a/" style="font-weight:600;text-decoration:none">Find out more about S2A &rarr;</a></p>
-<dl class="meta"><dt>Venue</dt><dd>IETF (individual Informational draft); OpenID Shared Signals WG</dd><dt>Links</dt><dd><a href="/frameworks/s2a/">Explainer</a> · <a href="https://datatracker.ietf.org/doc/draft-sato-s2a-trust-chain/">draft-sato-s2a-trust-chain-00</a></dd></dl>
-</article>
-<article class="fw" id="refarch">
-<span class="badge">IETF -03</span>
-<h3>AI Audit Reference Architecture</h3>
-<p class="q">When an agent acts, how does someone who wasn&#x27;t there establish what actually happened, without trusting the agent&#x27;s own account?</p>
-<p>A post-hoc accountability architecture that can be implemented today with published standards: tamper-evident records of intent, authority and action that an outside auditor or regulator can verify.</p>
-<dl class="meta"><dt>Venue</dt><dd>IETF (individual draft, input to the proposed AUDIT work)</dd><dt>Links</dt><dd><a href="https://datatracker.ietf.org/doc/draft-sato-agent-accountability-refarch/">draft-sato-agent-accountability-refarch-03</a> · <a href="https://github.com/TomSatoGH/agent-audit-refarch">GitHub</a> · <a href="https://soosproject.ai/audit">Overview</a></dd></dl>
-</article>
-<article class="fw" id="suspension">
-<span class="badge">pre-00</span>
-<h3>Cross-Domain Agent Suspension and Revocation (agent kill switch)</h3>
-<p class="q">When an agent must be stopped, how does every organization it is acting in learn about it, act on it, and prove that it did?</p>
-<p>A framework for suspending and revoking agents across trust domains using the OpenID Shared Signals Framework, with evidence that the receiving domain has closed the agent&#x27;s access. Voluntary and implementable by any model developer, cloud or enterprise.</p>
-<dl class="meta"><dt>Venue</dt><dd>OpenID Foundation, Shared Signals WG</dd><dt>Links</dt><dd><a href="https://github.com/TomSatoGH/agent-suspension-framework">GitHub</a> · <a href="https://github.com/soosproject/MLE">Mandate Lifecycle Events profile</a></dd></dl>
-</article>
-<article class="fw" id="vscf">
-<span class="badge">Proposed</span>
-<h3>Vulnerability Supply Chain Framework (VSCF)</h3>
-<p class="q">How does a vulnerability in a component travel, with evidence, from the people who build it to the operators who must act on it?</p>
-<p>An operational practice for network operators in six stages: Declare, Anchor, Verify, Discover, Signal, Respond. It composes existing work (transparency logs, remote attestation, CVE/CSAF/VEX and shared signals) around artifact identity, and defines no new protocol.</p>
-<p><a href="/frameworks/vscf/" style="font-weight:600;text-decoration:none">Find out more about VSCF &rarr;</a></p>
-<dl class="meta"><dt>Venue</dt><dd>IETF OPSEC (proposed; individual draft in planning, co-authors welcome)</dd><dt>Links</dt><dd><a href="/frameworks/vscf/">Explainer</a></dd></dl>
-</article>
-<article class="fw" id="rac">
-<span class="badge">Research</span>
-<h3>Rules as Code for AI Agents</h3>
-<p class="q">How can rules of any origin be published, discovered and evaluated by agents, and compliance be proved afterwards?</p>
-<p>Interoperability for machine-readable rules: publication, discovery, evaluation and proof of compliance. It does not write or interpret law; that remains the job of rule-makers.</p>
-<dl class="meta"><dt>Venue</dt><dd>IETF 127 side meeting held; IRTF research group proposal in preparation</dd><dt>Links</dt><dd>In preparation</dd></dl>
-</article>
-<article class="fw" id="pah">
-<span class="badge">Problem statement</span>
-<h3>Proof of Accountable Human</h3>
-<p class="q">Not just whether a human is present, but which human authorized an action, through which delegation chain, and within what limits?</p>
-<p>A problem statement separating uniqueness, liveness, authorship and accountability, with privacy requirements, so that agent actions can be tied to an accountable human without a global identity.</p>
-<dl class="meta"><dt>Venue</dt><dd>Venue under discussion</dd><dt>Links</dt><dd>In preparation</dd></dl>
-</article>
-<article class="fw" id="liveness">
-<span class="badge">Problem statement</span>
-<h3>Agent Liveness</h3>
-<p class="q">Is my agent still alive and working, and can anyone verify that without trusting the agent&#x27;s own word?</p>
-<p>A problem statement for signed heartbeats that let a principal, a gateway or another organization confirm an agent instance is running and healthy. Operational health (stalled, looping, gone) is kept separate from acting outside a mandate, which is a different signal.</p>
-<dl class="meta"><dt>Venue</dt><dd>Venue open; implementer questions raised in the OpenID Shared Signals WG</dd><dt>Links</dt><dd><a href="https://github.com/TomSatoGH/agent-liveness">GitHub</a></dd></dl>
-</article>
-<h3 style="margin-top:32px">Related</h3>
-<ul style="margin:10px 0 0 20px;color:var(--muted);font-size:14.5px"><li><a href="https://datatracker.ietf.org/doc/draft-mih-sato-agent-accountability-composition/">Agent Accountability Composition (CAN / WHO / WHAT / AUDIT)</a> — Co-authored IETF draft composing accountability layers</li><li><a href="/mission-critical/">What it takes to run AI agents in mission-critical environments</a> — SOOS project discussion page on how these frameworks combine</li></ul>
+<p class="note" style="margin-top:14px">This page is hosted by the SOOS project for convenience, and its editor works for MyAuberge K.K., which builds SOOS. Listing a framework here does not mean that any standards body or co-author endorses SOOS.</p>
 </section>
 
 <section>
 <h2>Get involved</h2>
-<p style="max-width:760px">To co-author, implement or review a framework, join the discussion in its venue or contact the editor at <a href="mailto:tomsato@myauberge.jp">tomsato@myauberge.jp</a>. If you want to build on a working implementation, see the <a href="https://soosproject.ai/early-adopter">SOOS Early Adopter Program</a>.</p>
+<p style="max-width:760px">To co-author, implement or review a framework, join the discussion in its venue or contact the editor at <a href="mailto:tomsato@myauberge.jp">tomsato@myauberge.jp</a>. To build on a working implementation, see the <a href="https://soosproject.ai/early-adopter">SOOS Early Adopter Program</a>.</p>
 <div class="btns"><a class="btn" href="mailto:tomsato@myauberge.jp">Contact the editor</a><a class="btn alt" href="/ja/frameworks/">日本語</a></div>
 </section>
-<p class="note" style="margin-top:40px">Last updated 12 December 2026.</p>
+<p class="note" style="margin-top:40px">Last updated 17 December 2026.</p>
 </main>
 <footer>
 <div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
