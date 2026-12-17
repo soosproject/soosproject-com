@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>フレームワーク — Sovereign Object OS Project</title>
-<meta name="description" content="エージェンティックAIのためのベンダー中立なフレームワーク：トラストチェーン、監査、クロスドメインのエージェント停止、脆弱性サプライチェーン、Rules as Code、説明責任を負う人間の証明、エージェントの生存確認。">
+<meta name="description" content="AIエージェントのためのベンダー中立なフレームワークの解説。それぞれが解決する課題、トラストチェーン上の位置、現在の状況、参加方法。">
 <meta property="og:title" content="フレームワーク — Sovereign Object OS Project">
 <meta property="og:description" content="エージェンティックAIのためのベンダー中立なフレームワーク：トラストチェーン、監査、クロスドメインのエージェント停止、脆弱性サプライチェーン、Rules as Code、説明責任を負う人間の証明、エージェントの生存確認。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -85,17 +85,160 @@ table.layers th{color:var(--dim);font-weight:600}
 @media (max-width:760px){.principles{grid-template-columns:1fr}.fw .meta{grid-template-columns:1fr}}
 </style>
 <style>body{font-family:"Inter","Noto Sans JP",system-ui,sans-serif}</style>
+<style>
+.example{display:grid;grid-template-columns:110px 1fr;gap:0;border-top:1px solid var(--border);margin-top:20px}
+.example>div{padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.example .when{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding-top:17px}
+.example .what{color:var(--text)}
+.example .what span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.example a{font-weight:600;text-decoration:none}
+.map{border-collapse:collapse;width:100%;font-size:14px;margin-top:20px}
+.map th,.map td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+.map th{color:var(--dim);font-weight:600;font-size:13px}
+.map td.layer{font-weight:600;color:var(--text);width:130px}
+.map td.layer span{display:block;font-weight:400;color:var(--dim);font-size:12.5px}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;border-radius:10px;padding:2px 10px;margin:2px 6px 2px 0;background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.chip.ps{background:#f3efe6;color:#6b5418}
+.map tr.cross td{background:var(--surface)}
+.scale{display:flex;flex-wrap:wrap;gap:0;margin-top:18px;font-size:13.5px}
+.scale div{flex:1 1 160px;border:1px solid var(--border);border-left:0;padding:12px 14px;color:var(--muted)}
+.scale div:first-child{border-left:1px solid var(--border);border-radius:10px 0 0 10px}
+.scale div:last-child{border-radius:0 10px 10px 0}
+.scale strong{display:block;color:var(--text);font-size:14px;margin-bottom:2px}
+.scale .n{font-family:var(--mono);font-size:11px;color:var(--brand)}
+.badge.ps{color:#6b5418;background:#f3efe6}
+@media (max-width:760px){.example{grid-template-columns:1fr}.example .when{padding-bottom:0;border-bottom:0}.scale div{border-left:1px solid var(--border);border-radius:0!important}}
+</style>
 </head>
 <body>
-<nav><a class="nav-brand" href="/ja/">Sovereign Object OS Project</a><div class="nav-links"><a href="/ja/frameworks/" aria-current="page">フレームワーク</a><a href="https://soosproject.ai/early-adopter">早期導入プログラム</a><a href="https://soosproject.ai/drafts" class="hide-sm">ドラフト</a><a href="/ja/">日本語トップ</a><a href="/">English</a></div></nav>
+<nav><a class="nav-brand" href="/ja/">Sovereign Object OS Project</a><div class="nav-links"><a href="/ja/frameworks/" aria-current="page">フレームワーク</a><a href="https://soosproject.ai/early-adopter">早期導入プログラム</a><a href="https://soosproject.ai/drafts" class="hide-sm">ドラフト</a><a href="/ja/">日本語トップ</a><a href="/frameworks/">English</a></div></nav>
 <main>
 <section style="margin-top:0">
 <div class="eyebrow">Frameworks</div>
-<h1>エージェンティックAIのための、<br>ベンダー中立なフレームワーク</h1>
-<p class="lead">一社だけでは解決できない課題ごとに、既存のオープンなプロトコルをどう組み合わせるかを示したものです。実装するすべての人のために書かれ、オープンな標準化の場で検討されています。</p>
+<h1>AIエージェントに、説明責任を。<br>そのためのオープンなフレームワーク</h1>
+<p class="lead">AIエージェントが人や企業の代わりに行動するとき、まだ共通の答えがない問いがいくつもあります。誰が許可したのか。どのルールが適用されたのか。すべての関係先で一斉に止められるのか。実際に何をしたのか。ここにあるフレームワークは、それぞれがその問いの一つに、既存のオープンなプロトコルを組み合わせて答えます。競合する企業同士でも、同じ答えを実装できるようにするためです。</p>
+<div class="btns"><a class="btn" href="#example">具体例を見る</a><a class="btn alt" href="#frameworks">フレームワーク一覧へ</a></div>
 </section>
 
-<section style="margin-top:40px" id="neutrality">
+<section id="example" style="margin-top:56px">
+<div class="eyebrow">具体例</div>
+<h2>エージェントがホテルを予約し、支払う</h2>
+<p style="max-width:760px">アリスは、旅行会社が運用するAIエージェントに、上限額の範囲でホテルを1室2泊予約し、自分のカードで支払うよう頼みます。ホテル側も、自社のエージェントで予約を受け付けています。それぞれの場面で、どのフレームワークが関わるかを示します。</p>
+<div class="example">
+<div class="when">事前</div>
+<div class="what">アリスが、範囲を決めて権限を与える。<span>どの人間が、どの委任の連鎖で、どの範囲まで許可したのか。<a href="#pah">Proof of Accountable Human</a></span></div>
+<div class="when">事前</div>
+<div class="what">エージェントが、適用されるルールを確認する。<span>キャンセル条件、消費者保護のルール、旅行会社自身の規程が、エージェントが評価でき、後から遵守を証明できる形で公開されている。<a href="#rac">Rules as Code</a></span></div>
+<div class="when">実行中</div>
+<div class="what">ホテルが、その依頼を信頼してよいか判断する。<span>エージェントがどのハードウェア・基盤・組織の上で動いたか、それぞれの主張をどんな証拠が裏付けるか。<a href="#s2a">Silicon-to-Action トラストチェーン</a></span></div>
+<div class="when">実行中</div>
+<div class="what">旅行会社が、自社のエージェントが乗っ取られたことに気づく。<span>停止の指示がホテルと決済事業者に届き、それぞれがエージェントのアクセスを閉じたことを証明する。<a href="#suspension">エージェント停止・失効</a></span></div>
+<div class="when">実行中</div>
+<div class="what">エージェントの応答が途絶える。<span>まだ動いているのか、止まっているのか、消えたのか。署名付きハートビートで、エージェント自身の申告に頼らずに確かめる。<a href="#liveness">エージェント・ライブネス</a></span></div>
+<div class="when">事後</div>
+<div class="what">2週間後、ホテルが「予約は存在しない」と言う。<span>双方が、送信した内容と実際に確認された結果について、それぞれ改ざん検知可能な記録を持っている。仲裁者は、どちらも信用することなく両方を検証できる。<a href="#refarch">AI監査リファレンス・アーキテクチャ</a></span></div>
+<div class="when">随時</div>
+<div class="what">エージェント基盤が使うライブラリに欠陥が見つかる。<span>その情報が、影響を受ける範囲と修正が本当に適用されたかの証拠とともに、基盤を運用する事業者に届く。<a href="#vscf">脆弱性サプライチェーン</a></span></div>
+</div>
+</section>
+
+<section id="map" style="margin-top:56px">
+<div class="eyebrow">全体図</div>
+<h2>各フレームワークの位置</h2>
+<p style="max-width:760px"><a href="/ja/frameworks/s2a/">Silicon-to-Action トラストチェーン</a>は、エージェントの行動を、それが動いたチップから実際の行動までの層に分けて整理します。ほかのフレームワークは、この全体図の上に位置づけられ、それぞれの問いに答える層を受け持ちます。</p>
+<table class="map">
+<tr><th>層</th><th>その層での問い</th><th>フレームワーク</th></tr>
+<tr><td class="layer">Action（行動）</td><td>エージェントは何を送信し、実際に何が起きたのか。</td><td><a class="chip" href="#refarch">AI監査リファレンス・アーキテクチャ</a></td></tr>
+<tr><td class="layer">Rule（ルール）</td><td>どのルールが適用され、守られたのか。</td><td><a class="chip" href="#rac">Rules as Code</a></td></tr>
+<tr><td class="layer">Authority（権限）</td><td>その時点で、誰が、どの範囲まで許可していたのか。</td><td><a class="chip ps" href="#pah">Proof of Accountable Human</a> <a class="chip" href="#refarch">AI監査リファレンス・アーキテクチャ</a></td></tr>
+<tr><td class="layer">Agent（エージェント）</td><td>どのエージェントのインスタンスで、生きているのか。</td><td><a class="chip ps" href="#liveness">エージェント・ライブネス</a> <a class="chip" href="#suspension">エージェント停止・失効</a></td></tr>
+<tr><td class="layer">Kernel・Platform</td><td>どのソフトウェアの上で動き、それは健全だったか。</td><td><a class="chip" href="#vscf">脆弱性サプライチェーン</a></td></tr>
+<tr><td class="layer">Place・Silicon</td><td>どこで、どのハードウェアの上で動いたか。</td><td><a class="chip" href="#s2a">S2A</a>（全層）</td></tr>
+<tr class="cross"><td class="layer">Signals <span>層をまたぐ</span></td><td>変化があったことを、ほかの組織はどう知るのか。</td><td><a class="chip" href="#suspension">エージェント停止・失効</a> <a class="chip" href="#vscf">脆弱性サプライチェーン</a></td></tr>
+<tr class="cross"><td class="layer">Ledger <span>層をまたぐ</span></td><td>証拠を、誰にもこっそり書き換えられない形でどう残すのか。</td><td><a class="chip" href="#refarch">AI監査リファレンス・アーキテクチャ</a> <a class="chip" href="#vscf">脆弱性サプライチェーン</a></td></tr>
+</table>
+<p class="note" style="margin-top:12px">簡略化した図です。各層の正確な定義、層をまたぐ Jurisdiction（法域）、証拠グレードは S2A の解説をご覧ください。</p>
+</section>
+
+<section id="status" style="margin-top:56px">
+<div class="eyebrow">進捗</div>
+<h2>すべてのフレームワークに共通の段階</h2>
+<div class="scale">
+<div><span class="n">1</span><strong>問題提起</strong>課題と要件を文書化した段階。解決策はまだありません。</div>
+<div><span class="n">2</span><strong>準備中</strong>ドラフトや提案を執筆中です。共著者を歓迎します。</div>
+<div><span class="n">3</span><strong>インターネットドラフト公開済み</strong>標準化の場に公開され、レビューを受け付けています。</div>
+<div><span class="n">4</span><strong>採択済み</strong>ワーキンググループが採択し、本文はその場の管理下にあります。</div>
+</div>
+</section>
+
+<section id="frameworks" style="margin-top:56px">
+<div class="eyebrow">フレームワーク一覧</div>
+<h2>5つのフレームワーク</h2>
+
+<article class="fw" id="s2a">
+<span class="badge">3 · Internet-Draft -00</span>
+<h3>Silicon-to-Action トラストチェーン（S2A）</h3>
+<p class="q">エージェントの行動を、それが動いたハードウェアと、動いた国・地域の法域まで遡って検証するには？</p>
+<p>シリコンから行動までを8つの層（Silicon、Place、Platform、Kernel、Agent、Authority、Rule、Action）で整理し、層をまたぐ Ledger・Signals・Jurisdiction と、層ごとの証拠グレードを定めます。各プレイヤーが自分の位置と、出すべき証拠を把握できる全体図です。プロトコルは参照のみで、新たに定義しません。</p>
+<dl class="meta"><dt>対象</dt><dd>半導体・クラウド・基盤ベンダー、エージェント開発者、監査人</dd><dt>現状</dt><dd>IETF に個人提出の Informational ドラフト。このサイトに解説あり</dd><dt>検討の場</dt><dd>IETF（個人提出・Informational）、OpenID Shared Signals WG</dd><dt>リンク</dt><dd><a href="/ja/frameworks/s2a/">解説</a> · <a href="https://datatracker.ietf.org/doc/draft-sato-s2a-trust-chain/">draft-sato-s2a-trust-chain</a></dd></dl>
+</article>
+
+<article class="fw" id="refarch">
+<span class="badge">3 · Internet-Draft -03</span>
+<h3>AI監査リファレンス・アーキテクチャ</h3>
+<p class="q">エージェントが行動したとき、その場にいなかった第三者が、エージェント自身の申告に頼らずに何が起きたかを確かめるには？</p>
+<p>エージェントが委任を受けて行った行動の記録を、作成し、保護し、検証するための7つの段階。行動の前に意図と権限を記録し、記録はエージェントが制御できない構成要素が作成し、「送信したこと」と「実際に確認された結果」を分けて残し、外部の読み手が実行できる6つの検証を定めます。記録の目的は、エージェントに依頼した本人と各取引相手に、自分の名で何が行われたかの証拠を渡すことです。既存の公開標準だけで今日から実装できます。</p>
+<dl class="meta"><dt>対象</dt><dd>エージェント実行基盤の開発者、運用者、監査人、規制当局</dd><dt>現状</dt><dd>インターネットドラフト -03。リファレンス検証器とテストベクタを公開済みで、ほかの実装との結果一致も確認済み</dd><dt>検討の場</dt><dd>IETF（個人提出。AUDIT の検討へのインプット）</dd><dt>リンク</dt><dd><a href="https://soosproject.ai/audit/">概要（英語）</a> · <a href="https://datatracker.ietf.org/doc/draft-sato-agent-accountability-refarch/">draft-sato-agent-accountability-refarch</a> · <a href="https://github.com/TomSatoGH/agent-audit-refarch">GitHub・検証器</a></dd></dl>
+</article>
+
+<article class="fw" id="suspension">
+<span class="badge">2 · 準備中</span>
+<h3>クロスドメイン・エージェント停止・失効</h3>
+<p class="q">エージェントを止める必要が生じたとき、そのエージェントが関わるすべての組織が、それを知り、対応し、対応したことを証明するには？</p>
+<p>OpenID Shared Signals Framework を使い、信頼ドメインをまたいでエージェントを停止・失効させます。受信側の各組織がアクセスを閉じたことの証拠も扱います。モデル開発者、クラウド、企業のいずれでも任意に実装できます。</p>
+<dl class="meta"><dt>対象</dt><dd>モデル開発者、クラウド、IDプロバイダー、エージェントを運用する企業</dd><dt>現状</dt><dd>フレームワーク本文と Mandate Lifecycle Events プロファイルを GitHub で公開</dd><dt>検討の場</dt><dd>OpenID Foundation Shared Signals WG</dd><dt>リンク</dt><dd><a href="https://github.com/TomSatoGH/agent-suspension-framework">フレームワーク</a> · <a href="https://github.com/soosproject/MLE">Mandate Lifecycle Events プロファイル</a></dd></dl>
+</article>
+
+<article class="fw" id="vscf">
+<span class="badge">2 · 準備中</span>
+<h3>脆弱性サプライチェーン・フレームワーク（VSCF）</h3>
+<p class="q">部品の脆弱性情報を、作り手から対応すべき運用者まで、証拠とともに確実に届けるには？</p>
+<p>Declare・Anchor・Verify・Discover・Signal・Respond の6段階からなる運用プラクティス。透明性ログ、リモート・アテステーション、CVE・CSAF・VEX、共有シグナルといった既存技術を「アーティファクトの同一性」を軸に組み合わせます。新しいプロトコルは定義しません。</p>
+<dl class="meta"><dt>対象</dt><dd>ネットワーク・基盤の運用者、ソフトウェア供給者、セキュリティ担当者</dd><dt>現状</dt><dd>このサイトに解説あり。個人ドラフトを準備中</dd><dt>検討の場</dt><dd>IETF OPSEC（提案中）。共著者を募集しています</dd><dt>リンク</dt><dd><a href="/ja/frameworks/vscf/">解説</a></dd></dl>
+</article>
+
+<article class="fw" id="rac">
+<span class="badge">2 · 準備中</span>
+<h3>Rules as Code（AIエージェントのためのルールのコード化）</h3>
+<p class="q">法令から社内規程まで、あらゆるルールを公開し、エージェントが発見・評価し、遵守したことを後から証明できるようにするには？</p>
+<p>機械可読なルールの相互運用性（公開・発見・評価・遵守の証明）を扱います。法の作成や解釈は行いません。それはルールを定める主体の役割です。</p>
+<dl class="meta"><dt>対象</dt><dd>規制当局・標準化団体、コンプライアンス担当者、エージェント開発者</dd><dt>現状</dt><dd>IETF 127 でサイドミーティングを開催。研究グループの提案を執筆中</dd><dt>検討の場</dt><dd>IRTF（研究グループを提案予定）</dd><dt>リンク</dt><dd>提案の公開後に掲載</dd></dl>
+</article>
+
+<h2 style="margin-top:48px">2つの問題提起</h2>
+<p style="max-width:760px">解決策を提案する前に、課題と要件を明らかにする段階の文書です。今の段階では、課題そのものへのご意見が最も役に立ちます。</p>
+
+<article class="fw" id="pah">
+<span class="badge ps">1 · 問題提起</span>
+<h3>Proof of Accountable Human（説明責任を負う人間の証明）</h3>
+<p class="q">人間がいるかどうかではなく、どの人間が、どの委任の連鎖で、どの範囲までその行動を許可したのか？</p>
+<p>混同されがちな4つの問い（一意性・生存性・作成者性・説明責任）を切り分け、プライバシー要件を定めます。グローバルなIDに頼らず、エージェントの行動を説明責任を負う人間に結び付けることを目指します。</p>
+<dl class="meta"><dt>対象</dt><dd>IDプロバイダー、リライングパーティ、エージェントからの行動を受け付けるすべての組織</dd><dt>現状</dt><dd>問題提起文書を執筆中</dd><dt>検討の場</dt><dd>検討中</dd><dt>リンク</dt><dd>公開後に掲載</dd></dl>
+</article>
+
+<article class="fw" id="liveness">
+<span class="badge ps">1 · 問題提起</span>
+<h3>エージェント・ライブネス（生存確認）</h3>
+<p class="q">自分のエージェントは今も生きて動いているのか。それを、エージェント自身の申告に頼らずに確かめるには？</p>
+<p>署名付きハートビートにより、委任者・ゲートウェイ・他の組織が、エージェントのインスタンスが稼働し健全であることを確認できるようにします。稼働上の健全性（停止・ループ・消失）は、マンデート外の行動とは別の信号として扱います。</p>
+<dl class="meta"><dt>対象</dt><dd>エージェントの運用者、ゲートウェイ、エージェントからの通信を受ける組織</dd><dt>現状</dt><dd>問題提起を GitHub で公開</dd><dt>検討の場</dt><dd>未定。実装上の論点を OpenID Shared Signals WG に提起済み</dd><dt>リンク</dt><dd><a href="https://github.com/TomSatoGH/agent-liveness">GitHub</a></dd></dl>
+</article>
+
+<h3 style="margin-top:32px">関連文書</h3>
+<ul style="margin:10px 0 0 20px;color:var(--muted);font-size:14.5px"><li><a href="https://datatracker.ietf.org/doc/draft-mih-sato-agent-accountability-composition/">エージェント・アカウンタビリティ・コンポジション（CAN / WHO / WHAT / AUDIT）</a>：別々に作られた権限・行動・監査の記録をどう組み合わせるかを扱う、共著のIETFドラフト</li><li><a href="/mission-critical/">ミッションクリティカルな環境でAIエージェントを動かすために必要なこと（英語）</a>：これらのフレームワークの組み合わせ方を論じる SOOS プロジェクトのページ</li></ul>
+</section>
+
+<section id="neutrality">
 <div class="eyebrow">中立性について</div>
 <h2>フレームワークは、実装する人たちのもの</h2>
 <p style="max-width:760px">フレームワークは、競合する企業同士が共に採用できて初めて意味を持ちます。そのため、誰が提案したものであっても、次のルールに従います。</p>
@@ -103,7 +246,7 @@ table.layers th{color:var(--dim);font-weight:600}
 <div><strong>製品を含めない</strong>本文には企業名も製品名も記載しません（SOOS も含む）。実装に SOOS は必要ありません。</div>
 <div><strong>再定義せず、参照する</strong>IETF や OpenID Foundation などの既存プロトコルはそのまま参照します。本当に欠けている部分がない限り、新しいプロトコルは定義しません。</div>
 <div><strong>オープンな場とルール</strong>それぞれ公開の標準化の場で、その場の知的財産ルール（IETF Note Well、OpenID Foundation IPR ポリシー）に従って検討します。採択後の文書は、その場の管理下に置かれます。</div>
-<div><strong>共著者を歓迎</strong>多くのフレームワークで共著者や実装者を募集しています。貢献は標準化の場に対して行われ、MyAuberge K.K. に対してではありません。</div>
+<div><strong>共著者を歓迎</strong>多くのフレームワークで共著者や実装者を募集しています。貢献は標準化の場に対して行われ、特定の企業に対してではありません。</div>
 </div>
 <h3 style="margin-top:32px">SOOS の位置づけ</h3>
 <table class="layers">
@@ -112,65 +255,7 @@ table.layers th{color:var(--dim);font-weight:600}
 <tr><td><strong>バインディング</strong></td><td>特定のシステムがフレームワークをどう実装するか。実装者ごとに作成</td><td>各実装とともに</td></tr>
 <tr><td><strong>製品</strong></td><td>フレームワークを実装したシステム。SOOS はその一つで、他の実装も歓迎します</td><td>各ベンダー、オープンソース・プロジェクト</td></tr>
 </table>
-<p class="note" style="margin-top:14px">このページは便宜上 SOOS プロジェクトが掲載しています。ここに掲載していることは、いずれかの標準化団体や共著者が SOOS を支持していることを意味しません。</p>
-</section>
-
-<section style="margin-top:56px">
-<div class="eyebrow">フレームワーク一覧</div>
-<h2>7つの課題と、7つのフレームワーク</h2>
-<article class="fw" id="s2a">
-<span class="badge">IETF -00</span>
-<h3>Silicon-to-Action トラストチェーン（S2A）</h3>
-<p class="q">エージェントの行動を、それが動いたハードウェアと、動いた国・地域の法域まで遡って検証するには？</p>
-<p>シリコンから行動までを8つの層（Silicon、Place、Platform、Kernel、Agent、Authority、Rule、Action）で整理し、層をまたぐ Ledger・Signals・Jurisdiction と、層ごとの証拠グレードを定めます。各プレイヤーが自分の位置と、出すべき証拠を把握できる全体図です。プロトコルは参照のみで、新たに定義しません。</p>
-<p><a href="/ja/frameworks/s2a/" style="font-weight:600;text-decoration:none">S2Aについて詳しく見る &rarr;</a></p>
-<dl class="meta"><dt>検討の場</dt><dd>IETF（個人提出・Informational）、OpenID Shared Signals WG</dd><dt>リンク</dt><dd><a href="/ja/frameworks/s2a/">解説</a> · <a href="https://datatracker.ietf.org/doc/draft-sato-s2a-trust-chain/">draft-sato-s2a-trust-chain-00</a></dd></dl>
-</article>
-<article class="fw" id="refarch">
-<span class="badge">IETF -03</span>
-<h3>AI監査リファレンス・アーキテクチャ</h3>
-<p class="q">エージェントが行動したとき、その場にいなかった第三者が、エージェント自身の申告に頼らずに何が起きたかを確かめるには？</p>
-<p>既存の公開標準だけで今日から実装できる、事後的なアカウンタビリティのアーキテクチャ。意図・権限・行動を改ざん検知可能な形で記録し、外部の監査人や規制当局が検証できるようにします。</p>
-<dl class="meta"><dt>検討の場</dt><dd>IETF（個人提出。AUDIT の検討へのインプット）</dd><dt>リンク</dt><dd><a href="https://datatracker.ietf.org/doc/draft-sato-agent-accountability-refarch/">draft-sato-agent-accountability-refarch-03</a> · <a href="https://github.com/TomSatoGH/agent-audit-refarch">GitHub</a> · <a href="https://soosproject.ai/audit">Overview</a></dd></dl>
-</article>
-<article class="fw" id="suspension">
-<span class="badge">pre-00</span>
-<h3>クロスドメイン・エージェント停止・失効フレームワーク（エージェント・キルスイッチ）</h3>
-<p class="q">エージェントを止める必要が生じたとき、そのエージェントが関わるすべての組織が、それを知り、対応し、対応したことを証明するには？</p>
-<p>OpenID Shared Signals Framework を使い、信頼ドメインをまたいでエージェントを停止・失効させるフレームワーク。受信側がアクセスを閉じたことの証拠も扱います。モデル開発者、クラウド、企業のいずれでも任意に実装できます。</p>
-<dl class="meta"><dt>検討の場</dt><dd>OpenID Foundation Shared Signals WG</dd><dt>リンク</dt><dd><a href="https://github.com/TomSatoGH/agent-suspension-framework">GitHub</a> · <a href="https://github.com/soosproject/MLE">Mandate Lifecycle Events profile</a></dd></dl>
-</article>
-<article class="fw" id="vscf">
-<span class="badge">提案中</span>
-<h3>脆弱性サプライチェーン・フレームワーク（VSCF）</h3>
-<p class="q">部品の脆弱性情報を、作り手から対応すべき運用者まで、証拠とともに確実に届けるには？</p>
-<p>ネットワーク運用者のための運用プラクティス。Declare・Anchor・Verify・Discover・Signal・Respond の6段階で、透明性ログ、リモート・アテステーション、CVE/CSAF/VEX、共有シグナルといった既存技術を「アーティファクトの同一性」を軸に組み合わせます。新しいプロトコルは定義しません。</p>
-<p><a href="/ja/frameworks/vscf/" style="font-weight:600;text-decoration:none">VSCFについて詳しく見る &rarr;</a></p>
-<dl class="meta"><dt>検討の場</dt><dd>IETF OPSEC（提案中。個人ドラフトを準備中、共著者を募集）</dd><dt>リンク</dt><dd><a href="/ja/frameworks/vscf/">解説</a></dd></dl>
-</article>
-<article class="fw" id="rac">
-<span class="badge">研究段階</span>
-<h3>Rules as Code（AIエージェントのためのルールのコード化）</h3>
-<p class="q">法令から社内規程まで、あらゆるルールをエージェントが発見・評価し、遵守したことを後から証明できるようにするには？</p>
-<p>機械可読なルールの相互運用性（公開・発見・評価・遵守の証明）を扱います。法の作成や解釈は行いません。それはルールを定める主体の役割です。</p>
-<dl class="meta"><dt>検討の場</dt><dd>IETF 127 でサイドミーティングを開催。IRTF 研究グループの提案を準備中</dd><dt>リンク</dt><dd>準備中</dd></dl>
-</article>
-<article class="fw" id="pah">
-<span class="badge">問題提起</span>
-<h3>Proof of Accountable Human（説明責任を負う人間の証明）</h3>
-<p class="q">人間がいるかどうかではなく、どの人間が、どの委任の連鎖で、どの範囲までその行動を許可したのか？</p>
-<p>一意性・生存性・作成者性・説明責任を切り分け、プライバシー要件とともに整理する問題提起文書。グローバルなIDに頼らず、エージェントの行動を説明責任を負う人間に結び付けることを目指します。</p>
-<dl class="meta"><dt>検討の場</dt><dd>提出先を検討中</dd><dt>リンク</dt><dd>準備中</dd></dl>
-</article>
-<article class="fw" id="liveness">
-<span class="badge">問題提起</span>
-<h3>エージェント・ライブネス（生存確認）</h3>
-<p class="q">自分のエージェントは今も生きて動いているのか。それを、エージェント自身の申告に頼らずに確かめるには？</p>
-<p>署名付きハートビートにより、委任者・ゲートウェイ・他の組織が、エージェントのインスタンスが稼働し健全であることを確認できるようにするための問題提起。稼働上の健全性（停止・ループ・消失）は、マンデート外の行動とは別の信号として扱います。</p>
-<dl class="meta"><dt>検討の場</dt><dd>提出先は検討中。実装上の論点を OpenID Shared Signals WG に提起済み</dd><dt>リンク</dt><dd><a href="https://github.com/TomSatoGH/agent-liveness">GitHub</a></dd></dl>
-</article>
-<h3 style="margin-top:32px">関連文書</h3>
-<ul style="margin:10px 0 0 20px;color:var(--muted);font-size:14.5px"><li><a href="https://datatracker.ietf.org/doc/draft-mih-sato-agent-accountability-composition/">エージェント・アカウンタビリティ・コンポジション（CAN / WHO / WHAT / AUDIT）</a> — 共著のIETFドラフト。アカウンタビリティの各層を組み合わせる</li></ul>
+<p class="note" style="margin-top:14px">このページは便宜上 SOOS プロジェクトが掲載しており、編集者は SOOS を開発するマイオーベルジュ株式会社に所属しています。ここに掲載していることは、いずれかの標準化団体や共著者が SOOS を支持していることを意味しません。</p>
 </section>
 
 <section>
@@ -178,7 +263,7 @@ table.layers th{color:var(--dim);font-weight:600}
 <p style="max-width:760px">共著・実装・レビューへの参加は、各フレームワークの検討の場でご参加いただくか、編集者（<a href="mailto:tomsato@myauberge.jp">tomsato@myauberge.jp</a>）までご連絡ください。実際に動く実装の上で開発したい方は、<a href="https://soosproject.ai/early-adopter">SOOS 早期導入プログラム</a>をご覧ください。</p>
 <div class="btns"><a class="btn" href="mailto:tomsato@myauberge.jp">編集者に連絡する</a><a class="btn alt" href="/frameworks/">English</a></div>
 </section>
-<p class="note" style="margin-top:40px">2026年12月12日更新。各文書の本文は英語です。</p>
+<p class="note" style="margin-top:40px">2026年12月17日更新。各文書の本文は英語です。</p>
 </main>
 <footer>
 <div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
