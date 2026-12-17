@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What it takes to run AI agents in mission-critical environments — Sovereign Object OS Project</title>
+<meta name="description" content="Agents are kept out of mission-critical systems by the ground they run on, not the models. Six key components: confidential execution in a TEE, agent identity, deterministic programming, governance as rules as code, tamper-evident audit, and remediation across the supply chain.">
+<meta property="og:title" content="What does it take to run AI agents in mission-critical environments?">
+<meta property="og:description" content="Six key components: confidential execution, agent identity, deterministic programming, governance as rules as code, tamper-evident audit, and remediation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#3451b2;--brand-dark:#2a3f8f;--brand-soft:#eef1fb;--bg:#fff;--surface:#f6f6f7;--border:#e2e2e5;--text:#1b1b1f;--muted:#5f5f6b;--dim:#8a8a96;
+--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{font-size:16px;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--brand)}
+nav{border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+.nav-brand{font-weight:600;font-size:15px;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+main{flex:1;max-width:960px;margin:0 auto;padding:64px 24px 80px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:20px;max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin-bottom:32px}
+p{color:var(--muted);margin-bottom:14px}
+p strong{color:var(--text)}
+section{margin-top:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.alt{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.alt:hover{border-color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--brand)}
+.card .body{font-size:14px;color:var(--muted);line-height:1.65}
+.card .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--brand)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.event-card{background:var(--brand-soft);border-color:#d5dcf4}
+.analogy{background:var(--brand-soft);border-radius:12px;padding:20px 24px;max-width:640px;margin-top:40px}
+.analogy-eq{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brand);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.analogy-eq .sep{color:var(--dim)}
+.analogy-prose{font-size:15px;color:var(--text)}
+.details{border-top:1px solid var(--border);margin:24px 0}
+.row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.row dt{color:var(--dim);font-weight:600}
+.row dd{color:var(--text)}
+ul.sessions{list-style:none;display:grid;gap:10px;margin:16px 0 8px}
+ul.sessions li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:15px}
+ul.sessions li span{display:block;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--dim);font-style:italic}
+hr{border:0;border-top:1px solid var(--border);margin:56px 0}
+.form-row{display:flex;max-width:460px;border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.form-row input{flex:1;border:0;padding:0 18px;min-height:44px;font:inherit;font-size:14px;outline:none}
+.form-row button{border:0;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 20px;cursor:pointer}
+.form-row button:hover{background:var(--brand-dark)}
+.form-caption{font-size:12px;color:var(--dim);margin-top:8px}
+.form-msg{display:none;font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+footer .links{display:flex;gap:20px}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+</style>
+<style>
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 10px}
+table.layers{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}
+table.layers th,table.layers td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+table.layers th{color:var(--dim);font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--dim);margin:22px 0 0}
+.hero-meta span strong{color:var(--text);font-weight:600}
+blockquote.chain{border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 12px 12px 0;padding:18px 22px;font-size:17px;line-height:1.6;color:var(--text);max-width:760px;margin:18px 0}
+ul.plain{margin:10px 0 0 20px;color:var(--muted);font-size:15px;display:grid;gap:6px;max-width:760px}
+ul.plain strong{color:var(--text)}
+.stack{display:grid;grid-template-columns:1fr 64px 64px 64px;gap:10px;margin-top:24px;max-width:860px}
+.stack .layers{display:grid;gap:6px}
+.lay{display:grid;grid-template-columns:34px 130px 1fr;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:14px}
+.lay .n{font-family:var(--mono);color:var(--brand);font-weight:500}
+.lay .name{font-weight:600;color:var(--text)}
+.lay .ask{color:var(--muted)}
+.lay.g-claim{background:#fff}
+.lay.g-record{background:var(--brand-soft);border-color:#d5dcf4}
+.cross{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;font-size:14px;letter-spacing:.04em}
+.cross.c2{background:#5a6fc4}.cross.c3{background:#8090d4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border);vertical-align:-1px;margin-right:6px}
+ol.walk{counter-reset:w;list-style:none;display:grid;gap:8px;margin-top:16px;max-width:760px}
+ol.walk li{counter-increment:w;display:grid;grid-template-columns:30px 110px 1fr;gap:10px;font-size:15px;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--border)}
+ol.walk li::before{content:counter(w);font-family:var(--mono);color:var(--brand)}
+ol.walk li b{color:var(--text)}
+.grades td:first-child{font-family:var(--mono);font-weight:500;color:var(--brand);white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.rule{border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.rule h3{font-size:16px}
+.rule p{font-size:14.5px;margin:6px 0 0}
+.rule .badge{margin-bottom:8px}
+.player{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.player h3{font-size:16px}
+.player p{font-size:14px;margin:6px 0 0}
+.player .gets,.player .asks{font-size:14px;color:var(--muted);margin-top:8px}
+.player .gets b,.player .asks b{color:var(--text);font-weight:600}
+.player.wide{grid-column:1/-1;background:var(--brand-soft);border-color:#d5dcf4}
+.player.wide h3{font-size:18px}
+.player.wide ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.player.wide ul b{color:var(--text)}
+table.status td:nth-child(3){white-space:nowrap}
+.st{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;padding:2px 8px}
+.st.prod{background:#e5f4e4;color:#24663a}.st.draft{background:#f9eeda;color:#8a5a00}.st.gap{background:#fbebeb;color:#9b2c2c}
+@media (max-width:760px){.stack{grid-template-columns:1fr 40px 40px 40px}.lay{grid-template-columns:26px 1fr}.lay .ask{grid-column:2}.rules{grid-template-columns:1fr}ol.walk li{grid-template-columns:24px 1fr}ol.walk li span{grid-column:2}}
+</style>
+<style>
+.loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.stage{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--surface);display:flex;flex-direction:column;gap:4px}
+.stage.inc{background:var(--brand-soft);border-color:#d5dcf4}
+.stage .n{font-family:var(--mono);font-size:12px;color:var(--brand);letter-spacing:.08em}
+.stage h3{font-size:17px;margin:0}
+.stage .by{font-size:13.5px;color:var(--text)}
+.stage .ask{font-size:13.5px;color:var(--muted)}
+.keybar{margin-top:12px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:600;padding:10px 16px;text-align:center}
+table.status td:first-child{white-space:nowrap}
+.keybar a{font-weight:600}.keybar span{font-weight:400;opacity:.85}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.controls .rule ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.controls .rule ul b{color:var(--text)}
+@media (max-width:760px){.loop,.controls{grid-template-columns:1fr}table.status td:nth-child(3){white-space:normal}}
+</style>
+<style>
+.map{display:grid;grid-template-columns:1fr 200px 1fr;gap:14px;margin-top:24px;align-items:stretch}
+.dom{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--surface)}
+.dom h3{font-size:16px;margin-bottom:2px}
+.dom .sub{font-size:13px;color:var(--dim);margin-bottom:10px}
+.dom ul{list-style:none;display:grid;gap:6px;font-size:14px;color:var(--text)}
+.dom ul.no li::before{content:"\2715  ";color:#9b2c2c;font-weight:600}
+.dom ul.yes li::before{content:"\2713  ";color:#24663a;font-weight:600}
+.gap-col{border-radius:12px;background:var(--brand-soft);border:1px dashed #b9c3ea;padding:18px 16px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.gap-col .arrow{font-family:var(--mono);font-size:13px;color:var(--brand);font-weight:500}
+.gap-col strong{font-size:15px;color:var(--text)}
+.gap-col span{font-size:13px;color:var(--muted)}
+.under{margin-top:12px;border:1px solid var(--border);border-radius:12px;padding:12px 18px;font-size:14px;color:var(--muted);text-align:center}
+.conds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
+.cond{border:1px solid var(--border);border-radius:12px;padding:16px 16px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.cond .n{font-family:var(--mono);font-size:12px;color:var(--brand);letter-spacing:.08em}
+.cond h3{font-size:17px;margin:0}
+.cond .ask{font-size:14px;color:var(--text);font-style:italic}
+.cond .by{font-size:13px;color:var(--muted);margin-top:auto;padding-top:8px;border-top:1px solid var(--border)}
+.cond .by a{text-decoration:none}
+.tk{display:grid;gap:8px;margin-top:22px;max-width:860px}
+.tk div{display:grid;grid-template-columns:210px 1fr 110px;gap:14px;align-items:center;border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:14.5px;color:var(--muted)}
+.tk div b{color:var(--text)}
+.tk div.top{background:var(--brand-soft);border-color:#d5dcf4}
+.tk .when{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-align:right;color:var(--brand)}
+ol.qs{list-style:none;counter-reset:q;display:grid;gap:14px;margin-top:20px;max-width:800px}
+ol.qs li{counter-increment:q;border-left:3px solid var(--brand);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 18px;font-size:15px;color:var(--muted)}
+ol.qs li b{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
+ol.qs li b::before{content:"Q" counter(q) "  ";font-family:var(--mono);color:var(--brand);font-weight:500}
+.comp-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.comp-index a{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface);text-decoration:none;color:var(--text);font-weight:600;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.comp-index a:hover{border-color:var(--brand)}
+.comp-index span{font-family:var(--mono);font-size:12px;color:var(--brand);font-weight:500}
+.comp-index em{font-weight:400;font-size:13.5px;color:var(--muted)}
+section.comp{border-top:1px solid var(--border);padding-top:48px;margin-top:56px}
+.comp-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:14px}
+.comp-head .num{flex:none;width:44px;height:44px;border-radius:22px;background:var(--brand);color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.comp-head h2{margin:4px 0 0}
+.refs{font-size:13.5px;color:var(--dim);margin-top:18px}
+.refs a{text-decoration:none}
+.tee{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;max-width:900px}
+.tee-in{border:2px dashed var(--brand);border-radius:14px;padding:14px;background:var(--brand-soft);display:grid;gap:10px;align-content:start}
+.tee-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.tee-out{display:grid;gap:10px;align-content:start;padding-top:30px}
+.tee-box{border:1px solid var(--border);border-radius:10px;background:#fff;padding:10px 14px;font-size:14px}
+.tee-box b{display:block;color:var(--text)}
+.tee-box span{color:var(--muted);font-size:13px}
+.tee-box.main{border-color:var(--brand)}
+.tee-data{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tee-data div{border:1px solid #d5dcf4;border-radius:10px;background:#fff;padding:9px 11px;font-size:12.5px;color:var(--muted)}
+.tee-data b{display:block;font-family:var(--mono);color:var(--brand);font-size:13px}
+@media (max-width:860px){.comp-index{grid-template-columns:1fr 1fr}.tee{grid-template-columns:1fr}.tee-out{padding-top:0}.tee-data{grid-template-columns:1fr}}
+@media (max-width:520px){.comp-index{grid-template-columns:1fr}}
+@media (max-width:860px){.conds{grid-template-columns:repeat(2,minmax(0,1fr))}.map{grid-template-columns:1fr}.tk div{grid-template-columns:1fr}.tk .when{text-align:left}}
+@media (max-width:520px){.conds{grid-template-columns:1fr}table.status td,table.status td:first-child{white-space:normal}.st{white-space:normal}}
+</style>
+</head>
+<body>
+<nav><a class="nav-brand" href="/">Sovereign Object OS Project</a><div class="nav-links"><a href="/frameworks/">Frameworks</a><a href="https://soosproject.ai/early-adopter">Early Adopters</a><a href="https://soosproject.ai/drafts" class="hide-sm">Drafts</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject" class="hide-sm">GitHub</a></div></nav>
+<main>
+
+<section style="margin-top:0">
+<div class="eyebrow">Discussion</div>
+<h1>What does it take to run AI agents in mission-critical environments?</h1>
+<p class="lead">Agents are kept out of the systems that matter most because of the ground they run on, not because of the models. We see six key components that have to be in place: confidential execution, agent identity, deterministic programming, governance, tamper-evident audit, and remediation when something goes bad. This page sets out each one, and the questions we think are still open.</p>
+<div class="btns"><a class="btn" href="#components">The six components</a><a class="btn alt" href="#open">Open questions</a><a class="btn alt" href="mailto:tomsato@myauberge.jp?subject=Mission-critical%20agents">Discuss with us</a></div>
+<div class="hero-meta"><span><strong>Audience</strong> CISOs, system integrators, model and platform providers, regulators</span><span><strong>Position of</strong> the SOOS project</span><span><strong>Status</strong> Open for discussion, December 2026</span></div>
+</section>
+
+<section id="problem">
+<div class="eyebrow">The problem</div>
+<h2>Pilots succeed. Production deployments stall.</h2>
+<p style="max-width:760px">Inside one enterprise, an agent can already be bounded well: an identity provider, task-scoped tokens, a policy gateway, an audit log, a way to stop it. But almost every serious deployment crosses trust domains, into subsidiaries, suppliers, customers, clouds and jurisdictions. At the first boundary, every one of those controls stops. The other side receives a credential and a request, and nothing else.</p>
+<div class="map" role="img" aria-label="Inside Domain A the agent is governed; at the boundary only a credential and a request cross; Domain B cannot see authority, rules or stop signals">
+<div class="dom"><h3>Domain A: the enterprise</h3><div class="sub">where the agent is deployed</div><ul class="yes"><li>Identity provider</li><li>Task-scoped tokens</li><li>Policy gateway</li><li>Audit log</li><li>Stop and revoke</li></ul></div>
+<div class="gap-col"><span class="arrow">credential + request &rarr;</span><strong>Lost at the boundary</strong><span>whose authority</span><span>which rules apply</span><span>evidence the other side can check</span><span>a stop signal</span></div>
+<div class="dom"><h3>Domain B: a supplier</h3><div class="sub">another company, another jurisdiction</div><ul class="no"><li>Cannot see A's authority</li><li>Cannot check A's rules</li><li>Cannot verify where the agent runs</li><li>Is not told when A stops the task</li><li>Cannot prove what it did for A</li></ul></div>
+</div>
+<div class="under">Under both: a model provider and a cloud that run inference and hosting, and are party to neither side's contract</div>
+<p style="max-width:760px;margin-top:18px">Take a regulated manufacturer whose procurement agent orders from suppliers that run agents of their own. One order touches the parent's approval policy, a subsidiary's data rules in another country, a supplier's agent proposing new terms, and a model and cloud outside both companies. If the parent stops the task, the supplier's half-finished order is not told. That is why the security team says no. Its reason is structural, not excess caution.</p>
+</section>
+
+<section id="components">
+<div class="eyebrow">The answer</div>
+<h2>Six key components of a mission-critical agent</h2>
+<p style="max-width:760px">Each component answers a question a CISO asks before saying yes. None of them can live inside the model or inside one company's gateway, and none is enough alone: they hold together or not at all.</p>
+<div class="comp-index">
+<a href="#c-tee"><span>1</span>Confidential execution<em>Where do the agent, the model and the data live?</em></a>
+<a href="#c-identity"><span>2</span>Agent identity<em>Who is this agent, and on whose authority?</em></a>
+<a href="#c-code"><span>3</span>Deterministic programming<em>Can I review and test what it will do?</em></a>
+<a href="#c-gov"><span>4</span>Governance<em>Which rules apply, and who checks every move?</em></a>
+<a href="#c-audit"><span>5</span>Audit and compliance<em>Can anyone prove what happened?</em></a>
+<a href="#c-remed"><span>6</span>Remediation<em>What if something in the stack goes bad?</em></a>
+</div>
+</section>
+
+<section id="c-tee" class="comp">
+<div class="comp-head"><span class="num">1</span><div><div class="eyebrow" style="margin:0">Component</div><h2>Confidential execution: agent, model and data inside a TEE</h2></div></div>
+<p class="lead" style="margin-bottom:18px">The cloud operator, the host and anyone with access to the machine must not be able to read the agent's data or change what it runs. That takes a trusted execution environment (TEE), and a clear rule for everything that crosses its boundary.</p>
+<div class="tee" role="img" aria-label="Inside the TEE boundary: the kernel and agents on the CPU, the model on a GPU TEE, and three data classes. Outside: the verifier and ledger, external resources, and external model APIs, each crossing through the kernel">
+<div class="tee-in">
+<div class="tee-label">TEE boundary · memory encrypted, host sees nothing</div>
+<div class="tee-box main"><b>SOOS kernel and agents</b><span>confidential VM on the CPU · agents spawned and run by the kernel</span></div>
+<div class="tee-box"><b>Model</b><span>confidential computing on the GPU, for confidential data and IP</span></div>
+<div class="tee-data"><div><b>KGA</b><span>kernel-generated: audit records, intents, state. Kernel-only, append-only</span></div><div><b>AGA</b><span>agent-generated: outputs. Records its inputs; as restricted as the most restricted input</span></div><div><b>EIA</b><span>externally ingested: tagged by origin, treated as data, never as instructions</span></div></div>
+</div>
+<div class="tee-out">
+<div class="tee-box"><b>Verifier and ledger</b><span>&larr; kernel measurement checked; keys released only if it passes</span></div>
+<div class="tee-box"><b>External resources</b><span>&harr; APIs, databases, files, sensors: every call goes through the kernel; what comes back enters as EIA</span></div>
+<div class="tee-box"><b>External model APIs</b><span>&rarr; receive only data cleared for external use</span></div>
+</div>
+</div>
+<ul class="plain" style="margin-top:20px">
+<li><strong>Nothing is trusted until it is attested.</strong> The kernel is measured at start-up and proves its identity against endorsements in a transparency ledger. Keys and credentials are released only to a kernel that passes. A modified build gets no keys, so it can read no data.</li>
+<li><strong>The TEE is anchored to a chip and a place.</strong> The <a href="/frameworks/s2a/">S2A trust chain</a> links the TEE to the chip's provenance, the facility and the jurisdiction it sits in, so a receiver can check where the agent actually runs.</li>
+<li><strong>Every crossing goes through the kernel.</strong> Agents never call outside resources directly. Data coming in is tagged and screened; data going out is checked against its class and the destination.</li>
+<li><strong>Retrieval keeps its access controls.</strong> A passage retrieved from a document is checked against that document's access policy before it is returned, unlike a typical RAG index, which copies data without them.</li>
+<li><strong>Where no network is acceptable,</strong> the same kernel, data classes and records run on an air-gapped edge PC on site.</li>
+</ul>
+<p class="refs">Specifications: <a href="/frameworks/s2a/">S2A</a> · <a href="https://soosproject.ai/drafts/kia">KIA</a> (kernel identity and attestation) · <a href="https://soosproject.ai/drafts/dam">DAM</a> (data classes)</p>
+</section>
+
+<section id="c-identity" class="comp">
+<div class="comp-head"><span class="num">2</span><div><div class="eyebrow" style="margin:0">Component</div><h2>Agent identity: anchor, principal and mandate</h2></div></div>
+<p class="lead" style="margin-bottom:18px">An API key says only that a caller holds a secret. A mission-critical agent needs three things that another organization can check: what it is anchored to, who is accountable for it, and what it is allowed to do.</p>
+<div class="cards" style="margin-top:8px">
+<div class="card"><span class="tag">Anchor</span><h3>What it runs on</h3><div class="body">Chip, TEE, attested kernel, then the agent instance. The kernel spawns each agent with its own identity and a signed heartbeat, so a receiver can tell which instance it is dealing with and whether it is still alive.</div></div>
+<div class="card"><span class="tag">Principal</span><h3>Who answers for it</h3><div class="body">The person or organization accountable for the agent, registered in a Party Registry. Where the law requires a human, that binding is to a real, accountable person, not a service account.</div></div>
+<div class="card"><span class="tag">Mandate</span><h3>What it may do</h3><div class="body">A signed token stating on whose behalf, for which task, within which limits and until when. Delegating to a sub-agent can only narrow a mandate, never widen it, and every link is checked against its live parent.</div></div>
+</div>
+<ul class="plain" style="margin-top:20px">
+<li><strong>A mandate can be stopped everywhere.</strong> Its principal, the kernel (on its own verified evidence) or the operator can suspend or revoke it, and every domain the agent works in stops acting on it at once. See <a href="#c-remed">remediation</a>.</li>
+<li><strong>Other organizations can ask.</strong> A receiving site can ask the kernel "is this your agent, and what is its mandate?", and report a violation back.</li>
+</ul>
+<p class="refs">Specifications: <a href="https://soosproject.ai/drafts/mjwt">MJWT</a> (mandate) · <a href="https://soosproject.ai/drafts/mad">MAD</a> (delegation) · Party Registry · <a href="/frameworks/#liveness">agent liveness</a> · <a href="/frameworks/#suspension">cross-domain suspension</a> · <a href="/frameworks/#pah">proof of accountable human</a></p>
+</section>
+
+<section id="c-code" class="comp">
+<div class="comp-head"><span class="num">3</span><div><div class="eyebrow" style="margin:0">Component</div><h2>Deterministic programming, not prompts</h2></div></div>
+<p class="lead" style="margin-bottom:18px">A prompt is ambiguous, gives different results on different runs, and cannot be tested, reviewed or governed like code. An IT department will not sign off on a critical process defined in prose.</p>
+<div class="rules" style="margin-top:8px">
+<div class="rule"><span class="badge">Prompt-driven agent</span><h3>The model decides what happens next</h3><p>Instructions in natural language. Control flow, tool choice and stopping points are left to the model. Behaviour can change when the model is updated or when untrusted text reaches it.</p></div>
+<div class="rule" style="border-color:var(--brand);background:var(--brand-soft)"><span class="badge">SOOS agent</span><h3>Code decides; the model reasons inside it</h3><p>Developers write programs that call model capability as typed functions, with typed inputs, outputs and contracts. Control flow lives in code that can be reviewed, versioned and tested.</p></div>
+</div>
+<ul class="plain" style="margin-top:20px">
+<li><strong>Intent is declared before action.</strong> The agent states what it intends to do, with its reasoning basis and confidence. The kernel checks that declaration against the mandate and the rules before anything happens.</li>
+<li><strong>Plans are objects, not paragraphs.</strong> A goal, its sub-goals and what counts as success are explicit, so the kernel can tell when an agent has stalled, needs a fallback, or is about to exceed what was agreed.</li>
+<li><strong>One execution loop for every agent:</strong> sense, reason, plan, act, observe. Each step is a point where the kernel can check, escalate or stop.</li>
+<li><strong>It is software engineering.</strong> The same review, testing and change control an enterprise already applies to its critical systems apply to its agents.</li>
+</ul>
+<p class="refs">Specifications: <a href="https://soosproject.ai/drafts/idp">IDP</a> (intent declaration) · <a href="https://soosproject.ai/drafts/aop">AOP</a> (objectives and plans) · <a href="https://soosproject.ai/drafts/aep">AEP</a> (execution loop)</p>
+</section>
+
+<section id="c-gov" class="comp">
+<div class="comp-head"><span class="num">4</span><div><div class="eyebrow" style="margin:0">Component</div><h2>Governance: rules as code, checked at every move</h2></div></div>
+<p class="lead" style="margin-bottom:18px">Rules live outside the model, in machine-readable form, and a kernel checks them each time an agent acts. A model that is mistaken or manipulated can propose anything; the kernel decides what actually happens.</p>
+<table class="layers">
+<tr><th>Layer of rules</th><th>What it holds</th><th>Written by</th></tr>
+<tr><td><strong>CAP</strong></td><td>Hard limits: what an agent must never do, whatever it is told</td><td>The deploying organization</td></tr>
+<tr><td><strong>CAP-RRS</strong></td><td>Laws and regulations as machine-readable records, each tied to its clause, issuer and version</td><td>Rule-makers and regulators</td></tr>
+<tr><td><strong>CAP-RRS-JP</strong></td><td>The profile for Japanese law</td><td>Japanese rule-makers</td></tr>
+<tr><td><strong>CAP-RRS-OP</strong></td><td>Operating procedures: plant manuals, SOPs, disaster plans, mapped onto BPMN and DMN</td><td>The procedure owner</td></tr>
+</table>
+<p style="max-width:760px;margin-top:14px">SOOS does not write rules. Governments, regulators and procedure owners do; SOOS provides the format and the enforcement.</p>
+<h3 style="margin-top:28px">What the kernel checks before every action</h3>
+<ol class="walk">
+<li><b>Mandate</b><span>Is the mandate valid, unexpired, not suspended, and still backed by a live parent?</span></li>
+<li><b>Intent</b><span>Does the declared intent fall within the mandate's scope and limits?</span></li>
+<li><b>Rules</b><span>Do the applicable rules allow it? Hard limits are evaluated first; a vague rule that cannot be enforced is reported as a finding, not guessed at.</span></li>
+<li><b>Data</b><span>May this data class go to this destination, for this purpose?</span></li>
+<li><b>Human</b><span>Does a rule or the mandate require a person to decide? If so, the kernel pauses and escalates; the agent cannot bypass it.</span></li>
+<li><b>Act and record</b><span>Only then does the action run, and the decision is recorded with the rule and mandate it relied on.</span></li>
+</ol>
+<p class="refs">Specifications: <a href="https://soosproject.ai/drafts/cap">CAP</a> · <a href="https://soosproject.ai/drafts/cap-rrs">CAP-RRS</a> · <a href="https://soosproject.ai/drafts/cap-rrs-jp">CAP-RRS-JP</a> · CAP-RRS-OP · <a href="/frameworks/#rac">Rules as Code framework</a></p>
+</section>
+
+<section id="c-audit" class="comp">
+<div class="comp-head"><span class="num">5</span><div><div class="eyebrow" style="margin:0">Component</div><h2>Audit and compliance: tamper-evident records</h2></div></div>
+<p class="lead" style="margin-bottom:18px">Logs written by the system being audited prove little. A mission-critical agent produces evidence as a by-product of control, in a form the other side, an auditor or a regulator can verify without trusting the operator.</p>
+<div class="cards" style="margin-top:8px">
+<div class="card"><span class="tag">GAR</span><h3>The record of every decision</h3><div class="body">Each decision and action becomes a Governance Audit Record: signed, append-only, hash-chained, citing the mandate and the rule clause it relied on, and anchored in a transparency ledger (SCITT). Only the kernel can write one.</div></div>
+<div class="card"><span class="tag">HEM</span><h3>The record of human judgment</h3><div class="body">When a person decides, the record shows who, on what evidence, under which rule, and how long they took. Approvals that look like rubber-stamping are detected, so human oversight stays real.</div></div>
+<div class="card"><span class="tag">RefArch</span><h3>One account across organizations</h3><div class="body">The audit reference architecture collects records, keeps them, discloses them to an auditor or regulator and checks them across every organization in a task, producing one verifiable account from the first mandate to the last effect.</div></div>
+</div>
+<ul class="plain" style="margin-top:20px">
+<li><strong>Built on settled standards,</strong> so it can be implemented now rather than after new work is adopted.</li>
+<li><strong>Designed to line up with regulation,</strong> including the EU AI Act's logging and human-oversight requirements.</li>
+<li><strong>Records feed back.</strong> Over time they show what worked and what did not, for the agents and for the people who manage them.</li>
+</ul>
+<p class="refs">Specifications: <a href="https://soosproject.ai/drafts/gar">GAR</a> · <a href="https://soosproject.ai/drafts/hem">HEM</a> · <a href="/frameworks/#refarch">audit reference architecture</a></p>
+</section>
+
+<section id="c-remed" class="comp">
+<div class="comp-head"><span class="num">6</span><div><div class="eyebrow" style="margin:0">Component</div><h2>Remediation: when something in the stack goes bad</h2></div></div>
+<p class="lead" style="margin-bottom:18px">In a mission-critical setting, something will fail: a chip firmware flaw, a TEE vulnerability, a compromised model, a library in the kernel, a rogue agent. The question is not whether, but how fast the operator knows which agents are affected, stops them everywhere, and proves the fix is real.</p>
+<div class="loop" style="max-width:900px">
+<div class="stage"><span class="n">1</span><h3>Declare</h3><p class="by">Signed records of what each layer contains: chip, firmware, kernel build, model, agent code, tools</p></div>
+<div class="stage"><span class="n">2</span><h3>Anchor</h3><p class="by">Registered on a transparency ledger, so no one can change a declaration after the fact</p></div>
+<div class="stage"><span class="n">3</span><h3>Verify</h3><p class="by">Attestation that the kernel and agents actually run what was declared</p></div>
+<div class="stage inc"><span class="n">4</span><h3>Discover</h3><p class="by">A flaw is disclosed; status per component: under investigation, affected, fixed</p></div>
+<div class="stage inc"><span class="n">5</span><h3>Signal</h3><p class="by">Signed events reach every domain that runs the affected component, and only them</p></div>
+<div class="stage inc"><span class="n">6</span><h3>Respond</h3><p class="by">The kernel finds affected agents, holds or stops them, and restarts them on a verified fix</p></div>
+</div>
+<div class="keybar">The same loop as <a href="/frameworks/vscf/" style="color:#fff">VSCF</a>, extended from network equipment to every layer an agent depends on</div>
+<ul class="plain" style="margin-top:20px">
+<li><strong>Agent management: know your fleet by digest.</strong> The kernel knows which agent instances run on which kernel build, model version and tools, and on which hardware. "Which of my agents are affected?" takes minutes, not an investigation.</li>
+<li><strong>The kill switch is in place before it is needed.</strong> Every agent can be suspended or stopped locally, and its mandates suspended across every domain it works in, by signed event over Shared Signals. Missing heartbeats stop an agent that cannot be reached.</li>
+<li><strong>Hold first, revoke on evidence.</strong> An unverified outside signal places agents on hold; the kernel revokes only on verified evidence, or on the principal's or operator's decision. A false alarm does not shut down a plant.</li>
+<li><strong>"Fixed" needs proof.</strong> An agent returns to work only on a kernel and components whose fix is attested, with mandates reissued. Patched is not the same as fixed.</li>
+<li><strong>Every step is recorded:</strong> when the operator knew, which agents were held, what was stopped and when the fix was verified. That record is what an auditor or regulator asks for after an incident.</li>
+<li><strong>Signals stay defensive.</strong> Which agent or component is still vulnerable is need-to-know: receivers get status only for what they run.</li>
+</ul>
+<p class="refs">Specifications: <a href="/frameworks/vscf/">VSCF</a> · <a href="/frameworks/#suspension">cross-domain suspension (kill switch)</a> · <a href="/frameworks/#liveness">agent liveness</a> · <a href="https://soosproject.ai/drafts/grp">GRP</a> (remediation) · <a href="https://soosproject.ai/drafts/kia">KIA</a></p>
+</section>
+
+<section id="task">
+<div class="eyebrow">Putting it together</div>
+<h2>One task across two domains, from start to stop</h2>
+<p style="max-width:760px">The procurement order again, with all six components in place.</p>
+<ol class="walk">
+<li><b>Spawn</b><span>Domain A's kernel starts the agent with a mandate and references to the rules that apply, by issuer and version.</span></li>
+<li><b>Request</b><span>The agent presents its request to Domain B, with its mandate and evidence of where and how it runs.</span></li>
+<li><b>Verify</b><span>Domain B checks that evidence against the ledger without calling Domain A's systems.</span></li>
+<li><b>New terms</b><span>Domain B's agent proposes new contract terms. Domain A treats them as untrusted content.</span></li>
+<li><b>Intent</b><span>The agent declares that it intends to accept. The kernel finds that the rule makes this a binding commitment.</span></li>
+<li><b>Escalate</b><span>A person in Domain A decides, not the agent. The decision is recorded with the rule it cites.</span></li>
+<li><b>Suspend</b><span>Domain A suspends the mandate. The suspension is a signed event over Shared Signals.</span></li>
+<li><b>Reach B</b><span>Domain B stops acting on the mandate at once, without waiting for a token to expire. If signals stop arriving, missing heartbeats tell B the mandate can no longer be trusted.</span></li>
+<li><b>Review</b><span>Each step is an audit record in the ledger, so both sides and an auditor can reconstruct one account of the task.</span></li>
+</ol>
+</section>
+
+<section id="providers">
+<div class="eyebrow">For model and platform providers</div>
+<h2>Why this layer has to be neutral</h2>
+<ul class="plain">
+<li><strong>No model provider owns the trust chain.</strong> Hardware provenance, platform attestation and transparency logs come from chip makers and clouds. Evidence has to be composed across them.</li>
+<li><strong>Enterprises run several models on several clouds.</strong> A governance layer tied to one provider will not be approved as the common layer.</li>
+<li><strong>Enforcement has to come from outside the agent.</strong> A provider can govern inference; execution, rules and evidence need a party that every domain can check.</li>
+</ul>
+<p style="max-width:760px;margin-top:14px">An open, provider-neutral layer is what makes any provider's agents eligible for deployments where today the answer is no. The specifications are open, and the reference code is open source.</p>
+</section>
+
+<section id="open">
+<div class="eyebrow">Discussion</div>
+<h2>Questions we think are still open</h2>
+<p style="max-width:760px">We do not think the answer above is finished. These are the points where we most want views from operators, integrators, providers and regulators.</p>
+<ol class="qs">
+<li><b>How much evidence is enough, and for what?</b>Evidence is graded. Which grade should a receiver require for a quote, a purchase order, a payment, or a change to a plant's operation, and who sets those thresholds: the receiver, the sector or the regulator?</li>
+<li><b>How fast must a stop reach every domain?</b>Signed suspension events and heartbeats bound the delay, but the acceptable window differs between a procurement order and an industrial control. Should sectors publish their own limits?</li>
+<li><b>Who publishes the rules in machine-readable form?</b>The kernel can enforce a law, a regulation or an operating manual once it is encoded. We think rule-makers should publish them, not vendors. How do we get there, and who vouches for an encoding in the meantime?</li>
+<li><b>Who operates the ledgers?</b>Transparency logs must be trusted by both sides of a boundary. Is one per sector enough, does each jurisdiction need its own, and how do they cross-check?</li>
+<li><b>Where does the human decide, and how do we keep that meaningful?</b>Escalation to a person must not become rubber-stamping at scale. What makes a human decision accountable rather than ceremonial?</li>
+<li><b>How do risk signals stay defensive?</b>A feed of which agent or component is compromised is useful to attackers too. How far should need-to-know delivery and purpose binding go?</li>
+<li><b>What is missing from these six?</b>Certification, liability terms, operations runbooks, incident response: tell us what still stops you from taking agents into critical systems today.</li>
+</ol>
+</section>
+
+<section id="status">
+<div class="eyebrow">Maturity</div>
+<h2>What exists today</h2>
+<table class="layers status">
+<tr><th>Component</th><th>What it covers</th><th>Status</th></tr>
+<tr><td>SOOS protocol suite</td><td>Mandates, rules, intent, escalation, audit records and more</td><td><span class="st prod">Datatracker</span></td></tr>
+<tr><td>S2A trust chain</td><td>Silicon-to-action evidence, eight layers</td><td><span class="st prod">Datatracker (-00)</span></td></tr>
+<tr><td>Audit reference architecture</td><td>Collecting, keeping and disclosing records across organizations</td><td><span class="st draft">Internet-Draft</span></td></tr>
+<tr><td>Cross-domain suspension</td><td>Shared Signals profile and lifecycle events</td><td><span class="st draft">pre-00, OpenID SSF</span></td></tr>
+<tr><td>Agent liveness</td><td>Signed heartbeats</td><td><span class="st draft">Problem statement</span></td></tr>
+<tr><td>VSCF</td><td>Vulnerability status across the supply chain</td><td><span class="st draft">Proposed to IETF OPSEC</span></td></tr>
+<tr><td>SOOS kernel</td><td>Run-time enforcement, Rust</td><td><span class="st draft">In build</span></td></tr>
+</table>
+</section>
+
+<section id="next">
+<div class="eyebrow">Take part</div>
+<h2>Join the discussion</h2>
+<p style="max-width:760px">If you are deploying agents into critical systems, integrating them for clients, or regulating their use, we want to hear where this answer is wrong or incomplete. Write to us, take part in the framework venues, or apply to build on the kernel.</p>
+<div class="btns"><a class="btn" href="mailto:tomsato@myauberge.jp?subject=Mission-critical%20agents">Contact Tom Sato</a><a class="btn alt" href="https://soosproject.ai/early-adopter">Early Adopter Program</a><a class="btn alt" href="/frameworks/">Frameworks</a></div>
+<p class="note" style="margin-top:28px">This page states the position of the SOOS project (MyAuberge K.K.). The frameworks it links to are vendor-neutral and developed in public standards venues; linking them here does not imply endorsement of SOOS by any standards body or organization. Last updated 17 December 2026.</p>
+</section>
+
+</main>
+<footer>
+<div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/frameworks/">Frameworks</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
+</footer>
+</body>
+</html>
