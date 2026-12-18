@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent management: fleet, liveness and the kill switch — Sovereign Object OS Project</title>
+<meta name="description" content="The SOOS kernel spawns and tracks every agent, knows what each runs on, keeps a signed heartbeat, and can hold, suspend or stop any agent locally and in every other domain it works in.">
+<meta property="og:title" content="Agent management: fleet, liveness and the kill switch">
+<meta property="og:description" content="The SOOS kernel spawns and tracks every agent, knows what each runs on, keeps a signed heartbeat, and can hold, suspend or stop any agent locally and in every other domain it works in.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#3451b2;--brand-dark:#2a3f8f;--brand-soft:#eef1fb;--bg:#fff;--surface:#f6f6f7;--border:#e2e2e5;--text:#1b1b1f;--muted:#5f5f6b;--dim:#8a8a96;
+--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{font-size:16px;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--brand)}
+nav{border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+.nav-brand{font-weight:600;font-size:15px;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+main{flex:1;max-width:960px;margin:0 auto;padding:64px 24px 80px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:20px;max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin-bottom:32px}
+p{color:var(--muted);margin-bottom:14px}
+p strong{color:var(--text)}
+section{margin-top:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.alt{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.alt:hover{border-color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--brand)}
+.card .body{font-size:14px;color:var(--muted);line-height:1.65}
+.card .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--brand)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.event-card{background:var(--brand-soft);border-color:#d5dcf4}
+.analogy{background:var(--brand-soft);border-radius:12px;padding:20px 24px;max-width:640px;margin-top:40px}
+.analogy-eq{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brand);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.analogy-eq .sep{color:var(--dim)}
+.analogy-prose{font-size:15px;color:var(--text)}
+.details{border-top:1px solid var(--border);margin:24px 0}
+.row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.row dt{color:var(--dim);font-weight:600}
+.row dd{color:var(--text)}
+ul.sessions{list-style:none;display:grid;gap:10px;margin:16px 0 8px}
+ul.sessions li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:15px}
+ul.sessions li span{display:block;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--dim);font-style:italic}
+hr{border:0;border-top:1px solid var(--border);margin:56px 0}
+.form-row{display:flex;max-width:460px;border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.form-row input{flex:1;border:0;padding:0 18px;min-height:44px;font:inherit;font-size:14px;outline:none}
+.form-row button{border:0;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 20px;cursor:pointer}
+.form-row button:hover{background:var(--brand-dark)}
+.form-caption{font-size:12px;color:var(--dim);margin-top:8px}
+.form-msg{display:none;font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+footer .links{display:flex;gap:20px}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 10px}
+table.layers{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}
+table.layers th,table.layers td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+table.layers th{color:var(--dim);font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--dim);margin:22px 0 0}
+.hero-meta span strong{color:var(--text);font-weight:600}
+blockquote.chain{border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 12px 12px 0;padding:18px 22px;font-size:17px;line-height:1.6;color:var(--text);max-width:760px;margin:18px 0}
+ul.plain{margin:10px 0 0 20px;color:var(--muted);font-size:15px;display:grid;gap:6px;max-width:760px}
+ul.plain strong{color:var(--text)}
+.stack{display:grid;grid-template-columns:1fr 64px 64px 64px;gap:10px;margin-top:24px;max-width:860px}
+.stack .layers{display:grid;gap:6px}
+.lay{display:grid;grid-template-columns:34px 130px 1fr;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:14px}
+.lay .n{font-family:var(--mono);color:var(--brand);font-weight:500}
+.lay .name{font-weight:600;color:var(--text)}
+.lay .ask{color:var(--muted)}
+.lay.g-claim{background:#fff}
+.lay.g-record{background:var(--brand-soft);border-color:#d5dcf4}
+.cross{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;font-size:14px;letter-spacing:.04em}
+.cross.c2{background:#5a6fc4}.cross.c3{background:#8090d4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border);vertical-align:-1px;margin-right:6px}
+ol.walk{counter-reset:w;list-style:none;display:grid;gap:8px;margin-top:16px;max-width:760px}
+ol.walk li{counter-increment:w;display:grid;grid-template-columns:30px 110px 1fr;gap:10px;font-size:15px;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--border)}
+ol.walk li::before{content:counter(w);font-family:var(--mono);color:var(--brand)}
+ol.walk li b{color:var(--text)}
+.grades td:first-child{font-family:var(--mono);font-weight:500;color:var(--brand);white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.rule{border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.rule h3{font-size:16px}
+.rule p{font-size:14.5px;margin:6px 0 0}
+.rule .badge{margin-bottom:8px}
+.player{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.player h3{font-size:16px}
+.player p{font-size:14px;margin:6px 0 0}
+.player .gets,.player .asks{font-size:14px;color:var(--muted);margin-top:8px}
+.player .gets b,.player .asks b{color:var(--text);font-weight:600}
+.player.wide{grid-column:1/-1;background:var(--brand-soft);border-color:#d5dcf4}
+.player.wide h3{font-size:18px}
+.player.wide ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.player.wide ul b{color:var(--text)}
+table.status td:nth-child(3){white-space:nowrap}
+.st{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;padding:2px 8px}
+.st.prod{background:#e5f4e4;color:#24663a}.st.draft{background:#f9eeda;color:#8a5a00}.st.gap{background:#fbebeb;color:#9b2c2c}
+@media (max-width:760px){.stack{grid-template-columns:1fr 40px 40px 40px}.lay{grid-template-columns:26px 1fr}.lay .ask{grid-column:2}.rules{grid-template-columns:1fr}ol.walk li{grid-template-columns:24px 1fr}ol.walk li span{grid-column:2}}
+
+.loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.stage{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--surface);display:flex;flex-direction:column;gap:4px}
+.stage.inc{background:var(--brand-soft);border-color:#d5dcf4}
+.stage .n{font-family:var(--mono);font-size:12px;color:var(--brand);letter-spacing:.08em}
+.stage h3{font-size:17px;margin:0}
+.stage .by{font-size:13.5px;color:var(--text)}
+.stage .ask{font-size:13.5px;color:var(--muted)}
+.keybar{margin-top:12px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:600;padding:10px 16px;text-align:center}
+table.status td:first-child{white-space:nowrap}
+.keybar a{font-weight:600}.keybar span{font-weight:400;opacity:.85}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.controls .rule ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.controls .rule ul b{color:var(--text)}
+@media (max-width:760px){.loop,.controls{grid-template-columns:1fr}table.status td:nth-child(3){white-space:normal}}
+
+.map{display:grid;grid-template-columns:1fr 200px 1fr;gap:14px;margin-top:24px;align-items:stretch}
+.dom{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--surface)}
+.dom h3{font-size:16px;margin-bottom:2px}
+.dom .sub{font-size:13px;color:var(--dim);margin-bottom:10px}
+.dom ul{list-style:none;display:grid;gap:6px;font-size:14px;color:var(--text)}
+.dom ul.no li::before{content:"\2715  ";color:#9b2c2c;font-weight:600}
+.dom ul.yes li::before{content:"\2713  ";color:#24663a;font-weight:600}
+.gap-col{border-radius:12px;background:var(--brand-soft);border:1px dashed #b9c3ea;padding:18px 16px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.gap-col .arrow{font-family:var(--mono);font-size:13px;color:var(--brand);font-weight:500}
+.gap-col strong{font-size:15px;color:var(--text)}
+.gap-col span{font-size:13px;color:var(--muted)}
+.under{margin-top:12px;border:1px solid var(--border);border-radius:12px;padding:12px 18px;font-size:14px;color:var(--muted);text-align:center}
+.conds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
+.cond{border:1px solid var(--border);border-radius:12px;padding:16px 16px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.cond .n{font-family:var(--mono);font-size:12px;color:var(--brand);letter-spacing:.08em}
+.cond h3{font-size:17px;margin:0}
+.cond .ask{font-size:14px;color:var(--text);font-style:italic}
+.cond .by{font-size:13px;color:var(--muted);margin-top:auto;padding-top:8px;border-top:1px solid var(--border)}
+.cond .by a{text-decoration:none}
+.tk{display:grid;gap:8px;margin-top:22px;max-width:860px}
+.tk div{display:grid;grid-template-columns:210px 1fr 110px;gap:14px;align-items:center;border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:14.5px;color:var(--muted)}
+.tk div b{color:var(--text)}
+.tk div.top{background:var(--brand-soft);border-color:#d5dcf4}
+.tk .when{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-align:right;color:var(--brand)}
+ol.qs{list-style:none;counter-reset:q;display:grid;gap:14px;margin-top:20px;max-width:800px}
+ol.qs li{counter-increment:q;border-left:3px solid var(--brand);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 18px;font-size:15px;color:var(--muted)}
+ol.qs li b{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
+ol.qs li b::before{content:"Q" counter(q) "  ";font-family:var(--mono);color:var(--brand);font-weight:500}
+.comp-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.comp-index a{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface);text-decoration:none;color:var(--text);font-weight:600;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.comp-index a:hover{border-color:var(--brand)}
+.comp-index span{font-family:var(--mono);font-size:12px;color:var(--brand);font-weight:500}
+.comp-index em{font-weight:400;font-size:13.5px;color:var(--muted)}
+section.comp{border-top:1px solid var(--border);padding-top:48px;margin-top:56px}
+.comp-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:14px}
+.comp-head .num{flex:none;width:44px;height:44px;border-radius:22px;background:var(--brand);color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.comp-head h2{margin:4px 0 0}
+.refs{font-size:13.5px;color:var(--dim);margin-top:18px}
+.refs a{text-decoration:none}
+.tee{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;max-width:900px}
+.tee-in{border:2px dashed var(--brand);border-radius:14px;padding:14px;background:var(--brand-soft);display:grid;gap:10px;align-content:start}
+.tee-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.tee-out{display:grid;gap:10px;align-content:start;padding-top:30px}
+.tee-box{border:1px solid var(--border);border-radius:10px;background:#fff;padding:10px 14px;font-size:14px}
+.tee-box b{display:block;color:var(--text)}
+.tee-box span{color:var(--muted);font-size:13px}
+.tee-box.main{border-color:var(--brand)}
+.tee-data{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tee-data div{border:1px solid #d5dcf4;border-radius:10px;background:#fff;padding:9px 11px;font-size:12.5px;color:var(--muted)}
+.tee-data b{display:block;font-family:var(--mono);color:var(--brand);font-size:13px}
+@media (max-width:860px){.comp-index{grid-template-columns:1fr 1fr}.tee{grid-template-columns:1fr}.tee-out{padding-top:0}.tee-data{grid-template-columns:1fr}}
+@media (max-width:520px){.comp-index{grid-template-columns:1fr}}
+@media (max-width:860px){.conds{grid-template-columns:repeat(2,minmax(0,1fr))}.map{grid-template-columns:1fr}.tk div{grid-template-columns:1fr}.tk .when{text-align:left}}
+@media (max-width:520px){.conds{grid-template-columns:1fr}table.status td,table.status td:first-child{white-space:normal}.st{white-space:normal}}
+
+.arch{display:grid;grid-template-columns:1fr 250px;gap:14px;margin-top:22px;max-width:1000px}
+.host{border:1px solid var(--border);border-radius:14px;padding:14px;background:var(--surface)}
+.host>.cap{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.tees{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
+.teebox{border:2px dashed var(--brand);border-radius:12px;background:var(--brand-soft);padding:12px;display:grid;gap:8px;align-content:start}
+.teebox .cap{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.blk{background:#fff;border:1px solid #d5dcf4;border-radius:9px;padding:8px 11px;font-size:13px;color:var(--muted)}
+.blk b{display:block;color:var(--text);font-size:14px}
+.blk.k{border-color:var(--brand)}
+.bridge{grid-column:1/3;text-align:center;font-size:12.5px;color:var(--brand);font-family:var(--mono);padding:4px 0}
+.side{display:grid;gap:10px;align-content:start}
+.side .blk{background:var(--surface);border-color:var(--border)}
+.side .dir{font-family:var(--mono);font-size:11px;color:var(--brand)}
+.slogan{margin-top:22px;border-radius:12px;background:var(--brand);color:#fff;padding:16px 22px;font-size:18px;font-weight:600;max-width:1000px}
+.slogan span{display:block;font-weight:400;font-size:14.5px;opacity:.9;margin-top:4px}
+table.layers td:first-child{white-space:nowrap}
+@media (max-width:860px){.arch,.tees{grid-template-columns:1fr}.bridge{grid-column:auto}table.layers td:first-child{white-space:normal}}
+
+.slogan{margin-top:22px;border-radius:12px;background:var(--brand);color:#fff;padding:16px 22px;font-size:18px;font-weight:600;max-width:1000px}
+.slogan span{display:block;font-weight:400;font-size:14.5px;opacity:.9;margin-top:4px}
+.route{display:grid;grid-template-columns:230px 1fr;gap:14px;max-width:1000px;margin-top:22px;align-items:stretch}
+.route .k{border:2px solid var(--brand);border-radius:12px;background:var(--brand-soft);padding:16px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.route .k b{font-size:16px}
+.route .k span{font-size:13px;color:var(--muted)}
+.paths{display:grid;gap:10px}
+.path{display:grid;grid-template-columns:200px 1fr 200px;gap:12px;align-items:center;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:12px 16px;font-size:14px;color:var(--muted)}
+.path b{color:var(--text)}
+.path .cls{font-family:var(--mono);font-size:12px;color:var(--brand)}
+.path .ex{font-size:13px}
+table.layers td:first-child{white-space:nowrap}
+@media (max-width:860px){.route,.path{grid-template-columns:1fr}table.layers td:first-child{white-space:normal}}
+
+.pager{border-top:1px solid var(--border);margin-top:64px;padding-top:28px}
+.pager .pn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pager .pn a{border:1px solid var(--border);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--text);background:var(--surface);display:block}
+.pager .pn a:hover{border-color:var(--brand)}
+.pager .pn a.next{text-align:right}
+.pager .pn small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:2px}
+.pager .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pager .chips a{font-size:13px;border:1px solid var(--border);border-radius:999px;padding:5px 12px;text-decoration:none;color:var(--muted)}
+.pager .chips a.cur{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.stagecol{display:grid;gap:12px;align-content:start}
+.stagecol .st-h{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);border-bottom:2px solid var(--brand);padding-bottom:6px}
+.ccard{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface);text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:6px;min-height:100%}
+.ccard:hover{border-color:var(--brand)}
+.ccard .n{font-family:var(--mono);font-size:12px;color:var(--brand)}
+.ccard b{font-size:16px}
+.ccard em{font-style:italic;font-size:13.5px;color:var(--text)}
+.ccard span.d{font-size:13.5px;color:var(--muted)}
+.ccard span.go{margin-top:auto;font-size:13px;color:var(--brand);font-weight:500;padding-top:6px}
+.lead2{max-width:760px}
+@media (max-width:980px){.grid8{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grid8,.pager .pn{grid-template-columns:1fr}.pager .pn a.next{text-align:left}}
+footer .links a{white-space:nowrap}
+</style>
+</head>
+<body>
+<nav><a class="nav-brand" href="/">Sovereign Object OS Project</a><div class="nav-links"><a href="/frameworks/">Frameworks</a><a href="https://soosproject.ai/early-adopter">Early Adopters</a><a href="https://soosproject.ai/drafts" class="hide-sm">Drafts</a><a href="/events/">Events</a><a href="/ja/mission-critical/agents/">日本語</a><a href="https://github.com/soosproject" class="hide-sm">GitHub</a></div></nav>
+<main>
+<section style="margin-top:0">
+<div class="eyebrow"><a href="/mission-critical/" style="text-decoration:none">Mission-critical agents</a> · Component 6 of 8 · Run</div>
+<h1>Agent management: fleet, liveness and the kill switch</h1>
+<p class="lead">Before an enterprise lets agents act, it needs three answers at any moment: which agents are running, whether each is still alive and in control, and how to stop one, or all of them, everywhere they work. In SOOS the kernel owns every agent's life, so it can answer all three.</p>
+<div class="hero-meta"><span><strong>Status</strong> Design; suspension events in draft with OpenID Shared Signals</span><span><strong>Specifications</strong> <a href="https://soosproject.ai/drafts/kia">KIA</a>, <a href="/frameworks/#liveness">Agent liveness</a>, <a href="/frameworks/#suspension">Cross-domain suspension</a></span></div>
+<div class="slogan">The kill switch is in place before it is needed.<span>Every agent can be held, suspended or stopped, here and in every domain it works in, by people who have the authority to do it.</span></div>
+</section>
+<section id="fleet">
+<div class="eyebrow">Fleet</div>
+<h2>Know every agent, and what it runs on</h2>
+<p style="max-width:760px">Agents are not started by applications on their own. The kernel spawns each one, so it can list them all at any time with the facts that matter.</p>
+<table class="layers">
+<tr><th>Tracked for each agent</th><th>Why it matters</th></tr>
+<tr><td><strong>Instance identity</strong></td><td>Which agent, not just which product</td></tr>
+<tr><td><strong>Code and version, by digest</strong></td><td>Exactly what is running, not a name that can change underneath</td></tr>
+<tr><td><strong>Mandate and principal</strong></td><td>On whose authority, for what task</td></tr>
+<tr><td><strong>Models and tools it uses</strong></td><td>What it depends on, for <a href="/mission-critical/remediation/">remediation</a></td></tr>
+<tr><td><strong>Kernel build and hardware</strong></td><td>Where it runs, down to the chip</td></tr>
+<tr><td><strong>Domains it works in</strong></td><td>Where a stop must reach</td></tr>
+<tr><td><strong>State</strong></td><td>Running, held, suspended, stopped</td></tr>
+</table>
+<p style="max-width:760px;margin-top:14px">"Which of my agents run this model version, or this library, or on this chip?" is a query, not an investigation.</p>
+</section>
+
+<section id="liveness">
+<div class="eyebrow">Liveness</div>
+<h2>Is it alive, and is it still ours?</h2>
+<ul class="plain">
+<li><strong>Signed heartbeats.</strong> The kernel and each agent send a signed heartbeat at a set interval, bound to their identity.</li>
+<li><strong>Silence means stop.</strong> If heartbeats stop arriving, other domains stop trusting the mandate. An agent that cannot be reached cannot keep acting on old authority.</li>
+<li><strong>Heartbeats carry state,</strong> so a receiver can see that an agent has been held or suspended, even before a separate event arrives.</li>
+</ul>
+</section>
+
+<section id="controls">
+<div class="eyebrow">The kill switch</div>
+<h2>Four controls, from gentlest to final</h2>
+<table class="layers">
+<tr><th>Control</th><th>What happens</th><th>Reversible</th></tr>
+<tr><td><strong>Hold</strong></td><td>The agent is frozen in place; nothing new starts</td><td>Yes</td></tr>
+<tr><td><strong>Suspend</strong></td><td>The mandate is suspended here and in every domain it works in</td><td>Yes</td></tr>
+<tr><td><strong>Stop</strong></td><td>The agent instance is ended; work in progress is handed off or rolled back</td><td>Restart needed</td></tr>
+<tr><td><strong>Revoke</strong></td><td>The mandate is ended for good, and every mandate delegated from it falls with it</td><td>No</td></tr>
+</table>
+<p style="max-width:760px;margin-top:14px">Each works on one agent, a group (all agents of one principal, model or version), or the whole fleet.</p>
+</section>
+
+<section id="authority">
+<div class="eyebrow">Authority</div>
+<h2>Who may pull the switch</h2>
+<ul class="plain">
+<li><strong>Three authorities can revoke:</strong> the principal who issued the mandate, the operator, and the kernel itself on its own verified evidence.</li>
+<li><strong>Hold first, revoke on evidence.</strong> An outside signal that has not been verified places agents on hold; it does not revoke them. A false alarm does not shut down a plant.</li>
+<li><strong>A cascade is one decision.</strong> Revoking a parent mandate is recorded once, with an entry for each delegated mandate that falls with it.</li>
+</ul>
+</section>
+
+<section id="cross">
+<div class="eyebrow">Across domains</div>
+<h2>A stop that reaches every domain</h2>
+<ol class="walk">
+<li><b>Decide</b><span>An authorized person, or the kernel on verified evidence, suspends a mandate.</span></li>
+<li><b>Signal</b><span>The kernel sends a signed suspension event over OpenID Shared Signals to every domain the agent works in.</span></li>
+<li><b>Act</b><span>Each receiving domain stops acting on that mandate at once, without waiting for a token to expire.</span></li>
+<li><b>Backstop</b><span>If the event is lost, missing heartbeats lead to the same result.</span></li>
+<li><b>Record</b><span>Who decided, when, and when each domain acknowledged, all in the audit record.</span></li>
+</ol>
+</section>
+
+<section id="threats">
+<div class="eyebrow">Scope</div>
+<h2>What this protects against, and what it does not</h2>
+<div class="rules">
+<div class="rule"><span class="badge">Addressed</span><h3>By agent management</h3><p>Agents no one knows are running. An agent acting after it should have stopped. A stop that reaches one domain but not another. A false alarm taking down operations. Not knowing which agents a flaw affects.</p></div>
+<div class="rule"><span class="badge">Not by management alone</span><h3>Handled elsewhere</h3><p>Deciding that something is wrong comes from <a href="/mission-critical/governance/">governance</a>, <a href="/mission-critical/audit/">audit</a> or <a href="/mission-critical/remediation/">remediation</a>. Agents a vendor runs outside SOOS can only be cut off at the boundary.</p></div>
+</div>
+</section>
+
+<section id="status">
+<div class="eyebrow">Maturity</div>
+<h2>Decided, and still open</h2>
+<table class="layers status">
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>Three revocation authorities; hold before revoke</td><td><span class="st prod">Decided</span></td></tr>
+<tr><td>Cascade revocation of delegated mandates</td><td><span class="st prod">Specified (MAD)</span></td></tr>
+<tr><td>Mandate lifecycle events over Shared Signals</td><td><span class="st draft">Draft, OpenID Shared Signals</span></td></tr>
+<tr><td>Signed heartbeats</td><td><span class="st draft">Problem statement; draft in preparation</span></td></tr>
+<tr><td>Fleet inventory by digest</td><td><span class="st draft">In design</span></td></tr>
+<tr><td>Agent console with kill switch</td><td><span class="st draft">Sample app, January 2027</span></td></tr>
+</table>
+</section>
+
+<p class="note" style="margin-top:40px">This page describes the SOOS design as of December 2026. Hardware and vendor names identify technologies only; they do not imply any partnership or endorsement.</p>
+<div class="pager" role="navigation" aria-label="components"><div class="pn"><a href="/mission-critical/governance/"><small>&larr; Previous · 5</small>Governance</a><a class="next" href="/mission-critical/audit/"><small>Next · 7 &rarr;</small>Audit</a></div><div class="chips"><a href="/mission-critical/">Overview</a><a href="/mission-critical/tee/">1 Confidential execution</a><a href="/mission-critical/identity/">2 Agent identity</a><a href="/mission-critical/code/">3 Code, not prompts</a><a href="/mission-critical/models/">4 Model management</a><a href="/mission-critical/governance/">5 Governance</a><a href="/mission-critical/agents/" class="cur" aria-current="page">6 Agent management</a><a href="/mission-critical/audit/">7 Audit</a><a href="/mission-critical/remediation/">8 Remediation</a></div></div>
+</main>
+<footer>
+<div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/frameworks/">Frameworks</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
+</footer>
+</body>
+</html>

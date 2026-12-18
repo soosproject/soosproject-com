@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How SOOS runs agents, models and data inside a TEE — Sovereign Object OS Project</title>
+<title>Confidential execution: agents, models and data inside a TEE — Sovereign Object OS Project</title>
 <meta name="description" content="How the SOOS kernel is designed to run agents, models and data inside a trusted execution environment: what sits inside, how it attests before getting keys, and how every crossing of the boundary is controlled.">
-<meta property="og:title" content="How SOOS runs agents, models and data inside a TEE">
-<meta property="og:description" content="Confidential computing attests the box. SOOS attests what runs inside it.">
+<meta property="og:title" content="Confidential execution: agents, models and data inside a TEE">
+<meta property="og:description" content="How the SOOS kernel is designed to run agents, models and data inside a trusted execution environment: what sits inside, how it attests before getting keys, and how every crossing of the boundary is controlled.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -66,8 +66,7 @@ footer .links{display:flex;gap:20px}
 footer a{color:var(--dim);text-decoration:none}
 footer a:hover{color:var(--text)}
 @media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
-</style>
-<style>
+
 .badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 10px}
 table.layers{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}
 table.layers th,table.layers td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
@@ -112,8 +111,7 @@ table.status td:nth-child(3){white-space:nowrap}
 .st{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;padding:2px 8px}
 .st.prod{background:#e5f4e4;color:#24663a}.st.draft{background:#f9eeda;color:#8a5a00}.st.gap{background:#fbebeb;color:#9b2c2c}
 @media (max-width:760px){.stack{grid-template-columns:1fr 40px 40px 40px}.lay{grid-template-columns:26px 1fr}.lay .ask{grid-column:2}.rules{grid-template-columns:1fr}ol.walk li{grid-template-columns:24px 1fr}ol.walk li span{grid-column:2}}
-</style>
-<style>
+
 .loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
 .stage{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--surface);display:flex;flex-direction:column;gap:4px}
 .stage.inc{background:var(--brand-soft);border-color:#d5dcf4}
@@ -128,8 +126,7 @@ table.status td:first-child{white-space:nowrap}
 .controls .rule ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
 .controls .rule ul b{color:var(--text)}
 @media (max-width:760px){.loop,.controls{grid-template-columns:1fr}table.status td:nth-child(3){white-space:normal}}
-</style>
-<style>
+
 .map{display:grid;grid-template-columns:1fr 200px 1fr;gap:14px;margin-top:24px;align-items:stretch}
 .dom{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--surface)}
 .dom h3{font-size:16px;margin-bottom:2px}
@@ -184,8 +181,7 @@ section.comp{border-top:1px solid var(--border);padding-top:48px;margin-top:56px
 @media (max-width:520px){.comp-index{grid-template-columns:1fr}}
 @media (max-width:860px){.conds{grid-template-columns:repeat(2,minmax(0,1fr))}.map{grid-template-columns:1fr}.tk div{grid-template-columns:1fr}.tk .when{text-align:left}}
 @media (max-width:520px){.conds{grid-template-columns:1fr}table.status td,table.status td:first-child{white-space:normal}.st{white-space:normal}}
-</style>
-<style>
+
 .arch{display:grid;grid-template-columns:1fr 250px;gap:14px;margin-top:22px;max-width:1000px}
 .host{border:1px solid var(--border);border-radius:14px;padding:14px;background:var(--surface)}
 .host>.cap{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
@@ -203,20 +199,56 @@ section.comp{border-top:1px solid var(--border);padding-top:48px;margin-top:56px
 .slogan span{display:block;font-weight:400;font-size:14.5px;opacity:.9;margin-top:4px}
 table.layers td:first-child{white-space:nowrap}
 @media (max-width:860px){.arch,.tees{grid-template-columns:1fr}.bridge{grid-column:auto}table.layers td:first-child{white-space:normal}}
+
+.slogan{margin-top:22px;border-radius:12px;background:var(--brand);color:#fff;padding:16px 22px;font-size:18px;font-weight:600;max-width:1000px}
+.slogan span{display:block;font-weight:400;font-size:14.5px;opacity:.9;margin-top:4px}
+.route{display:grid;grid-template-columns:230px 1fr;gap:14px;max-width:1000px;margin-top:22px;align-items:stretch}
+.route .k{border:2px solid var(--brand);border-radius:12px;background:var(--brand-soft);padding:16px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.route .k b{font-size:16px}
+.route .k span{font-size:13px;color:var(--muted)}
+.paths{display:grid;gap:10px}
+.path{display:grid;grid-template-columns:200px 1fr 200px;gap:12px;align-items:center;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:12px 16px;font-size:14px;color:var(--muted)}
+.path b{color:var(--text)}
+.path .cls{font-family:var(--mono);font-size:12px;color:var(--brand)}
+.path .ex{font-size:13px}
+table.layers td:first-child{white-space:nowrap}
+@media (max-width:860px){.route,.path{grid-template-columns:1fr}table.layers td:first-child{white-space:normal}}
+
+.pager{border-top:1px solid var(--border);margin-top:64px;padding-top:28px}
+.pager .pn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pager .pn a{border:1px solid var(--border);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--text);background:var(--surface);display:block}
+.pager .pn a:hover{border-color:var(--brand)}
+.pager .pn a.next{text-align:right}
+.pager .pn small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:2px}
+.pager .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pager .chips a{font-size:13px;border:1px solid var(--border);border-radius:999px;padding:5px 12px;text-decoration:none;color:var(--muted)}
+.pager .chips a.cur{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.stagecol{display:grid;gap:12px;align-content:start}
+.stagecol .st-h{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);border-bottom:2px solid var(--brand);padding-bottom:6px}
+.ccard{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface);text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:6px;min-height:100%}
+.ccard:hover{border-color:var(--brand)}
+.ccard .n{font-family:var(--mono);font-size:12px;color:var(--brand)}
+.ccard b{font-size:16px}
+.ccard em{font-style:italic;font-size:13.5px;color:var(--text)}
+.ccard span.d{font-size:13.5px;color:var(--muted)}
+.ccard span.go{margin-top:auto;font-size:13px;color:var(--brand);font-weight:500;padding-top:6px}
+.lead2{max-width:760px}
+@media (max-width:980px){.grid8{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grid8,.pager .pn{grid-template-columns:1fr}.pager .pn a.next{text-align:left}}
+footer .links a{white-space:nowrap}
 </style>
 </head>
 <body>
-<nav><a class="nav-brand" href="/">Sovereign Object OS Project</a><div class="nav-links"><a href="/frameworks/">Frameworks</a><a href="https://soosproject.ai/early-adopter">Early Adopters</a><a href="https://soosproject.ai/drafts" class="hide-sm">Drafts</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject" class="hide-sm">GitHub</a></div></nav>
+<nav><a class="nav-brand" href="/">Sovereign Object OS Project</a><div class="nav-links"><a href="/frameworks/">Frameworks</a><a href="https://soosproject.ai/early-adopter">Early Adopters</a><a href="https://soosproject.ai/drafts" class="hide-sm">Drafts</a><a href="/events/">Events</a><a href="/ja/mission-critical/tee/">日本語</a><a href="https://github.com/soosproject" class="hide-sm">GitHub</a></div></nav>
 <main>
-
 <section style="margin-top:0">
-<div class="eyebrow"><a href="/mission-critical/" style="text-decoration:none">Mission-critical agents</a> · Component 1</div>
-<h1>How SOOS runs agents, models and data inside a TEE</h1>
+<div class="eyebrow"><a href="/mission-critical/" style="text-decoration:none">Mission-critical agents</a> · Component 1 of 8 · Foundation</div>
+<h1>Confidential execution: agents, models and data inside a TEE</h1>
 <p class="lead">A trusted execution environment (TEE) keeps memory encrypted while it is in use, so the cloud operator, the host and anyone with access to the machine cannot read the agent's data or change what it runs. This page sets out how the SOOS kernel is designed to use one: what runs inside, how it proves itself, and how every crossing of the boundary is controlled.</p>
 <div class="hero-meta"><span><strong>Status</strong> Design; kernel in build (Rust)</span><span><strong>Hardware</strong> AMD SEV-SNP or Intel TDX, with NVIDIA GPU confidential computing</span><span><strong>Specifications</strong> <a href="https://soosproject.ai/drafts/kia">KIA</a>, <a href="https://soosproject.ai/drafts/dam">DAM</a>, <a href="/frameworks/s2a/">S2A</a></span></div>
 <div class="slogan">Confidential computing attests the box. SOOS attests what runs inside it.<span>The hardware proves the machine and its memory are protected. The kernel proves which governance code is running, which agents it started, and what each of them did.</span></div>
 </section>
-
 <section id="architecture">
 <div class="eyebrow">Architecture</div>
 <h2>What sits inside the boundary, and what stays outside</h2>
@@ -272,7 +304,7 @@ table.layers td:first-child{white-space:nowrap}
 <tr><th>What</th><th>Where</th><th>Protected by</th></tr>
 <tr><td><strong>Kernel</strong></td><td>CPU TEE</td><td>Measured launch; keys released only after attestation</td></tr>
 <tr><td><strong>Agents</strong></td><td>CPU TEE, managed by the kernel</td><td>Per-agent identity; can act only through the gateway</td></tr>
-<tr><td><strong>Model</strong></td><td>GPU TEE, or an external API for cleared data (<a href="/mission-critical/models/">how the kernel chooses</a>)</td><td>GPU confidential computing; weights encrypted at rest</td></tr>
+<tr><td><strong>Model</strong></td><td>GPU TEE, or an external API for cleared data (see <a href="/mission-critical/models/">model management</a>)</td><td>GPU confidential computing; weights encrypted at rest</td></tr>
 <tr><td><strong>Kernel records (KGA)</strong></td><td>CPU TEE data store, anchored to a ledger</td><td>Written only by the kernel; append-only, signed, hash-chained</td></tr>
 <tr><td><strong>Agent outputs (AGA)</strong></td><td>CPU TEE data store</td><td>Lineage recorded; as restricted as the most restricted input</td></tr>
 <tr><td><strong>External data (EIA)</strong></td><td>CPU TEE data store</td><td>Tagged by origin; treated as data, never as instructions; expires with its source</td></tr>
@@ -289,10 +321,10 @@ table.layers td:first-child{white-space:nowrap}
 <tr><th>Crossing</th><th>What the kernel does</th></tr>
 <tr><td><strong>Tool call out</strong></td><td>Checks mandate, intent and rules; checks the data class may go to that destination; records the call</td></tr>
 <tr><td><strong>Data coming in</strong></td><td>Tags it with its origin and class; screens it for injected instructions and records that it did; never passes it to an agent as an instruction</td></tr>
-<tr><td><strong>External model API</strong></td><td>Sends only data cleared for external use; anything confidential stays with the model in the GPU TEE</td></tr>
+<tr><td><strong>External model API</strong></td><td>Sends only data cleared for external use; anything confidential stays with the model in the GPU TEE. Routing is set by <a href="/mission-critical/models/">model management</a></td></tr>
 <tr><td><strong>Retrieval</strong></td><td>Checks each passage against its source document's access policy before returning it</td></tr>
 <tr><td><strong>Another domain</strong></td><td>Presents the mandate with fresh attestation evidence bound to the secure channel, so it cannot be replayed or relayed</td></tr>
-<tr><td><strong>Signals</strong></td><td>Sends and receives suspensions and risk events over Shared Signals; acts on them at once</td></tr>
+<tr><td><strong>Signals</strong></td><td>Sends and receives suspensions and risk events over Shared Signals (see <a href="/mission-critical/agents/">agent management</a>)</td></tr>
 <tr><td><strong>Audit</strong></td><td>Anchors records on a transparency ledger, so an auditor can verify them without access to the TEE</td></tr>
 </table>
 </section>
@@ -302,7 +334,7 @@ table.layers td:first-child{white-space:nowrap}
 <h2>What this protects against, and what it does not</h2>
 <div class="rules">
 <div class="rule"><span class="badge">Addressed</span><h3>By the TEE and the kernel</h3><p>A cloud or host operator reading memory. A modified kernel build (it gets no keys). An agent writing or altering kernel records. Attestation evidence relayed from another machine (evidence is bound to the channel). Confidential data reaching an external model. Untrusted content being treated as instructions.</p></div>
-<div class="rule"><span class="badge">Not by the TEE alone</span><h3>Handled elsewhere, or out of scope</h3><p>A flaw in the chip, firmware or TEE itself: handled by <a href="/mission-critical/#c-remed">remediation</a>, which finds affected agents and stops them. A model that reasons badly: handled by <a href="/mission-critical/#c-gov">governance</a>, which checks every action. Side-channel attacks beyond what the hardware vendor guarantees, and physical attacks on the hardware.</p></div>
+<div class="rule"><span class="badge">Not by the TEE alone</span><h3>Handled elsewhere, or out of scope</h3><p>A flaw in the chip, firmware or TEE itself: handled by <a href="/mission-critical/remediation/">remediation</a>, which finds affected agents and stops them. A model that reasons badly: handled by <a href="/mission-critical/governance/">governance</a>, which checks every action. Side-channel attacks beyond what the hardware vendor guarantees, and physical attacks on the hardware.</p></div>
 </div>
 </section>
 
@@ -328,9 +360,10 @@ table.layers td:first-child{white-space:nowrap}
 <tr><td>CPU TEE choice: SEV-SNP or TDX</td><td><span class="st draft">Both supported; set per deployment</span></td></tr>
 <tr><td>Kernel on confidential computing hardware</td><td><span class="st draft">In build</span></td></tr>
 </table>
-<p class="note" style="margin-top:28px">This page describes the SOOS design as of December 2026. Hardware names identify the technologies SOOS targets; they do not imply any partnership or endorsement. <a href="/mission-critical/">Back to mission-critical agents</a>.</p>
 </section>
 
+<p class="note" style="margin-top:40px">This page describes the SOOS design as of December 2026. Hardware and vendor names identify technologies only; they do not imply any partnership or endorsement.</p>
+<div class="pager" role="navigation" aria-label="components"><div class="pn"><a href="/mission-critical/"><small>&larr; Overview</small>Mission-critical agents</a><a class="next" href="/mission-critical/identity/"><small>Next · 2 &rarr;</small>Agent identity</a></div><div class="chips"><a href="/mission-critical/">Overview</a><a href="/mission-critical/tee/" class="cur" aria-current="page">1 Confidential execution</a><a href="/mission-critical/identity/">2 Agent identity</a><a href="/mission-critical/code/">3 Code, not prompts</a><a href="/mission-critical/models/">4 Model management</a><a href="/mission-critical/governance/">5 Governance</a><a href="/mission-critical/agents/">6 Agent management</a><a href="/mission-critical/audit/">7 Audit</a><a href="/mission-critical/remediation/">8 Remediation</a></div></div>
 </main>
 <footer>
 <div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
