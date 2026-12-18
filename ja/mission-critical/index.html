@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ミッションクリティカルな環境でAIエージェントを動かすために必要なこと — Sovereign Object OS Project</title>
+<meta name="description" content="AIエージェントが基幹システムに入れないのは、モデルの性能ではなく、エージェントが動く土台の問題です。4つの段階に分けた8つの構成要素：機密実行、エージェントID、プロンプトではなくコード、モデル管理、ガバナンス、エージェント管理、監査、修復。">
+<meta property="og:title" content="ミッションクリティカルな環境でAIエージェントを動かすには何が必要か">
+<meta property="og:description" content="AIエージェントが基幹システムに入れないのは、モデルの性能ではなく、エージェントが動く土台の問題です。4つの段階に分けた8つの構成要素：機密実行、エージェントID、プロンプトではなくコード、モデル管理、ガバナンス、エージェント管理、監査、修復。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#3451b2;--brand-dark:#2a3f8f;--brand-soft:#eef1fb;--bg:#fff;--surface:#f6f6f7;--border:#e2e2e5;--text:#1b1b1f;--muted:#5f5f6b;--dim:#8a8a96;
+--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{font-size:16px;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--brand)}
+nav{border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+.nav-brand{font-weight:600;font-size:15px;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+main{flex:1;max-width:960px;margin:0 auto;padding:64px 24px 80px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:20px;max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin-bottom:32px}
+p{color:var(--muted);margin-bottom:14px}
+p strong{color:var(--text)}
+section{margin-top:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.alt{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.alt:hover{border-color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--brand)}
+.card .body{font-size:14px;color:var(--muted);line-height:1.65}
+.card .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--brand)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.event-card{background:var(--brand-soft);border-color:#d5dcf4}
+.analogy{background:var(--brand-soft);border-radius:12px;padding:20px 24px;max-width:640px;margin-top:40px}
+.analogy-eq{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brand);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.analogy-eq .sep{color:var(--dim)}
+.analogy-prose{font-size:15px;color:var(--text)}
+.details{border-top:1px solid var(--border);margin:24px 0}
+.row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.row dt{color:var(--dim);font-weight:600}
+.row dd{color:var(--text)}
+ul.sessions{list-style:none;display:grid;gap:10px;margin:16px 0 8px}
+ul.sessions li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:15px}
+ul.sessions li span{display:block;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--dim);font-style:italic}
+hr{border:0;border-top:1px solid var(--border);margin:56px 0}
+.form-row{display:flex;max-width:460px;border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.form-row input{flex:1;border:0;padding:0 18px;min-height:44px;font:inherit;font-size:14px;outline:none}
+.form-row button{border:0;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 20px;cursor:pointer}
+.form-row button:hover{background:var(--brand-dark)}
+.form-caption{font-size:12px;color:var(--dim);margin-top:8px}
+.form-msg{display:none;font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+footer .links{display:flex;gap:20px}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 10px}
+table.layers{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}
+table.layers th,table.layers td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+table.layers th{color:var(--dim);font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--dim);margin:22px 0 0}
+.hero-meta span strong{color:var(--text);font-weight:600}
+blockquote.chain{border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 12px 12px 0;padding:18px 22px;font-size:17px;line-height:1.6;color:var(--text);max-width:760px;margin:18px 0}
+ul.plain{margin:10px 0 0 20px;color:var(--muted);font-size:15px;display:grid;gap:6px;max-width:760px}
+ul.plain strong{color:var(--text)}
+.stack{display:grid;grid-template-columns:1fr 64px 64px 64px;gap:10px;margin-top:24px;max-width:860px}
+.stack .layers{display:grid;gap:6px}
+.lay{display:grid;grid-template-columns:34px 130px 1fr;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:14px}
+.lay .n{font-family:var(--mono);color:var(--brand);font-weight:500}
+.lay .name{font-weight:600;color:var(--text)}
+.lay .ask{color:var(--muted)}
+.lay.g-claim{background:#fff}
+.lay.g-record{background:var(--brand-soft);border-color:#d5dcf4}
+.cross{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;font-size:14px;letter-spacing:.04em}
+.cross.c2{background:#5a6fc4}.cross.c3{background:#8090d4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border);vertical-align:-1px;margin-right:6px}
+ol.walk{counter-reset:w;list-style:none;display:grid;gap:8px;margin-top:16px;max-width:760px}
+ol.walk li{counter-increment:w;display:grid;grid-template-columns:30px 110px 1fr;gap:10px;font-size:15px;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--border)}
+ol.walk li::before{content:counter(w);font-family:var(--mono);color:var(--brand)}
+ol.walk li b{color:var(--text)}
+.grades td:first-child{font-family:var(--mono);font-weight:500;color:var(--brand);white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.rule{border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.rule h3{font-size:16px}
+.rule p{font-size:14.5px;margin:6px 0 0}
+.rule .badge{margin-bottom:8px}
+.player{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.player h3{font-size:16px}
+.player p{font-size:14px;margin:6px 0 0}
+.player .gets,.player .asks{font-size:14px;color:var(--muted);margin-top:8px}
+.player .gets b,.player .asks b{color:var(--text);font-weight:600}
+.player.wide{grid-column:1/-1;background:var(--brand-soft);border-color:#d5dcf4}
+.player.wide h3{font-size:18px}
+.player.wide ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.player.wide ul b{color:var(--text)}
+table.status td:nth-child(3){white-space:nowrap}
+.st{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;padding:2px 8px}
+.st.prod{background:#e5f4e4;color:#24663a}.st.draft{background:#f9eeda;color:#8a5a00}.st.gap{background:#fbebeb;color:#9b2c2c}
+@media (max-width:760px){.stack{grid-template-columns:1fr 40px 40px 40px}.lay{grid-template-columns:26px 1fr}.lay .ask{grid-column:2}.rules{grid-template-columns:1fr}ol.walk li{grid-template-columns:24px 1fr}ol.walk li span{grid-column:2}}
+
+.loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.stage{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--surface);display:flex;flex-direction:column;gap:4px}
+.stage.inc{background:var(--brand-soft);border-color:#d5dcf4}
+.stage .n{font-family:var(--mono);font-size:12px;color:var(--brand);letter-spacing:.08em}
+.stage h3{font-size:17px;margin:0}
+.stage .by{font-size:13.5px;color:var(--text)}
+.stage .ask{font-size:13.5px;color:var(--muted)}
+.keybar{margin-top:12px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:600;padding:10px 16px;text-align:center}
+table.status td:first-child{white-space:nowrap}
+.keybar a{font-weight:600}.keybar span{font-weight:400;opacity:.85}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.controls .rule ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.controls .rule ul b{color:var(--text)}
+@media (max-width:760px){.loop,.controls{grid-template-columns:1fr}table.status td:nth-child(3){white-space:normal}}
+
+.map{display:grid;grid-template-columns:1fr 200px 1fr;gap:14px;margin-top:24px;align-items:stretch}
+.dom{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--surface)}
+.dom h3{font-size:16px;margin-bottom:2px}
+.dom .sub{font-size:13px;color:var(--dim);margin-bottom:10px}
+.dom ul{list-style:none;display:grid;gap:6px;font-size:14px;color:var(--text)}
+.dom ul.no li::before{content:"\2715  ";color:#9b2c2c;font-weight:600}
+.dom ul.yes li::before{content:"\2713  ";color:#24663a;font-weight:600}
+.gap-col{border-radius:12px;background:var(--brand-soft);border:1px dashed #b9c3ea;padding:18px 16px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.gap-col .arrow{font-family:var(--mono);font-size:13px;color:var(--brand);font-weight:500}
+.gap-col strong{font-size:15px;color:var(--text)}
+.gap-col span{font-size:13px;color:var(--muted)}
+.under{margin-top:12px;border:1px solid var(--border);border-radius:12px;padding:12px 18px;font-size:14px;color:var(--muted);text-align:center}
+.conds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
+.cond{border:1px solid var(--border);border-radius:12px;padding:16px 16px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.cond .n{font-family:var(--mono);font-size:12px;color:var(--brand);letter-spacing:.08em}
+.cond h3{font-size:17px;margin:0}
+.cond .ask{font-size:14px;color:var(--text);font-style:italic}
+.cond .by{font-size:13px;color:var(--muted);margin-top:auto;padding-top:8px;border-top:1px solid var(--border)}
+.cond .by a{text-decoration:none}
+.tk{display:grid;gap:8px;margin-top:22px;max-width:860px}
+.tk div{display:grid;grid-template-columns:210px 1fr 110px;gap:14px;align-items:center;border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:14.5px;color:var(--muted)}
+.tk div b{color:var(--text)}
+.tk div.top{background:var(--brand-soft);border-color:#d5dcf4}
+.tk .when{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-align:right;color:var(--brand)}
+ol.qs{list-style:none;counter-reset:q;display:grid;gap:14px;margin-top:20px;max-width:800px}
+ol.qs li{counter-increment:q;border-left:3px solid var(--brand);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 18px;font-size:15px;color:var(--muted)}
+ol.qs li b{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
+ol.qs li b::before{content:"Q" counter(q) "  ";font-family:var(--mono);color:var(--brand);font-weight:500}
+.comp-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.comp-index a{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface);text-decoration:none;color:var(--text);font-weight:600;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.comp-index a:hover{border-color:var(--brand)}
+.comp-index span{font-family:var(--mono);font-size:12px;color:var(--brand);font-weight:500}
+.comp-index em{font-weight:400;font-size:13.5px;color:var(--muted)}
+section.comp{border-top:1px solid var(--border);padding-top:48px;margin-top:56px}
+.comp-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:14px}
+.comp-head .num{flex:none;width:44px;height:44px;border-radius:22px;background:var(--brand);color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.comp-head h2{margin:4px 0 0}
+.refs{font-size:13.5px;color:var(--dim);margin-top:18px}
+.refs a{text-decoration:none}
+.tee{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;max-width:900px}
+.tee-in{border:2px dashed var(--brand);border-radius:14px;padding:14px;background:var(--brand-soft);display:grid;gap:10px;align-content:start}
+.tee-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.tee-out{display:grid;gap:10px;align-content:start;padding-top:30px}
+.tee-box{border:1px solid var(--border);border-radius:10px;background:#fff;padding:10px 14px;font-size:14px}
+.tee-box b{display:block;color:var(--text)}
+.tee-box span{color:var(--muted);font-size:13px}
+.tee-box.main{border-color:var(--brand)}
+.tee-data{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tee-data div{border:1px solid #d5dcf4;border-radius:10px;background:#fff;padding:9px 11px;font-size:12.5px;color:var(--muted)}
+.tee-data b{display:block;font-family:var(--mono);color:var(--brand);font-size:13px}
+@media (max-width:860px){.comp-index{grid-template-columns:1fr 1fr}.tee{grid-template-columns:1fr}.tee-out{padding-top:0}.tee-data{grid-template-columns:1fr}}
+@media (max-width:520px){.comp-index{grid-template-columns:1fr}}
+@media (max-width:860px){.conds{grid-template-columns:repeat(2,minmax(0,1fr))}.map{grid-template-columns:1fr}.tk div{grid-template-columns:1fr}.tk .when{text-align:left}}
+@media (max-width:520px){.conds{grid-template-columns:1fr}table.status td,table.status td:first-child{white-space:normal}.st{white-space:normal}}
+
+.arch{display:grid;grid-template-columns:1fr 250px;gap:14px;margin-top:22px;max-width:1000px}
+.host{border:1px solid var(--border);border-radius:14px;padding:14px;background:var(--surface)}
+.host>.cap{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.tees{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
+.teebox{border:2px dashed var(--brand);border-radius:12px;background:var(--brand-soft);padding:12px;display:grid;gap:8px;align-content:start}
+.teebox .cap{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.blk{background:#fff;border:1px solid #d5dcf4;border-radius:9px;padding:8px 11px;font-size:13px;color:var(--muted)}
+.blk b{display:block;color:var(--text);font-size:14px}
+.blk.k{border-color:var(--brand)}
+.bridge{grid-column:1/3;text-align:center;font-size:12.5px;color:var(--brand);font-family:var(--mono);padding:4px 0}
+.side{display:grid;gap:10px;align-content:start}
+.side .blk{background:var(--surface);border-color:var(--border)}
+.side .dir{font-family:var(--mono);font-size:11px;color:var(--brand)}
+.slogan{margin-top:22px;border-radius:12px;background:var(--brand);color:#fff;padding:16px 22px;font-size:18px;font-weight:600;max-width:1000px}
+.slogan span{display:block;font-weight:400;font-size:14.5px;opacity:.9;margin-top:4px}
+table.layers td:first-child{white-space:nowrap}
+@media (max-width:860px){.arch,.tees{grid-template-columns:1fr}.bridge{grid-column:auto}table.layers td:first-child{white-space:normal}}
+
+.slogan{margin-top:22px;border-radius:12px;background:var(--brand);color:#fff;padding:16px 22px;font-size:18px;font-weight:600;max-width:1000px}
+.slogan span{display:block;font-weight:400;font-size:14.5px;opacity:.9;margin-top:4px}
+.route{display:grid;grid-template-columns:230px 1fr;gap:14px;max-width:1000px;margin-top:22px;align-items:stretch}
+.route .k{border:2px solid var(--brand);border-radius:12px;background:var(--brand-soft);padding:16px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.route .k b{font-size:16px}
+.route .k span{font-size:13px;color:var(--muted)}
+.paths{display:grid;gap:10px}
+.path{display:grid;grid-template-columns:200px 1fr 200px;gap:12px;align-items:center;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:12px 16px;font-size:14px;color:var(--muted)}
+.path b{color:var(--text)}
+.path .cls{font-family:var(--mono);font-size:12px;color:var(--brand)}
+.path .ex{font-size:13px}
+table.layers td:first-child{white-space:nowrap}
+@media (max-width:860px){.route,.path{grid-template-columns:1fr}table.layers td:first-child{white-space:normal}}
+
+.pager{border-top:1px solid var(--border);margin-top:64px;padding-top:28px}
+.pager .pn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pager .pn a{border:1px solid var(--border);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--text);background:var(--surface);display:block}
+.pager .pn a:hover{border-color:var(--brand)}
+.pager .pn a.next{text-align:right}
+.pager .pn small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:2px}
+.pager .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pager .chips a{font-size:13px;border:1px solid var(--border);border-radius:999px;padding:5px 12px;text-decoration:none;color:var(--muted)}
+.pager .chips a.cur{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.stagecol{display:grid;gap:12px;align-content:start}
+.stagecol .st-h{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);border-bottom:2px solid var(--brand);padding-bottom:6px}
+.ccard{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface);text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:6px;min-height:100%}
+.ccard:hover{border-color:var(--brand)}
+.ccard .n{font-family:var(--mono);font-size:12px;color:var(--brand)}
+.ccard b{font-size:16px}
+.ccard em{font-style:italic;font-size:13.5px;color:var(--text)}
+.ccard span.d{font-size:13.5px;color:var(--muted)}
+.ccard span.go{margin-top:auto;font-size:13px;color:var(--brand);font-weight:500;padding-top:6px}
+.lead2{max-width:760px}
+@media (max-width:980px){.grid8{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grid8,.pager .pn{grid-template-columns:1fr}.pager .pn a.next{text-align:left}}
+footer .links{flex-wrap:wrap;row-gap:6px}footer .links a{white-space:nowrap}
+body{font-family:'Inter','Noto Sans JP',system-ui,sans-serif}</style>
+</head>
+<body>
+<nav><a class="nav-brand" href="/ja/">Sovereign Object OS Project</a><div class="nav-links"><a href="/ja/frameworks/">フレームワーク</a><a href="https://soosproject.ai/early-adopter">早期導入プログラム</a><a href="https://soosproject.ai/drafts" class="hide-sm">ドラフト</a><a href="/ja/">日本語トップ</a><a href="/mission-critical/">English</a></div></nav>
+<main>
+<section style="margin-top:0">
+<div class="eyebrow">ディスカッション</div>
+<h1>ミッションクリティカルな環境でAIエージェントを動かすには、何が必要か</h1>
+<p class="lead">AIエージェントが最も重要なシステムに入れないのは、モデルの性能のせいではなく、エージェントが動く土台のせいです。私たちは、4つの段階に分かれた8つの構成要素が必要だと考えています。動かすための基盤、エージェントを作る方法、動いている間の統制、そして何が起きたかを証明し、問題が起きたときに回復する手段です。構成要素ごとに専用のページがあります。</p>
+<div class="btns"><a class="btn" href="#components">8つの構成要素</a><a class="btn alt" href="#open">未解決の論点</a><a class="btn alt" href="mailto:tomsato@myauberge.jp?subject=Mission-critical%20agents">ご意見をお寄せください</a></div>
+<div class="hero-meta"><span><strong>対象</strong> CISO、システムインテグレーター、モデル・プラットフォーム提供者、規制当局</span><span><strong>立場</strong> SOOSプロジェクトの見解</span><span><strong>状態</strong> 議論のために公開（2026年12月）</span></div>
+</section>
+
+<section id="problem">
+<div class="eyebrow">課題</div>
+<h2>試行はうまくいく。本番導入で止まる。</h2>
+<p style="max-width:760px">一つの企業の中であれば、エージェントはすでにきちんと縛ることができます。IDプロバイダ、タスク単位のトークン、ポリシーゲートウェイ、監査ログ、停止手段。しかし本格的な導入のほとんどは、子会社、取引先、顧客、クラウド、そして別の法域へと、信頼の境界を越えます。最初の境界で、これらの統制はすべて途切れます。相手側に届くのは、資格情報と要求だけです。</p>
+<div class="map" role="img" aria-label="ドメインAの中ではエージェントは統制されているが、境界を越えるのは資格情報と要求だけで、ドメインBからは権限もルールも停止信号も見えない">
+<div class="dom"><h3>ドメインA：企業</h3><div class="sub">エージェントを導入している側</div><ul class="yes"><li>IDプロバイダ</li><li>タスク単位のトークン</li><li>ポリシーゲートウェイ</li><li>監査ログ</li><li>停止と取り消し</li></ul></div>
+<div class="gap-col"><span class="arrow">資格情報 + 要求 &rarr;</span><strong>境界で失われるもの</strong><span>誰の権限か</span><span>どのルールが適用されるか</span><span>相手が確かめられる証拠</span><span>停止の信号</span></div>
+<div class="dom"><h3>ドメインB：取引先</h3><div class="sub">別の会社、別の法域</div><ul class="no"><li>Aの権限が見えない</li><li>Aのルールを確かめられない</li><li>エージェントがどこで動いているか確かめられない</li><li>Aがタスクを止めても知らされない</li><li>Aのために何をしたか証明できない</li></ul></div>
+</div>
+<div class="under">その下には、推論とホスティングを担うモデル提供者とクラウドがあり、どちらの契約の当事者でもありません</div>
+<p style="max-width:760px;margin-top:18px">規制業種の製造業を考えてみます。調達エージェントが、それぞれ自前のエージェントを動かす取引先に発注します。一つの発注に、親会社の承認ルール、別の国にある子会社のデータ規則、新しい条件を提示してくる取引先のエージェント、そしてどちらの会社にも属さないモデルとクラウドが関わります。親会社がタスクを止めても、取引先の途中まで進んだ発注には伝わりません。セキュリティ部門が「否」と言うのは、慎重すぎるからではなく、構造上の理由からです。</p>
+</section>
+
+<section id="components">
+<div class="eyebrow">答え</div>
+<h2>4つの段階、8つの構成要素</h2>
+<p class="lead2">それぞれの構成要素は、CISOが「よし」と言う前に必ず尋ねる問いに答えるものです。どれもモデルの中にも、一社のゲートウェイの中にも置けません。どれか一つだけでは足りません。</p>
+<div class="grid8"><div class="stagecol"><div class="st-h">基盤</div><a class="ccard" href="/ja/mission-critical/tee/"><span class="n">1</span><b>機密実行</b><em>エージェント、モデル、データはどこにあるのか？</em><span class="d">カーネル、エージェント、モデル、データはTEEの中で動きます。証明されるまで鍵は渡されず、境界を越えるやり取りはすべてカーネルを通ります。</span><span class="go">詳しく &rarr;</span></a><a class="ccard" href="/ja/mission-critical/identity/"><span class="n">2</span><b>エージェントID</b><em>このエージェントは誰で、誰の権限で動いているのか？</em><span class="d">エージェントが何に根ざしているか、誰が責任を持つか、そして委任のたびに狭まることしかできない署名付きの委任状。</span><span class="go">詳しく &rarr;</span></a></div><div class="stagecol"><div class="st-h">構築</div><a class="ccard" href="/ja/mission-critical/code/"><span class="n">3</span><b>プロンプトではなくコード</b><em>何をするのかを、事前にレビューしテストできるか？</em><span class="d">エージェントはモデルを型付きの関数として呼び出すプログラムです。行動の前に意図を宣言するため、レビューとテストができます。</span><span class="go">詳しく &rarr;</span></a><a class="ccard" href="/ja/mission-critical/models/"><span class="n">4</span><b>モデル管理</b><em>どのモデルがどのデータを見てよいのか、誰が決めるのか？</em><span class="d">どのモデルがどのデータを見てよいかを、カーネルが呼び出しごとに判断します。データ区分で経路を決め、問題のあるモデルは撤回できます。</span><span class="go">詳しく &rarr;</span></a></div><div class="stagecol"><div class="st-h">運用</div><a class="ccard" href="/ja/mission-critical/governance/"><span class="n">5</span><b>ガバナンス</b><em>どのルールが適用され、一つひとつの動きを誰が確認するのか？</em><span class="d">法令・規制・運用手順を機械可読なルールにし、一つひとつの行動の前に確認します。ルールが求める場面では人が判断します。</span><span class="go">詳しく &rarr;</span></a><a class="ccard" href="/ja/mission-critical/agents/"><span class="n">6</span><b>エージェント管理</b><em>何が動いていて、生きているのか。どこでも止められるのか？</em><span class="d">カーネルは動かしているすべてのエージェントを把握し、署名付きハートビートを保ち、どの組織にいても保留・停止・終了できます。</span><span class="go">詳しく &rarr;</span></a></div><div class="stagecol"><div class="st-h">証明と回復</div><a class="ccard" href="/ja/mission-critical/audit/"><span class="n">7</span><b>監査</b><em>何が起きたのかを、誰でも証明できるか？</em><span class="d">カーネルが書き、外部に固定した、署名付きで連鎖した記録。組織をまたいで一つの経緯としてつなげられます。</span><span class="go">詳しく &rarr;</span></a><a class="ccard" href="/ja/mission-critical/remediation/"><span class="n">8</span><b>修復</b><em>スタックのどこかに問題が見つかったら、どうするのか？</em><span class="d">チップ、モデル、ライブラリ、エージェントに脆弱性が見つかったとき、VSCFの全工程で影響範囲を特定し、止め、修正を証明します。</span><span class="go">詳しく &rarr;</span></a></div></div>
+<div class="rules" style="margin-top:28px">
+<div class="rule"><span class="badge">設計原則</span><h3>ルールと委任はモデルの外に置く</h3><p>どのモデルもその下で動かせます。間違えたり操作されたりしたモデルは何でも提案できますが、それを超えることはできません。実際に何が起きるかを決めるのはカーネルです。</p></div>
+<div class="rule"><span class="badge">設計原則</span><h3>すべての主張に証拠を添える</h3><p>ID、委任、ルールの版、承認、行動のそれぞれに、受け取る側が確かめられるものが付きます。証拠は統制の副産物であり、後から書く報告書ではありません。</p></div>
+</div>
+</section>
+
+<section id="task">
+<div class="eyebrow">全体の流れ</div>
+<h2>二つのドメインにまたがる一つのタスク、開始から停止まで</h2>
+<p style="max-width:760px">先ほどの調達の発注を、8つの構成要素がそろった状態で見てみます。</p>
+<ol class="walk">
+<li><b>起動</b><span>ドメインAのカーネルが、委任状と、適用されるルールへの参照（発行者と版）を持たせてエージェントを起動します。</span></li>
+<li><b>要求</b><span>エージェントはドメインBに要求を出します。委任状と、どこでどう動いているかの証拠を添えて。</span></li>
+<li><b>検証</b><span>ドメインBは、ドメインAのシステムに問い合わせることなく、その証拠を台帳と照合します。</span></li>
+<li><b>新条件</b><span>ドメインBのエージェントが新しい契約条件を提示します。ドメインAはそれを信頼できない内容として扱います。</span></li>
+<li><b>意図</b><span>エージェントは受諾する意図を宣言します。カーネルは、ルール上それが拘束力のある約束になると判断します。</span></li>
+<li><b>エスカレーション</b><span>判断するのはエージェントではなく、ドメインAの担当者です。その判断は、根拠となったルールとともに記録されます。</span></li>
+<li><b>一時停止</b><span>ドメインAが委任を一時停止します。停止はShared Signalsで送られる署名付きイベントです。</span></li>
+<li><b>Bへの到達</b><span>ドメインBは、トークンの期限切れを待たずに、すぐにその委任での行動をやめます。信号が届かなくなれば、途絶えたハートビートから、委任をもう信頼できないとBは判断します。</span></li>
+<li><b>振り返り</b><span>各段階が台帳上の監査記録になり、双方と監査人が一つの経緯として再構成できます。</span></li>
+</ol>
+</section>
+
+<section id="providers">
+<div class="eyebrow">モデル・プラットフォーム提供者へ</div>
+<h2>この層が中立でなければならない理由</h2>
+<ul class="plain">
+<li><strong>どのモデル提供者も、信頼の連鎖を持っていません。</strong>ハードウェアの来歴、プラットフォームの証明、透明性ログは、チップメーカーとクラウドから来ます。証拠はそれらをまたいで組み立てる必要があります。</li>
+<li><strong>企業は複数のクラウドで複数のモデルを使います。</strong>一つの提供者に縛られた統治の層は、共通の層として承認されません。</li>
+<li><strong>強制はエージェントの外から行う必要があります。</strong>提供者が統治できるのは推論までです。実行、ルール、証拠には、どのドメインからも確かめられる主体が必要です。</li>
+</ul>
+<p style="max-width:760px;margin-top:14px">オープンで提供者に依存しない層があれば、今は「否」と言われている導入先で、どの提供者のエージェントも検討の対象になります。仕様はオープンで、参照コードはオープンソースです。</p>
+</section>
+
+<section id="open">
+<div class="eyebrow">ディスカッション</div>
+<h2>まだ答えが出ていないと考える論点</h2>
+<p style="max-width:760px">ここに示した答えは完成したものではありません。運用者、インテグレーター、提供者、規制当局の方々のご意見を、特に次の点でいただきたいと考えています。</p>
+<ol class="qs">
+<li><b>どれだけの証拠があれば十分で、何のためか？</b>証拠には強さの段階があります。見積もり、発注、支払い、プラントの運転変更のそれぞれで、受け取る側はどの段階を求めるべきか。その基準を決めるのは受け取る側か、業界か、規制当局か。</li>
+<li><b>停止はどれだけ速くすべてのドメインに届くべきか？</b>署名付きの停止イベントとハートビートで遅れの上限は決まりますが、許容される時間は調達の発注と産業制御とで違います。業界ごとに上限を定めるべきでしょうか。</li>
+<li><b>ルールを機械可読な形で公開するのは誰か？</b>法令、規制、運用マニュアルは、記述されればカーネルが強制できます。私たちは、ベンダーではなくルールを作る側が公開すべきだと考えています。そこにどう至るか、それまでの間、記述の正しさを誰が保証するか。</li>
+<li><b>台帳を運営するのは誰か？</b>透明性ログは境界の両側から信頼される必要があります。業界ごとに一つで足りるのか、法域ごとに必要なのか、互いをどう照合するのか。</li>
+<li><b>人が判断する場面をどこに置き、どう意味のあるものに保つか？</b>人へのエスカレーションが、規模が大きくなるにつれて形だけの承認になってはいけません。人の判断を儀式ではなく責任あるものにするのは何か。</li>
+<li><b>リスク信号を守りのためのものに保つには？</b>どのエージェントや部品が侵害されているかという情報は、攻撃者にとっても有用です。必要な相手だけへの配信と目的の限定を、どこまで徹底すべきか。</li>
+<li><b>この8つに足りないものは何か？</b>認証、責任分担の条件、運用手順書、インシデント対応。重要なシステムにエージェントを入れるのを今も妨げているものを教えてください。</li>
+</ol>
+</section>
+
+<section id="status">
+<div class="eyebrow">成熟度</div>
+<h2>現在あるもの</h2>
+<table class="layers status">
+<tr><th>構成要素</th><th>仕様</th><th>状態</th></tr>
+<tr><td><a href="/ja/mission-critical/tee/">1 機密実行</a></td><td>KIA, DAM, S2A</td><td><span class="st draft">仕様あり、カーネルは構築中</span></td></tr>
+<tr><td><a href="/ja/mission-critical/identity/">2 エージェントID</a></td><td>MJWT, MAD, KIA, S2A</td><td><span class="st prod">仕様あり、Party Registryは設計中</span></td></tr>
+<tr><td><a href="/ja/mission-critical/code/">3 プロンプトではなくコード</a></td><td>IDP, AOP, AEP</td><td><span class="st prod">仕様あり、SDKは2027年1月</span></td></tr>
+<tr><td><a href="/ja/mission-critical/models/">4 モデル管理</a></td><td>DAM, IDP, GAR</td><td><span class="st draft">設計済み、ドラフト未作成</span></td></tr>
+<tr><td><a href="/ja/mission-critical/governance/">5 ガバナンス</a></td><td>CAP, CAP-RRS, CAP-RRS-JP, HEM</td><td><span class="st prod">仕様あり、運用手順プロファイルはドラフト</span></td></tr>
+<tr><td><a href="/ja/mission-critical/agents/">6 エージェント管理</a></td><td>MAD、ライブネス、停止イベント</td><td><span class="st draft">設計済み、イベントはドラフト</span></td></tr>
+<tr><td><a href="/ja/mission-critical/audit/">7 監査</a></td><td>GAR, HEM, 監査リファレンスアーキテクチャ</td><td><span class="st prod">仕様あり</span></td></tr>
+<tr><td><a href="/ja/mission-critical/remediation/">8 修復</a></td><td>VSCF, GRP, KIA</td><td><span class="st draft">VSCFをIETF OPSECに提案</span></td></tr>
+</table>
+<p style="max-width:760px;margin-top:14px">SOOSカーネルはRustで構築中です。最初の開発者向けビルドは、2027年1月に<a href="https://soosproject.ai/early-adopter">早期導入プログラム</a>（英語）の参加者に提供します。</p>
+</section>
+
+<section id="next">
+<div class="eyebrow">参加</div>
+<h2>議論にご参加ください</h2>
+<p style="max-width:760px">重要なシステムにエージェントを導入する立場の方、顧客のためにそれを構築する立場の方、あるいはその利用を規制する立場の方から、この答えのどこが間違っているか、何が足りないかをお聞きしたいと考えています。メールでのご連絡、フレームワークの議論への参加、カーネル上での開発への応募をお待ちしています。</p>
+<div class="btns"><a class="btn" href="mailto:tomsato@myauberge.jp?subject=Mission-critical%20agents">佐藤俊之に連絡する</a><a class="btn alt" href="https://soosproject.ai/early-adopter">早期導入プログラム</a><a class="btn alt" href="/ja/frameworks/">フレームワーク</a></div>
+<p class="note" style="margin-top:28px">このページはSOOSプロジェクト（マイオーベルジュ株式会社）の見解を示すものです。リンク先のフレームワークはベンダー中立で、公開の標準化の場で開発されています。ここでリンクしていることは、いかなる標準化団体や組織によるSOOSの推奨も意味しません。最終更新：2026年12月18日。</p>
+</section>
+
+</main>
+<footer>
+<div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/ja/frameworks/">フレームワーク</a><a href="/events/">Events</a><a href="/">English</a><a href="https://github.com/soosproject">GitHub</a></div>
+</footer>
+</body>
+</html>

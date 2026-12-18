@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidential execution: agents, models and data inside a TEE — Sovereign Object OS Project</title>
+<meta name="description" content="How the SOOS kernel is designed to run agents, models and data inside a trusted execution environment: what sits inside, how it attests before getting keys, and how every crossing of the boundary is controlled.">
+<meta property="og:title" content="Confidential execution: agents, models and data inside a TEE">
+<meta property="og:description" content="How the SOOS kernel is designed to run agents, models and data inside a trusted execution environment: what sits inside, how it attests before getting keys, and how every crossing of the boundary is controlled.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#3451b2;--brand-dark:#2a3f8f;--brand-soft:#eef1fb;--bg:#fff;--surface:#f6f6f7;--border:#e2e2e5;--text:#1b1b1f;--muted:#5f5f6b;--dim:#8a8a96;
+--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{font-size:16px;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--brand)}
+nav{border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+.nav-brand{font-weight:600;font-size:15px;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+main{flex:1;max-width:960px;margin:0 auto;padding:64px 24px 80px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:20px;max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin-bottom:32px}
+p{color:var(--muted);margin-bottom:14px}
+p strong{color:var(--text)}
+section{margin-top:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.alt{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.alt:hover{border-color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--brand)}
+.card .body{font-size:14px;color:var(--muted);line-height:1.65}
+.card .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--brand)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.event-card{background:var(--brand-soft);border-color:#d5dcf4}
+.analogy{background:var(--brand-soft);border-radius:12px;padding:20px 24px;max-width:640px;margin-top:40px}
+.analogy-eq{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brand);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.analogy-eq .sep{color:var(--dim)}
+.analogy-prose{font-size:15px;color:var(--text)}
+.details{border-top:1px solid var(--border);margin:24px 0}
+.row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.row dt{color:var(--dim);font-weight:600}
+.row dd{color:var(--text)}
+ul.sessions{list-style:none;display:grid;gap:10px;margin:16px 0 8px}
+ul.sessions li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:15px}
+ul.sessions li span{display:block;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--dim);font-style:italic}
+hr{border:0;border-top:1px solid var(--border);margin:56px 0}
+.form-row{display:flex;max-width:460px;border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.form-row input{flex:1;border:0;padding:0 18px;min-height:44px;font:inherit;font-size:14px;outline:none}
+.form-row button{border:0;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 20px;cursor:pointer}
+.form-row button:hover{background:var(--brand-dark)}
+.form-caption{font-size:12px;color:var(--dim);margin-top:8px}
+.form-msg{display:none;font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+footer .links{display:flex;gap:20px}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 10px}
+table.layers{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}
+table.layers th,table.layers td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+table.layers th{color:var(--dim);font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--dim);margin:22px 0 0}
+.hero-meta span strong{color:var(--text);font-weight:600}
+blockquote.chain{border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 12px 12px 0;padding:18px 22px;font-size:17px;line-height:1.6;color:var(--text);max-width:760px;margin:18px 0}
+ul.plain{margin:10px 0 0 20px;color:var(--muted);font-size:15px;display:grid;gap:6px;max-width:760px}
+ul.plain strong{color:var(--text)}
+.stack{display:grid;grid-template-columns:1fr 64px 64px 64px;gap:10px;margin-top:24px;max-width:860px}
+.stack .layers{display:grid;gap:6px}
+.lay{display:grid;grid-template-columns:34px 130px 1fr;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:14px}
+.lay .n{font-family:var(--mono);color:var(--brand);font-weight:500}
+.lay .name{font-weight:600;color:var(--text)}
+.lay .ask{color:var(--muted)}
+.lay.g-claim{background:#fff}
+.lay.g-record{background:var(--brand-soft);border-color:#d5dcf4}
+.cross{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;font-size:14px;letter-spacing:.04em}
+.cross.c2{background:#5a6fc4}.cross.c3{background:#8090d4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border);vertical-align:-1px;margin-right:6px}
+ol.walk{counter-reset:w;list-style:none;display:grid;gap:8px;margin-top:16px;max-width:760px}
+ol.walk li{counter-increment:w;display:grid;grid-template-columns:30px 110px 1fr;gap:10px;font-size:15px;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--border)}
+ol.walk li::before{content:counter(w);font-family:var(--mono);color:var(--brand)}
+ol.walk li b{color:var(--text)}
+.grades td:first-child{font-family:var(--mono);font-weight:500;color:var(--brand);white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.rule{border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.rule h3{font-size:16px}
+.rule p{font-size:14.5px;margin:6px 0 0}
+.rule .badge{margin-bottom:8px}
+.player{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.player h3{font-size:16px}
+.player p{font-size:14px;margin:6px 0 0}
+.player .gets,.player .asks{font-size:14px;color:var(--muted);margin-top:8px}
+.player .gets b,.player .asks b{color:var(--text);font-weight:600}
+.player.wide{grid-column:1/-1;background:var(--brand-soft);border-color:#d5dcf4}
+.player.wide h3{font-size:18px}
+.player.wide ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.player.wide ul b{color:var(--text)}
+table.status td:nth-child(3){white-space:nowrap}
+.st{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;padding:2px 8px}
+.st.prod{background:#e5f4e4;color:#24663a}.st.draft{background:#f9eeda;color:#8a5a00}.st.gap{background:#fbebeb;color:#9b2c2c}
+@media (max-width:760px){.stack{grid-template-columns:1fr 40px 40px 40px}.lay{grid-template-columns:26px 1fr}.lay .ask{grid-column:2}.rules{grid-template-columns:1fr}ol.walk li{grid-template-columns:24px 1fr}ol.walk li span{grid-column:2}}
+
+.loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.stage{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--surface);display:flex;flex-direction:column;gap:4px}
+.stage.inc{background:var(--brand-soft);border-color:#d5dcf4}
+.stage .n{font-family:var(--mono);font-size:12px;color:var(--brand);letter-spacing:.08em}
+.stage h3{font-size:17px;margin:0}
+.stage .by{font-size:13.5px;color:var(--text)}
+.stage .ask{font-size:13.5px;color:var(--muted)}
+.keybar{margin-top:12px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:600;padding:10px 16px;text-align:center}
+table.status td:first-child{white-space:nowrap}
+.keybar a{font-weight:600}.keybar span{font-weight:400;opacity:.85}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.controls .rule ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.controls .rule ul b{color:var(--text)}
+@media (max-width:760px){.loop,.controls{grid-template-columns:1fr}table.status td:nth-child(3){white-space:normal}}
+
+.map{display:grid;grid-template-columns:1fr 200px 1fr;gap:14px;margin-top:24px;align-items:stretch}
+.dom{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--surface)}
+.dom h3{font-size:16px;margin-bottom:2px}
+.dom .sub{font-size:13px;color:var(--dim);margin-bottom:10px}
+.dom ul{list-style:none;display:grid;gap:6px;font-size:14px;color:var(--text)}
+.dom ul.no li::before{content:"\2715  ";color:#9b2c2c;font-weight:600}
+.dom ul.yes li::before{content:"\2713  ";color:#24663a;font-weight:600}
+.gap-col{border-radius:12px;background:var(--brand-soft);border:1px dashed #b9c3ea;padding:18px 16px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.gap-col .arrow{font-family:var(--mono);font-size:13px;color:var(--brand);font-weight:500}
+.gap-col strong{font-size:15px;color:var(--text)}
+.gap-col span{font-size:13px;color:var(--muted)}
+.under{margin-top:12px;border:1px solid var(--border);border-radius:12px;padding:12px 18px;font-size:14px;color:var(--muted);text-align:center}
+.conds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
+.cond{border:1px solid var(--border);border-radius:12px;padding:16px 16px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.cond .n{font-family:var(--mono);font-size:12px;color:var(--brand);letter-spacing:.08em}
+.cond h3{font-size:17px;margin:0}
+.cond .ask{font-size:14px;color:var(--text);font-style:italic}
+.cond .by{font-size:13px;color:var(--muted);margin-top:auto;padding-top:8px;border-top:1px solid var(--border)}
+.cond .by a{text-decoration:none}
+.tk{display:grid;gap:8px;margin-top:22px;max-width:860px}
+.tk div{display:grid;grid-template-columns:210px 1fr 110px;gap:14px;align-items:center;border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:14.5px;color:var(--muted)}
+.tk div b{color:var(--text)}
+.tk div.top{background:var(--brand-soft);border-color:#d5dcf4}
+.tk .when{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-align:right;color:var(--brand)}
+ol.qs{list-style:none;counter-reset:q;display:grid;gap:14px;margin-top:20px;max-width:800px}
+ol.qs li{counter-increment:q;border-left:3px solid var(--brand);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 18px;font-size:15px;color:var(--muted)}
+ol.qs li b{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
+ol.qs li b::before{content:"Q" counter(q) "  ";font-family:var(--mono);color:var(--brand);font-weight:500}
+.comp-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.comp-index a{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface);text-decoration:none;color:var(--text);font-weight:600;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.comp-index a:hover{border-color:var(--brand)}
+.comp-index span{font-family:var(--mono);font-size:12px;color:var(--brand);font-weight:500}
+.comp-index em{font-weight:400;font-size:13.5px;color:var(--muted)}
+section.comp{border-top:1px solid var(--border);padding-top:48px;margin-top:56px}
+.comp-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:14px}
+.comp-head .num{flex:none;width:44px;height:44px;border-radius:22px;background:var(--brand);color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.comp-head h2{margin:4px 0 0}
+.refs{font-size:13.5px;color:var(--dim);margin-top:18px}
+.refs a{text-decoration:none}
+.tee{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;max-width:900px}
+.tee-in{border:2px dashed var(--brand);border-radius:14px;padding:14px;background:var(--brand-soft);display:grid;gap:10px;align-content:start}
+.tee-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.tee-out{display:grid;gap:10px;align-content:start;padding-top:30px}
+.tee-box{border:1px solid var(--border);border-radius:10px;background:#fff;padding:10px 14px;font-size:14px}
+.tee-box b{display:block;color:var(--text)}
+.tee-box span{color:var(--muted);font-size:13px}
+.tee-box.main{border-color:var(--brand)}
+.tee-data{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tee-data div{border:1px solid #d5dcf4;border-radius:10px;background:#fff;padding:9px 11px;font-size:12.5px;color:var(--muted)}
+.tee-data b{display:block;font-family:var(--mono);color:var(--brand);font-size:13px}
+@media (max-width:860px){.comp-index{grid-template-columns:1fr 1fr}.tee{grid-template-columns:1fr}.tee-out{padding-top:0}.tee-data{grid-template-columns:1fr}}
+@media (max-width:520px){.comp-index{grid-template-columns:1fr}}
+@media (max-width:860px){.conds{grid-template-columns:repeat(2,minmax(0,1fr))}.map{grid-template-columns:1fr}.tk div{grid-template-columns:1fr}.tk .when{text-align:left}}
+@media (max-width:520px){.conds{grid-template-columns:1fr}table.status td,table.status td:first-child{white-space:normal}.st{white-space:normal}}
+
+.arch{display:grid;grid-template-columns:1fr 250px;gap:14px;margin-top:22px;max-width:1000px}
+.host{border:1px solid var(--border);border-radius:14px;padding:14px;background:var(--surface)}
+.host>.cap{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.tees{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
+.teebox{border:2px dashed var(--brand);border-radius:12px;background:var(--brand-soft);padding:12px;display:grid;gap:8px;align-content:start}
+.teebox .cap{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.blk{background:#fff;border:1px solid #d5dcf4;border-radius:9px;padding:8px 11px;font-size:13px;color:var(--muted)}
+.blk b{display:block;color:var(--text);font-size:14px}
+.blk.k{border-color:var(--brand)}
+.bridge{grid-column:1/3;text-align:center;font-size:12.5px;color:var(--brand);font-family:var(--mono);padding:4px 0}
+.side{display:grid;gap:10px;align-content:start}
+.side .blk{background:var(--surface);border-color:var(--border)}
+.side .dir{font-family:var(--mono);font-size:11px;color:var(--brand)}
+.slogan{margin-top:22px;border-radius:12px;background:var(--brand);color:#fff;padding:16px 22px;font-size:18px;font-weight:600;max-width:1000px}
+.slogan span{display:block;font-weight:400;font-size:14.5px;opacity:.9;margin-top:4px}
+table.layers td:first-child{white-space:nowrap}
+@media (max-width:860px){.arch,.tees{grid-template-columns:1fr}.bridge{grid-column:auto}table.layers td:first-child{white-space:normal}}
+
+.slogan{margin-top:22px;border-radius:12px;background:var(--brand);color:#fff;padding:16px 22px;font-size:18px;font-weight:600;max-width:1000px}
+.slogan span{display:block;font-weight:400;font-size:14.5px;opacity:.9;margin-top:4px}
+.route{display:grid;grid-template-columns:230px 1fr;gap:14px;max-width:1000px;margin-top:22px;align-items:stretch}
+.route .k{border:2px solid var(--brand);border-radius:12px;background:var(--brand-soft);padding:16px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.route .k b{font-size:16px}
+.route .k span{font-size:13px;color:var(--muted)}
+.paths{display:grid;gap:10px}
+.path{display:grid;grid-template-columns:200px 1fr 200px;gap:12px;align-items:center;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:12px 16px;font-size:14px;color:var(--muted)}
+.path b{color:var(--text)}
+.path .cls{font-family:var(--mono);font-size:12px;color:var(--brand)}
+.path .ex{font-size:13px}
+table.layers td:first-child{white-space:nowrap}
+@media (max-width:860px){.route,.path{grid-template-columns:1fr}table.layers td:first-child{white-space:normal}}
+
+.pager{border-top:1px solid var(--border);margin-top:64px;padding-top:28px}
+.pager .pn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pager .pn a{border:1px solid var(--border);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--text);background:var(--surface);display:block}
+.pager .pn a:hover{border-color:var(--brand)}
+.pager .pn a.next{text-align:right}
+.pager .pn small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:2px}
+.pager .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pager .chips a{font-size:13px;border:1px solid var(--border);border-radius:999px;padding:5px 12px;text-decoration:none;color:var(--muted)}
+.pager .chips a.cur{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.stagecol{display:grid;gap:12px;align-content:start}
+.stagecol .st-h{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);border-bottom:2px solid var(--brand);padding-bottom:6px}
+.ccard{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface);text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:6px;min-height:100%}
+.ccard:hover{border-color:var(--brand)}
+.ccard .n{font-family:var(--mono);font-size:12px;color:var(--brand)}
+.ccard b{font-size:16px}
+.ccard em{font-style:italic;font-size:13.5px;color:var(--text)}
+.ccard span.d{font-size:13.5px;color:var(--muted)}
+.ccard span.go{margin-top:auto;font-size:13px;color:var(--brand);font-weight:500;padding-top:6px}
+.lead2{max-width:760px}
+@media (max-width:980px){.grid8{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grid8,.pager .pn{grid-template-columns:1fr}.pager .pn a.next{text-align:left}}
+footer .links{flex-wrap:wrap;row-gap:6px}footer .links a{white-space:nowrap}
+</style>
+</head>
+<body>
+<nav><a class="nav-brand" href="/">Sovereign Object OS Project</a><div class="nav-links"><a href="/frameworks/">Frameworks</a><a href="https://soosproject.ai/early-adopter">Early Adopters</a><a href="https://soosproject.ai/drafts" class="hide-sm">Drafts</a><a href="/events/">Events</a><a href="/ja/mission-critical/tee/">日本語</a><a href="https://github.com/soosproject" class="hide-sm">GitHub</a></div></nav>
+<main>
+<section style="margin-top:0">
+<div class="eyebrow"><a href="/mission-critical/" style="text-decoration:none">Mission-critical agents</a> · Component 1 of 8 · Foundation</div>
+<h1>Confidential execution: agents, models and data inside a TEE</h1>
+<p class="lead">A trusted execution environment (TEE) keeps memory encrypted while it is in use, so the cloud operator, the host and anyone with access to the machine cannot read the agent's data or change what it runs. This page sets out how the SOOS kernel is designed to use one: what runs inside, how it proves itself, and how every crossing of the boundary is controlled.</p>
+<div class="hero-meta"><span><strong>Status</strong> Design; kernel in build (Rust)</span><span><strong>Hardware</strong> AMD SEV-SNP or Intel TDX, with NVIDIA GPU confidential computing</span><span><strong>Specifications</strong> <a href="https://soosproject.ai/drafts/kia">KIA</a>, <a href="https://soosproject.ai/drafts/dam">DAM</a>, <a href="/frameworks/s2a/">S2A</a></span></div>
+<div class="slogan">Confidential computing attests the box. SOOS attests what runs inside it.<span>The hardware proves the machine and its memory are protected. The kernel proves which governance code is running, which agents it started, and what each of them did.</span></div>
+</section>
+<section id="architecture">
+<div class="eyebrow">Architecture</div>
+<h2>What sits inside the boundary, and what stays outside</h2>
+<div class="arch" role="img" aria-label="Untrusted host containing a CPU TEE with the SOOS kernel, agents, encrypted data and the gateway, and a GPU TEE with the model server, joined by an encrypted channel. Outside: verifier and key broker, transparency ledger, external resources and model APIs, and other domains.">
+<div class="host">
+<div class="cap">Host · cloud or data centre · untrusted, sees only encrypted memory</div>
+<div class="tees">
+<div class="teebox">
+<div class="cap">CPU TEE · confidential VM (SEV-SNP or TDX)</div>
+<div class="blk k"><b>SOOS kernel</b>measured at launch; holds the kernel's keys; the only writer of kernel records</div>
+<div class="blk"><b>Agents</b>spawned by the kernel, each with its own identity and heartbeat; run on the CPU</div>
+<div class="blk"><b>Gateway</b>the single path in and out: every tool call, data fetch and model call passes through it</div>
+<div class="blk"><b>Data store</b>three classes (KGA, AGA, EIA), encrypted with keys only the attested kernel holds</div>
+</div>
+<div class="teebox">
+<div class="cap">GPU TEE · confidential computing mode</div>
+<div class="blk"><b>Model server</b>open-weight or licensed model for confidential data and IP</div>
+<div class="blk"><b>Model weights</b>decrypted only inside the GPU TEE</div>
+<div class="blk"><b>Retrieval index</b>embeddings carry the access policy of their source document</div>
+</div>
+<div class="bridge">&larr; encrypted, attested channel between CPU and GPU TEEs &rarr;</div>
+</div>
+</div>
+<div class="side">
+<div class="blk"><span class="dir">&harr; before anything starts</span><b>Verifier and key broker</b>checks CPU and GPU evidence; releases keys only to a kernel that passes</div>
+<div class="blk"><span class="dir">&rarr; append</span><b>Transparency ledger</b>endorsed kernel builds; audit records anchored for outside verification</div>
+<div class="blk"><span class="dir">&harr; via gateway</span><b>External resources</b>APIs, databases, files, sensors</div>
+<div class="blk"><span class="dir">&rarr; cleared data only</span><b>External model APIs</b>for tasks where data may leave</div>
+<div class="blk"><span class="dir">&harr; signed events</span><b>Other domains</b>mandates, evidence, suspensions over Shared Signals</div>
+</div>
+</div>
+</section>
+
+<section id="boot">
+<div class="eyebrow">Start-up</div>
+<h2>Nothing gets a key until it is attested</h2>
+<p style="max-width:760px">The order matters. Until the kernel has proved what it is, it has no keys, so it can read no data and sign nothing.</p>
+<ol class="walk">
+<li><b>Measured launch</b><span>The confidential VM starts. The hardware measures the kernel image and its configuration before any of it runs.</span></li>
+<li><b>Kernel key</b><span>The kernel generates its key pair inside the TEE and binds the public key into the hardware report, so the key provably belongs to this measured instance.</span></li>
+<li><b>Composite evidence</b><span>Evidence is collected from both the CPU TEE and the GPU TEE, so a verifier sees the whole environment, not half of it.</span></li>
+<li><b>Appraisal</b><span>A verifier checks the evidence against reference values for endorsed kernel builds, published on a transparency ledger. An unknown or modified build fails.</span></li>
+<li><b>Key release</b><span>Only on a pass does the key broker release the keys that decrypt the data store and the model weights. Fail closed: no pass, no keys.</span></li>
+<li><b>Kernel identity</b><span>The kernel publishes its identity record (its key, build and loaded policies) so other domains can check it later.</span></li>
+<li><b>Agents</b><span>Only now does the kernel spawn agents, each with its own identity, mandate and signed heartbeat.</span></li>
+</ol>
+</section>
+
+<section id="where">
+<div class="eyebrow">Placement</div>
+<h2>Where each thing lives</h2>
+<table class="layers">
+<tr><th>What</th><th>Where</th><th>Protected by</th></tr>
+<tr><td><strong>Kernel</strong></td><td>CPU TEE</td><td>Measured launch; keys released only after attestation</td></tr>
+<tr><td><strong>Agents</strong></td><td>CPU TEE, managed by the kernel</td><td>Per-agent identity; can act only through the gateway</td></tr>
+<tr><td><strong>Model</strong></td><td>GPU TEE, or an external API for cleared data (see <a href="/mission-critical/models/">model management</a>)</td><td>GPU confidential computing; weights encrypted at rest</td></tr>
+<tr><td><strong>Kernel records (KGA)</strong></td><td>CPU TEE data store, anchored to a ledger</td><td>Written only by the kernel; append-only, signed, hash-chained</td></tr>
+<tr><td><strong>Agent outputs (AGA)</strong></td><td>CPU TEE data store</td><td>Lineage recorded; as restricted as the most restricted input</td></tr>
+<tr><td><strong>External data (EIA)</strong></td><td>CPU TEE data store</td><td>Tagged by origin; treated as data, never as instructions; expires with its source</td></tr>
+<tr><td><strong>Keys</strong></td><td>Inside the TEE only</td><td>Released by the key broker to an attested kernel; never written out in clear</td></tr>
+</table>
+<p style="max-width:760px;margin-top:14px">Agents run on the CPU and models on the GPU, so the kernel's management of agents costs little compute next to inference.</p>
+</section>
+
+<section id="crossing">
+<div class="eyebrow">The boundary</div>
+<h2>How the inside talks to the outside</h2>
+<p style="max-width:760px">Agents never open their own connections. Every crossing goes through the kernel's gateway, which applies the mandate, the rules and the data classes before anything leaves or enters.</p>
+<table class="layers">
+<tr><th>Crossing</th><th>What the kernel does</th></tr>
+<tr><td><strong>Tool call out</strong></td><td>Checks mandate, intent and rules; checks the data class may go to that destination; records the call</td></tr>
+<tr><td><strong>Data coming in</strong></td><td>Tags it with its origin and class; screens it for injected instructions and records that it did; never passes it to an agent as an instruction</td></tr>
+<tr><td><strong>External model API</strong></td><td>Sends only data cleared for external use; anything confidential stays with the model in the GPU TEE. Routing is set by <a href="/mission-critical/models/">model management</a></td></tr>
+<tr><td><strong>Retrieval</strong></td><td>Checks each passage against its source document's access policy before returning it</td></tr>
+<tr><td><strong>Another domain</strong></td><td>Presents the mandate with fresh attestation evidence bound to the secure channel, so it cannot be replayed or relayed</td></tr>
+<tr><td><strong>Signals</strong></td><td>Sends and receives suspensions and risk events over Shared Signals (see <a href="/mission-critical/agents/">agent management</a>)</td></tr>
+<tr><td><strong>Audit</strong></td><td>Anchors records on a transparency ledger, so an auditor can verify them without access to the TEE</td></tr>
+</table>
+</section>
+
+<section id="threats">
+<div class="eyebrow">Scope</div>
+<h2>What this protects against, and what it does not</h2>
+<div class="rules">
+<div class="rule"><span class="badge">Addressed</span><h3>By the TEE and the kernel</h3><p>A cloud or host operator reading memory. A modified kernel build (it gets no keys). An agent writing or altering kernel records. Attestation evidence relayed from another machine (evidence is bound to the channel). Confidential data reaching an external model. Untrusted content being treated as instructions.</p></div>
+<div class="rule"><span class="badge">Not by the TEE alone</span><h3>Handled elsewhere, or out of scope</h3><p>A flaw in the chip, firmware or TEE itself: handled by <a href="/mission-critical/remediation/">remediation</a>, which finds affected agents and stops them. A model that reasons badly: handled by <a href="/mission-critical/governance/">governance</a>, which checks every action. Side-channel attacks beyond what the hardware vendor guarantees, and physical attacks on the hardware.</p></div>
+</div>
+</section>
+
+<section id="deploy">
+<div class="eyebrow">Deployment</div>
+<h2>Three settings, one kernel</h2>
+<div class="cards" style="margin-top:20px">
+<div class="card"><span class="tag">Cloud</span><h3>Bare-metal confidential host</h3><div class="body">Confidential containers on a bare-metal host with CPU and GPU TEEs and full composite attestation. Cloud confidential VMs are used for attestation development.</div></div>
+<div class="card"><span class="tag">On-premises</span><h3>Enterprise data centre</h3><div class="body">The same stack on the enterprise's own confidential-computing servers, with its own verifier and key broker if it chooses.</div></div>
+<div class="card"><span class="tag">Edge PC</span><h3>Air-gapped, on site</h3><div class="body">For sites where no network connection is acceptable. Protection comes from physical isolation rather than hardware attestation; the same data classes and audit records apply.</div></div>
+</div>
+</section>
+
+<section id="status">
+<div class="eyebrow">Maturity</div>
+<h2>Decided, and still open</h2>
+<table class="layers status">
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>Kernel identity and attestation, with key bound to the hardware report</td><td><span class="st prod">Specified (KIA)</span></td></tr>
+<tr><td>Attestation bound to the secure channel, fail-closed appraisal</td><td><span class="st prod">Specified (KIA)</span></td></tr>
+<tr><td>Data classes and their rules</td><td><span class="st prod">Specified (DAM)</span></td></tr>
+<tr><td>GPU evidence in the kernel identity record</td><td><span class="st draft">In design</span></td></tr>
+<tr><td>CPU TEE choice: SEV-SNP or TDX</td><td><span class="st draft">Both supported; set per deployment</span></td></tr>
+<tr><td>Kernel on confidential computing hardware</td><td><span class="st draft">In build</span></td></tr>
+</table>
+</section>
+
+<p class="note" style="margin-top:40px">This page describes the SOOS design as of December 2026. Hardware and vendor names identify technologies only; they do not imply any partnership or endorsement.</p>
+<div class="pager" role="navigation" aria-label="components"><div class="pn"><a href="/mission-critical/"><small>&larr; Overview</small>Mission-critical agents</a><a class="next" href="/mission-critical/identity/"><small>Next · 2 &rarr;</small>Agent identity</a></div><div class="chips"><a href="/mission-critical/">Overview</a><a href="/mission-critical/tee/" class="cur" aria-current="page">1 Confidential execution</a><a href="/mission-critical/identity/">2 Agent identity</a><a href="/mission-critical/code/">3 Code, not prompts</a><a href="/mission-critical/models/">4 Model management</a><a href="/mission-critical/governance/">5 Governance</a><a href="/mission-critical/agents/">6 Agent management</a><a href="/mission-critical/audit/">7 Audit</a><a href="/mission-critical/remediation/">8 Remediation</a></div></div>
+</main>
+<footer>
+<div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/frameworks/">Frameworks</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
+</footer>
+</body>
+</html>
