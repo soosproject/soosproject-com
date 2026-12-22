@@ -134,7 +134,7 @@ table.layers th{color:var(--dim);font-weight:600}
 <div class="when">During</div>
 <div class="what">The travel company finds its agent has been compromised. <span>A stop order reaches the hotel and the payment provider, and each proves it closed the agent's access. <a href="#suspension">Agent Suspension</a></span></div>
 <div class="when">During</div>
-<div class="what">The agent goes quiet. <span>Is it still working, stalled or gone? A signed heartbeat answers without trusting the agent's own word. <a href="#liveness">Agent Liveness</a></span></div>
+<div class="what">The agent goes quiet. <span>Is it still running, or gone? Evidence that a third party can check answers, without trusting the agent's own word. <a href="#liveness">Agent Liveness</a></span></div>
 <div class="when">After</div>
 <div class="what">Two weeks later, the hotel says no booking exists. <span>Each side holds its own tamper-evident record of what was dispatched and what was observed. An arbitrator can check both without trusting either. <a href="#refarch">AI Audit Reference Architecture</a></span></div>
 <div class="when">Any time</div>
@@ -229,9 +229,9 @@ table.layers th{color:var(--dim);font-weight:600}
 <article class="fw" id="liveness">
 <span class="badge ps">1 · Problem statement</span>
 <h3>Agent Liveness</h3>
-<p class="q">Is my agent still alive and working, and can anyone check that without trusting the agent's own word?</p>
-<p>Signed heartbeats that let a principal, a gateway or another organization confirm an agent instance is running and healthy. Operational health (stalled, looping, gone) is kept separate from acting outside a mandate, which is a different signal.</p>
-<dl class="meta"><dt>For</dt><dd>Agent operators, gateways, organizations receiving agent traffic</dd><dt>Today</dt><dd>Problem statement on GitHub</dd><dt>Venue</dt><dd>Open. Implementer questions raised in the OpenID Shared Signals WG.</dd><dt>Links</dt><dd><a href="https://github.com/TomSatoGH/agent-liveness">GitHub</a></dd></dl>
+<p class="q">Is the agent live? Which agents is a host running, is this one running now, and did an agent that was told to stop actually stop?</p>
+<p>Separates three questions (existence, liveness and stopping), shows where existing mechanisms leave gaps, and sets out requirements for evidence that a third party can verify. It defines no protocol yet, deliberately: the first step is to find out whether developers and operators need one.</p>
+<dl class="meta"><dt>For</dt><dd>Agent operators, gateways, organizations receiving agent traffic</dd><dt>Today</dt><dd>Internet-Draft -00 (21 December 2026). Asking developers and operators about need and demand</dd><dt>Venue</dt><dd>IETF, for review in the RATS working group</dd><dt>Links</dt><dd><a href="https://datatracker.ietf.org/doc/draft-sato-agent-liveness-problem/">Datatracker</a> · <a href="https://github.com/TomSatoGH/agent-liveness">GitHub</a> · <a href="https://github.com/TomSatoGH/agent-liveness/issues">Comments</a></dd></dl>
 </article>
 
 <h3 style="margin-top:32px">Related</h3>
