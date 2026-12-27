@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組織をまたぐエージェント取引は、なぜ見た目より難しいのか — Sovereign Object OS Project</title>
+<meta name="description" content="一つの会社の中なら、ID、ポリシー、ログ、責任の所在を最終的に決められる権限者がいます。二つの会社の間には、その役割を担う者がいません。境界を越えると何が変わるかを、11の観点で整理します。">
+<meta property="og:title" content="組織をまたぐエージェント取引は、なぜ見た目より難しいのか">
+<meta property="og:description" content="一つの会社の中なら、ID、ポリシー、ログ、責任の所在を最終的に決められる権限者がいます。二つの会社の間には、その役割を担う者がいません。境界を越えると何が変わるかを、11の観点で整理します。">
+<link rel="alternate" hreflang="en" href="https://soosproject.com/cross-domain/"><link rel="alternate" hreflang="ja" href="https://soosproject.com/ja/cross-domain/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#3451b2;--brand-dark:#2a3f8f;--brand-soft:#eef1fb;--bg:#fff;--surface:#f6f6f7;--border:#e2e2e5;--text:#1b1b1f;--muted:#5f5f6b;--dim:#8a8a96;
+--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{font-size:16px;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--brand)}
+nav{border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+.nav-brand{font-weight:600;font-size:15px;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+main{flex:1;max-width:960px;margin:0 auto;padding:64px 24px 80px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:20px;max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin-bottom:32px}
+p{color:var(--muted);margin-bottom:14px}
+p strong{color:var(--text)}
+section{margin-top:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.alt{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.alt:hover{border-color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--brand)}
+.card .body{font-size:14px;color:var(--muted);line-height:1.65}
+.card .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--brand)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.event-card{background:var(--brand-soft);border-color:#d5dcf4}
+.analogy{background:var(--brand-soft);border-radius:12px;padding:20px 24px;max-width:640px;margin-top:40px}
+.analogy-eq{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brand);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.analogy-eq .sep{color:var(--dim)}
+.analogy-prose{font-size:15px;color:var(--text)}
+.details{border-top:1px solid var(--border);margin:24px 0}
+.row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.row dt{color:var(--dim);font-weight:600}
+.row dd{color:var(--text)}
+ul.sessions{list-style:none;display:grid;gap:10px;margin:16px 0 8px}
+ul.sessions li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:15px}
+ul.sessions li span{display:block;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--dim);font-style:italic}
+hr{border:0;border-top:1px solid var(--border);margin:56px 0}
+.form-row{display:flex;max-width:460px;border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.form-row input{flex:1;border:0;padding:0 18px;min-height:44px;font:inherit;font-size:14px;outline:none}
+.form-row button{border:0;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 20px;cursor:pointer}
+.form-row button:hover{background:var(--brand-dark)}
+.form-caption{font-size:12px;color:var(--dim);margin-top:8px}
+.form-msg{display:none;font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+footer .links{display:flex;gap:20px}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 10px}
+table.layers{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}
+table.layers th,table.layers td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+table.layers th{color:var(--dim);font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--dim);margin:22px 0 0}
+.hero-meta span strong{color:var(--text);font-weight:600}
+blockquote.chain{border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 12px 12px 0;padding:18px 22px;font-size:17px;line-height:1.6;color:var(--text);max-width:760px;margin:18px 0}
+ul.plain{margin:10px 0 0 20px;color:var(--muted);font-size:15px;display:grid;gap:6px;max-width:760px}
+ul.plain strong{color:var(--text)}
+.map{display:grid;grid-template-columns:1fr 200px 1fr;gap:14px;margin-top:24px;align-items:stretch}
+.dom{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--surface)}
+.dom h3{font-size:16px;margin-bottom:2px}
+.dom .sub{font-size:13px;color:var(--dim);margin-bottom:10px}
+.dom ul{list-style:none;display:grid;gap:6px;font-size:14px;color:var(--text)}
+.dom ul.no li::before{content:"\2715  ";color:#9b2c2c;font-weight:600}
+.dom ul.yes li::before{content:"\2713  ";color:#24663a;font-weight:600}
+.gap-col{border-radius:12px;background:var(--brand-soft);border:1px dashed #b9c3ea;padding:18px 16px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.gap-col .arrow{font-family:var(--mono);font-size:13px;color:var(--brand);font-weight:500}
+.gap-col strong{font-size:15px;color:var(--text)}
+.gap-col span{font-size:13px;color:var(--muted)}
+.under{margin-top:12px;border:1px solid var(--border);border-radius:12px;padding:12px 18px;font-size:14px;color:var(--muted);text-align:center}
+.lead{max-width:700px}
+.txt{max-width:760px}
+table.cmp{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:20px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--border);padding:12px 14px 12px 0;text-align:left;vertical-align:top;color:var(--muted)}
+table.cmp thead th{color:var(--dim);font-weight:600;font-size:13px}
+table.cmp tbody th{color:var(--text);font-weight:600;width:150px}
+table.cmp td:last-child{color:var(--text)}
+table.cmp.wide1 tbody th{width:240px}
+.outcome{margin-top:12px;border-radius:12px;background:#fbebeb;border:1px solid #efcaca;padding:14px 20px;font-size:15px;color:#6f1f1f}
+.outcome b{color:#6f1f1f}
+.needs .row{grid-template-columns:230px 1fr}
+.needs .row dt{color:var(--text)}
+.needs .row dd{color:var(--muted)}
+.map.pair{grid-template-columns:1fr 1fr}
+footer .links{flex-wrap:wrap;row-gap:6px}footer .links a{white-space:nowrap}
+@media (max-width:760px){.map,.map.pair{grid-template-columns:1fr}.needs .row{grid-template-columns:1fr}
+table.cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+table.cmp,table.cmp tbody,table.cmp tr,table.cmp th,table.cmp td{display:block;width:auto!important}
+table.cmp tr{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--surface)}
+table.cmp th,table.cmp td{border:0;padding:0}
+table.cmp tbody th{font-size:16px;margin-bottom:6px}
+table.cmp td+td{margin-top:8px}
+table.cmp td::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--brand)}}
+body{font-family:'Inter','Noto Sans JP',system-ui,sans-serif}
+</style>
+</head>
+<body>
+<nav><a class="nav-brand" href="/ja/">Sovereign Object OS Project</a><div class="nav-links"><a href="/ja/frameworks/">フレームワーク</a><a href="https://soosproject.ai/early-adopter">早期導入プログラム</a><a href="https://soosproject.ai/drafts" class="hide-sm">ドラフト</a><a href="/ja/">日本語トップ</a><a href="/cross-domain/">English</a></div></nav>
+<main>
+<section style="margin-top:0">
+<div class="eyebrow">ディスカッション</div>
+<h1>組織をまたぐエージェント取引は、なぜ見た目より難しいのか</h1>
+<p class="lead">一つの会社の中なら、ID、ポリシー、ログ、責任の所在について、どんな問題も最終的に決められる権限者がいます。二つの会社の間には、その役割を担う者がいません。これまで暗黙のうちに済んでいたことを、すべて明示し、相手に渡せて、相手が検証できる形にする必要があります。</p>
+<div class="btns"><a class="btn" href="#compare">比較表を見る</a><a class="btn alt" href="#needs">解決に必要なこと</a><a class="btn alt" href="mailto:tomsato@myauberge.jp?subject=Cross-domain%20agents">ご意見をお寄せください</a></div>
+<div class="hero-meta"><span><strong>対象</strong> エージェント製品のベンダー、企業のアーキテクト、システムインテグレーター、標準化関係者</span><span><strong>執筆</strong> SOOSプロジェクト</span><span><strong>範囲</strong> 課題のみを扱い、製品の説明はしません</span></div>
+</section>
+<section id="pattern">
+<div class="eyebrow">よくある流れ</div>
+<h2>機能追加の要望のように聞こえる</h2>
+<p class="txt">私たちがよく目にする流れがあります。あるベンダーが、一つの会社の中で動くエージェントを実現し、顧客が導入します。すると顧客からこう聞かれます。「取引先のエージェントにも発注できますか？」連携先が一つ増えるだけのように聞こえますが、必要になるのは別のアーキテクチャです。最初の導入を安全にしていた統制は、すべて片方の会社のものだからです。</p><p class="txt">同じ要望は、さまざまな形で現れます。ここでいう「ドメイン」とは、独自のID、ルール、記録、停止の権限を持つ、一つの管理主体のことです。</p><table class="cmp wide1">
+<thead><tr><th scope="col">顧客の要望</th><th scope="col">関わるドメイン</th><th scope="col">難しくなること</th></tr></thead>
+<tbody>
+<tr><th scope="row">調達：取引先のエージェントに発注する</th><td data-l="関わるドメイン">買い手、取引先</td><td data-l="難しくなること">発注権限の証明、代替品の扱い、途中での取り消し</td></tr>
+<tr><th scope="row">保守の外部委託：委託先のエージェントが工場の設備を扱う</th><td data-l="関わるドメイン">工場の運営会社、委託先</td><td data-l="難しくなること">どちらの手順に従うか、危険を伴う作業を誰が承認するか</td></tr>
+<tr><th scope="row">物流：輸送を手配し、通関する</th><td data-l="関わるドメイン">荷主、運送会社、通関業者</td><td data-l="難しくなること">権限が何社もの手を経て渡り、記録は各社に部分的にしか残らない</td></tr>
+<tr><th scope="row">医療機器：メーカーのエージェントが病院のエージェントを支援する</th><td data-l="関わるドメイン">機器メーカー、病院</td><td data-l="難しくなること">患者データを本来の場所にとどめながら、規制当局に証拠を示すこと</td></tr>
+<tr><th scope="row">グループ会社：子会社とエージェントを共用する</th><td data-l="関わるドメイン">親会社、子会社（別の国にあることも多い）</td><td data-l="難しくなること">社内の話に見えて、ID、ルール、記録はすでに別々になっている</td></tr>
+</tbody>
+</table>
+</section>
+<section id="compare">
+<div class="eyebrow">比較</div>
+<h2>境界を越えると何が変わるか</h2>
+<table class="cmp ">
+<thead><tr><th scope="col"></th><th scope="col">一つのドメインの中</th><th scope="col">ドメインをまたぐ場合</th></tr></thead>
+<tbody>
+<tr><th scope="row">ID</th><td data-l="一つのドメインの中">一つのIDプロバイダがすべてのIDを発行し、照会に応じる</td><td data-l="ドメインをまたぐ場合">どの発行者を、何について信頼するかを、それぞれが判断する</td></tr>
+<tr><th scope="row">権限</th><td data-l="一つのドメインの中">権限を照会すればよい</td><td data-l="ドメインをまたぐ場合">誰が何を委任したかの証明を持ち運び、どの段階でも制限が保たれるようにする</td></tr>
+<tr><th scope="row">ポリシー</th><td data-l="一つのドメインの中">ルールも判定エンジンも一つ</td><td data-l="ドメインをまたぐ場合">複数のルールが矛盾することがあり、どちらを優先するかは決まっていない</td></tr>
+<tr><th scope="row">意味</th><td data-l="一つのドメインの中">共通のスキーマがあり、「承認済み」の意味は一つ</td><td data-l="ドメインをまたぐ場合">同じ言葉でも、負う義務が双方で異なることがある</td></tr>
+<tr><th scope="row">取り消し</th><td data-l="一つのドメインの中">中央でセッションを終了する</td><td data-l="ドメインをまたぐ場合">相手に信号を送る。相手が従う保証も、どれだけ早く従うかの保証もない</td></tr>
+<tr><th scope="row">状態</th><td data-l="一つのドメインの中">記録の正本は一つで、取引をロールバックできる</td><td data-l="ドメインをまたぐ場合">共通のコミットはまれで、取り消しは多くの場合、ロールバックではなく補償処理になる</td></tr>
+<tr><th scope="row">人の承認</th><td data-l="一つのドメインの中">承認者が誰かわかり、確認できる</td><td data-l="ドメインをまたぐ場合">面識のない人に承認の権限があったことを、相手が検証しなければならない</td></tr>
+<tr><th scope="row">監査</th><td data-l="一つのドメインの中">ログも時計も管理者も一つ</td><td data-l="ドメインをまたぐ場合">ログは双方に部分的にしかなく、自社を信頼していない相手も納得する証拠が要る</td></tr>
+<tr><th scope="row">機密</th><td data-l="一つのドメインの中">社内で見えることは、おおむね許容される</td><td data-l="ドメインをまたぐ場合">社内のルールやデータを見せずに、遵守を証明する</td></tr>
+<tr><th scope="row">責任</th><td data-l="一つのドメインの中">社内の問題</td><td data-l="ドメインをまたぐ場合">契約、規制当局、法域の問題</td></tr>
+<tr><th scope="row">障害</th><td data-l="一つのドメインの中">一つのチームが調査する</td><td data-l="ドメインをまたぐ場合">双方がそれぞれ正しくても、全体の結果が誤っていることがある</td></tr>
+</tbody>
+</table>
+</section>
+<section id="example">
+<div class="eyebrow">最も難しい場合</div>
+<h2>双方とも正しいのに、結果は誤り</h2>
+<p class="txt">最後の行は、最も気づきにくい点です。一つの発注で考えてみます。</p><div class="map pair"><div class="dom"><h3>買い手のエージェント</h3><div class="sub">1個1,000円以下で500個を発注する権限を持つ</div><ul class="yes"><li>発注上限の範囲内</li><li>承認済みの取引先</li><li>発注を記録済み</li></ul></div><div class="dom"><h3>取引先のエージェント</h3><div class="sub">在庫切れのとき、同等品に置き換える権限を持つ</div><ul class="yes"><li>代替ルールの範囲内</li><li>価格は変更なし</li><li>代替を記録済み</li></ul></div></div><div class="outcome"><b>結果：</b>買い手の工場では使用が認定されていない部品が、500個届く。</div><p class="txt" style="margin-top:18px">どちらのエージェントもルールを守り、どちらのログにも問題はありません。認定の要件は買い手の側にしかなく、それが重要であることは、やり取りのどこでも取引先に伝わりませんでした。双方のエージェントの身元を完璧に確認していても、防げなかった問題です。</p>
+</section>
+<section id="already">
+<div class="eyebrow">もっともな反論</div>
+<h2>すでにできているのではないか</h2>
+<p class="txt">部分的には、そのとおりです。決済、EDI（電子データ交換）、IDフェデレーションは、何十年も前から会社の境界を越えてきました。それができるのは、難しい問題が事前に片づいているからです。責任は契約や制度の規約で決まり、メッセージの種類は固定され、どの処理の流れも実行前にわかっています。</p><p class="txt">エージェントでは、この三つの前提がどれも緩みます。行動は実行時に選ばれ、対応するメッセージの種類がない条件を交渉することもあり、事前に登録されていない相手と出会うこともあります。既存の部品は、これからも重要です。委任、セキュリティ信号の共有、構成証明（アテステーション）、透明性ログのオープン標準は、それぞれ課題の一部を担います。足りないのは、一つの取引の中でそれらをどう組み合わせるかについての合意です。</p>
+</section>
+<section id="needs">
+<div class="eyebrow">要件</div>
+<h2>解決に必要なこと</h2>
+<p class="txt">誰が作るにしても、ドメインをまたぐ層には、少なくとも次の五つが必要だと私たちは考えています。</p><dl class="details needs">
+<div class="row"><dt>持ち運べる権限</dt><dd>誰が何を、どの制限の中で委任したかを、受け取る側が相手の社内システムに問い合わせずに確かめられる。</dd></div>
+<div class="row"><dt>一緒に伝わる条件</dt><dd>認定の要件のように片方にとって重要な条件が、相手のエージェントが扱える形で届く。</dd></div>
+<div class="row"><dt>検証できる承認</dt><dd>人の判断が必要だった場面で、権限のある人が判断したことを、相手が確かめられる。</dd></div>
+<div class="row"><dt>境界を越えて届く停止</dt><dd>停止が、関わるすべてのドメインに決まった時間内に届く。信号が途絶えたときは、止まる理由として扱う。</dd></div>
+<div class="row"><dt>第三者が確かめられる証拠</dt><dd>相手の言い分を信じることも、相手の社内データを見ることもなく、双方の記録を一つの経緯としてつなげられる。</dd></div>
+</dl>
+</section>
+<section id="next">
+<div class="eyebrow">参加</div>
+<h2>議論にご参加ください</h2>
+<p class="txt">比較表のどの行に、実際に最も苦労されましたか。足りない行はありますか。顧客からこうした要望を受けているベンダーの方、そして要望を出している企業の方のご意見をお待ちしています。</p>
+<div class="btns"><a class="btn" href="mailto:tomsato@myauberge.jp?subject=Cross-domain%20agents">佐藤俊之に連絡する</a><a class="btn alt" href="/ja/mission-critical/">関連ページ：ミッションクリティカルなエージェント</a></div>
+<p class="note" style="margin-top:28px">このページは製品ではなく、課題を説明するものです。執筆したSOOSプロジェクト（マイオーベルジュ株式会社）は、考えられる答えの一つに取り組んでいます。最終更新：2026年12月27日。</p>
+</section>
+</main>
+<footer>
+<div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/ja/frameworks/">フレームワーク</a><a href="/events/">Events</a><a href="/">English</a><a href="https://github.com/soosproject">GitHub</a></div>
+</footer>
+</body>
+</html>

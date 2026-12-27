@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why cross-domain agent transactions are harder than they look — Sovereign Object OS Project</title>
+<meta name="description" content="Inside one company, one authority can settle any question about identity, policy, logs or blame. Between two companies, nobody has that role. What changes at the boundary, in eleven rows.">
+<meta property="og:title" content="Why cross-domain agent transactions are harder than they look">
+<meta property="og:description" content="Inside one company, one authority can settle any question about identity, policy, logs or blame. Between two companies, nobody has that role. What changes at the boundary, in eleven rows.">
+<link rel="alternate" hreflang="en" href="https://soosproject.com/cross-domain/"><link rel="alternate" hreflang="ja" href="https://soosproject.com/ja/cross-domain/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#3451b2;--brand-dark:#2a3f8f;--brand-soft:#eef1fb;--bg:#fff;--surface:#f6f6f7;--border:#e2e2e5;--text:#1b1b1f;--muted:#5f5f6b;--dim:#8a8a96;
+--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{font-size:16px;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--brand)}
+nav{border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+.nav-brand{font-weight:600;font-size:15px;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+main{flex:1;max-width:960px;margin:0 auto;padding:64px 24px 80px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:20px;max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin-bottom:32px}
+p{color:var(--muted);margin-bottom:14px}
+p strong{color:var(--text)}
+section{margin-top:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.alt{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.alt:hover{border-color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--brand)}
+.card .body{font-size:14px;color:var(--muted);line-height:1.65}
+.card .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--brand)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.event-card{background:var(--brand-soft);border-color:#d5dcf4}
+.analogy{background:var(--brand-soft);border-radius:12px;padding:20px 24px;max-width:640px;margin-top:40px}
+.analogy-eq{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brand);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.analogy-eq .sep{color:var(--dim)}
+.analogy-prose{font-size:15px;color:var(--text)}
+.details{border-top:1px solid var(--border);margin:24px 0}
+.row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.row dt{color:var(--dim);font-weight:600}
+.row dd{color:var(--text)}
+ul.sessions{list-style:none;display:grid;gap:10px;margin:16px 0 8px}
+ul.sessions li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:15px}
+ul.sessions li span{display:block;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--dim);font-style:italic}
+hr{border:0;border-top:1px solid var(--border);margin:56px 0}
+.form-row{display:flex;max-width:460px;border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.form-row input{flex:1;border:0;padding:0 18px;min-height:44px;font:inherit;font-size:14px;outline:none}
+.form-row button{border:0;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 20px;cursor:pointer}
+.form-row button:hover{background:var(--brand-dark)}
+.form-caption{font-size:12px;color:var(--dim);margin-top:8px}
+.form-msg{display:none;font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+footer .links{display:flex;gap:20px}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 10px}
+table.layers{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}
+table.layers th,table.layers td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+table.layers th{color:var(--dim);font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--dim);margin:22px 0 0}
+.hero-meta span strong{color:var(--text);font-weight:600}
+blockquote.chain{border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 12px 12px 0;padding:18px 22px;font-size:17px;line-height:1.6;color:var(--text);max-width:760px;margin:18px 0}
+ul.plain{margin:10px 0 0 20px;color:var(--muted);font-size:15px;display:grid;gap:6px;max-width:760px}
+ul.plain strong{color:var(--text)}
+.map{display:grid;grid-template-columns:1fr 200px 1fr;gap:14px;margin-top:24px;align-items:stretch}
+.dom{border:1px solid var(--border);border-radius:12px;padding:18px 20px;background:var(--surface)}
+.dom h3{font-size:16px;margin-bottom:2px}
+.dom .sub{font-size:13px;color:var(--dim);margin-bottom:10px}
+.dom ul{list-style:none;display:grid;gap:6px;font-size:14px;color:var(--text)}
+.dom ul.no li::before{content:"\2715  ";color:#9b2c2c;font-weight:600}
+.dom ul.yes li::before{content:"\2713  ";color:#24663a;font-weight:600}
+.gap-col{border-radius:12px;background:var(--brand-soft);border:1px dashed #b9c3ea;padding:18px 16px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.gap-col .arrow{font-family:var(--mono);font-size:13px;color:var(--brand);font-weight:500}
+.gap-col strong{font-size:15px;color:var(--text)}
+.gap-col span{font-size:13px;color:var(--muted)}
+.under{margin-top:12px;border:1px solid var(--border);border-radius:12px;padding:12px 18px;font-size:14px;color:var(--muted);text-align:center}
+.lead{max-width:700px}
+.txt{max-width:760px}
+table.cmp{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:20px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--border);padding:12px 14px 12px 0;text-align:left;vertical-align:top;color:var(--muted)}
+table.cmp thead th{color:var(--dim);font-weight:600;font-size:13px}
+table.cmp tbody th{color:var(--text);font-weight:600;width:150px}
+table.cmp td:last-child{color:var(--text)}
+table.cmp.wide1 tbody th{width:240px}
+.outcome{margin-top:12px;border-radius:12px;background:#fbebeb;border:1px solid #efcaca;padding:14px 20px;font-size:15px;color:#6f1f1f}
+.outcome b{color:#6f1f1f}
+.needs .row{grid-template-columns:230px 1fr}
+.needs .row dt{color:var(--text)}
+.needs .row dd{color:var(--muted)}
+.map.pair{grid-template-columns:1fr 1fr}
+footer .links{flex-wrap:wrap;row-gap:6px}footer .links a{white-space:nowrap}
+@media (max-width:760px){.map,.map.pair{grid-template-columns:1fr}.needs .row{grid-template-columns:1fr}
+table.cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+table.cmp,table.cmp tbody,table.cmp tr,table.cmp th,table.cmp td{display:block;width:auto!important}
+table.cmp tr{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--surface)}
+table.cmp th,table.cmp td{border:0;padding:0}
+table.cmp tbody th{font-size:16px;margin-bottom:6px}
+table.cmp td+td{margin-top:8px}
+table.cmp td::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--brand)}}
+</style>
+</head>
+<body>
+<nav><a class="nav-brand" href="/">Sovereign Object OS Project</a><div class="nav-links"><a href="/frameworks/">Frameworks</a><a href="https://soosproject.ai/early-adopter">Early Adopters</a><a href="https://soosproject.ai/drafts" class="hide-sm">Drafts</a><a href="/events/">Events</a><a href="/ja/cross-domain/">日本語</a><a href="https://github.com/soosproject" class="hide-sm">GitHub</a></div></nav>
+<main>
+<section style="margin-top:0">
+<div class="eyebrow">Discussion</div>
+<h1>Why cross-domain agent transactions are harder than they look</h1>
+<p class="lead">Inside one company, a single authority can settle any question about identity, policy, logs or blame. Between two companies, nobody has that role. Everything it did implicitly has to become explicit, portable and verifiable.</p>
+<div class="btns"><a class="btn" href="#compare">See the comparison</a><a class="btn alt" href="#needs">What a solution needs</a><a class="btn alt" href="mailto:tomsato@myauberge.jp?subject=Cross-domain%20agents">Discuss with us</a></div>
+<div class="hero-meta"><span><strong>Audience</strong> Agent vendors, enterprise architects, integrators, standards participants</span><span><strong>Written by</strong> the SOOS project</span><span><strong>Scope</strong> The problem only; no product is described here</span></div>
+</section>
+<section id="pattern">
+<div class="eyebrow">The pattern</div>
+<h2>It sounds like a feature request</h2>
+<p class="txt">A pattern we see: a vendor solves agents inside one company, and customers buy it. Then a customer asks, “Can it order from our supplier’s agent too?” It sounds like one more integration. It is a different architecture, because the controls that made the first deployment safe all belong to one side.</p><p class="txt">The same request arrives in many forms. A “domain” here means one administrative authority: its own identities, rules, records and power to stop things.</p><table class="cmp wide1">
+<thead><tr><th scope="col">The customer asks for</th><th scope="col">Domains involved</th><th scope="col">What becomes hard</th></tr></thead>
+<tbody>
+<tr><th scope="row">Procurement: order from a supplier’s agent</th><td data-l="Domains involved">Buyer, supplier</td><td data-l="What becomes hard">Proving spending authority, handling substitutions, cancelling midway</td></tr>
+<tr><th scope="row">Outsourced maintenance: a contractor’s agent works on plant systems</th><td data-l="Domains involved">Plant operator, contractor</td><td data-l="What becomes hard">Whose procedures apply, and who approves a risky step</td></tr>
+<tr><th scope="row">Logistics: book and clear a shipment</th><td data-l="Domains involved">Shipper, carrier, customs broker</td><td data-l="What becomes hard">Authority passed through several hands, with a partial log at each</td></tr>
+<tr><th scope="row">Medical devices: a maker’s agent supports a hospital’s</th><td data-l="Domains involved">Device maker, hospital</td><td data-l="What becomes hard">Keeping patient data where it belongs while giving regulators evidence</td></tr>
+<tr><th scope="row">Group companies: share an agent with a subsidiary</th><td data-l="Domains involved">Parent, subsidiary, often another country</td><td data-l="What becomes hard">It looks internal, but identity, rules and records are already separate</td></tr>
+</tbody>
+</table>
+</section>
+<section id="compare">
+<div class="eyebrow">The comparison</div>
+<h2>What changes at the boundary</h2>
+<table class="cmp ">
+<thead><tr><th scope="col"></th><th scope="col">Inside one domain</th><th scope="col">Across domains</th></tr></thead>
+<tbody>
+<tr><th scope="row">Identity</th><td data-l="Inside one domain">One identity provider issues and resolves every identity</td><td data-l="Across domains">Each side decides whose issuer to trust, and for what</td></tr>
+<tr><th scope="row">Authority</th><td data-l="Inside one domain">Look up the permission</td><td data-l="Across domains">Carry proof of who delegated what, with limits that hold at every hop</td></tr>
+<tr><th scope="row">Policy</th><td data-l="Inside one domain">One rule set, one engine</td><td data-l="Across domains">Two or more rule sets that may conflict, with no default winner</td></tr>
+<tr><th scope="row">Meaning</th><td data-l="Inside one domain">A shared schema: “approved” means one thing</td><td data-l="Across domains">The same word can carry different obligations on each side</td></tr>
+<tr><th scope="row">Revocation</th><td data-l="Inside one domain">End the session centrally</td><td data-l="Across domains">Signal the other side, with no guarantee that it acts, or how fast</td></tr>
+<tr><th scope="row">State</th><td data-l="Inside one domain">One system of record; a transaction can roll back</td><td data-l="Across domains">Rarely a shared commit; undoing usually means compensating, not rolling back</td></tr>
+<tr><th scope="row">Human approval</th><td data-l="Inside one domain">The approver is known and can be checked</td><td data-l="Across domains">The other side must verify that a person it does not know had the authority</td></tr>
+<tr><th scope="row">Audit</th><td data-l="Inside one domain">One log, one clock, one administrator</td><td data-l="Across domains">Partial logs on each side; evidence must convince someone who does not trust you</td></tr>
+<tr><th scope="row">Confidentiality</th><td data-l="Inside one domain">Internal visibility is mostly acceptable</td><td data-l="Across domains">Prove compliance without exposing internal rules or data</td></tr>
+<tr><th scope="row">Liability</th><td data-l="Inside one domain">An internal matter</td><td data-l="Across domains">A question of contract, regulator and jurisdiction</td></tr>
+<tr><th scope="row">Failure</th><td data-l="Inside one domain">One team investigates</td><td data-l="Across domains">Each side can be correct locally while the overall result is wrong</td></tr>
+</tbody>
+</table>
+</section>
+<section id="example">
+<div class="eyebrow">The hardest case</div>
+<h2>Both sides right, outcome wrong</h2>
+<p class="txt">The last row is the least obvious. Take one purchase order.</p><div class="map pair"><div class="dom"><h3>The buyer’s agent</h3><div class="sub">authorized to order 500 units at up to ¥1,000 each</div><ul class="yes"><li>Within its spending limit</li><li>Approved supplier</li><li>Order logged</li></ul></div><div class="dom"><h3>The supplier’s agent</h3><div class="sub">authorized to substitute an equivalent part when stock runs out</div><ul class="yes"><li>Within its substitution rule</li><li>Price unchanged</li><li>Substitution logged</li></ul></div></div><div class="outcome"><b>The result:</b> 500 parts arrive that the buyer’s plant is not certified to use.</div><p class="txt" style="margin-top:18px">Each agent followed its rules, and both logs are clean. The certification requirement existed only on the buyer’s side, and nothing in the exchange told the supplier that it mattered. Authenticating both agents perfectly would not have helped.</p>
+</section>
+<section id="already">
+<div class="eyebrow">A fair objection</div>
+<h2>Don’t we already do this?</h2>
+<p class="txt">Yes, in part. Payments, electronic data interchange (EDI) and identity federation have crossed company boundaries for decades. They work because the hard questions are settled in advance: a contract or scheme rulebook assigns liability, message types are fixed, and each flow is known before it runs.</p><p class="txt">Agents loosen all three. They choose actions at runtime, may negotiate terms nobody wrote a message type for, and may meet parties nobody onboarded. The existing building blocks still matter: open standards for delegation, shared security signals, attestation and transparency logs each cover part of the problem. What is missing is agreement on how they fit together for one transaction.</p>
+</section>
+<section id="needs">
+<div class="eyebrow">Requirements</div>
+<h2>What a solution needs</h2>
+<p class="txt">Whoever builds it, we think a cross-domain layer has to provide at least these five things.</p><dl class="details needs">
+<div class="row"><dt>Portable authority</dt><dd>The receiver can check who delegated what, within which limits, without calling the sender’s internal systems.</dd></div>
+<div class="row"><dt>Conditions that travel</dt><dd>Requirements that matter to one side, such as a certification, reach the other in a form its agent can act on.</dd></div>
+<div class="row"><dt>Verifiable approval</dt><dd>When a person had to decide, the other side can confirm that someone with the authority did.</dd></div>
+<div class="row"><dt>A stop that crosses the boundary</dt><dd>A suspension reaches every domain involved, within a known time, and silence is treated as a reason to stop.</dd></div>
+<div class="row"><dt>Evidence a stranger can check</dt><dd>Both sides’ records join into one account of the transaction, without either having to trust the other’s word or see its internal data.</dd></div>
+</dl>
+</section>
+<section id="next">
+<div class="eyebrow">Take part</div>
+<h2>Join the discussion</h2>
+<p class="txt">Which row of the comparison has hurt you most in practice, and what is missing from it? We want to hear from vendors whose customers are asking for this, and from the companies doing the asking.</p>
+<div class="btns"><a class="btn" href="mailto:tomsato@myauberge.jp?subject=Cross-domain%20agents">Contact Tom Sato</a><a class="btn alt" href="/mission-critical/">Related: mission-critical agents</a></div>
+<p class="note" style="margin-top:28px">This page describes a problem, not a product. It was written by the SOOS project (MyAuberge K.K.), which works on one possible answer. Last updated 27 December 2026.</p>
+</section>
+</main>
+<footer>
+<div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/frameworks/">Frameworks</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
+</footer>
+</body>
+</html>
