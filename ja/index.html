@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOOS — AIエージェントのためのオペレーティングシステム — Sovereign Object OS Project</title>
-<meta name="description" content="AIエージェントのためのオペレーティングシステム「SOOS」の概要、ベンダー中立なフレームワーク、早期導入プログラムのご案内。">
+<meta name="description" content="SOOS（ソース）は、自分で仕事を進めるAI（AIエージェント）を、決められたルールの範囲で安心して動かすための共通の土台（OS）です。">
 <meta property="og:title" content="SOOS — AIエージェントのためのオペレーティングシステム — Sovereign Object OS Project">
-<meta property="og:description" content="AIエージェントのためのオペレーティングシステム「SOOS」の概要、ベンダー中立なフレームワーク、早期導入プログラムのご案内。">
+<meta property="og:description" content="SOOS（ソース）は、自分で仕事を進めるAI（AIエージェント）を、決められたルールの範囲で安心して動かすための共通の土台（OS）です。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -66,82 +66,100 @@ footer .links{display:flex;gap:20px}
 footer a{color:var(--dim);text-decoration:none}
 footer a:hover{color:var(--text)}
 @media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+.pair{border-top:1px solid var(--border);margin-top:24px;max-width:760px}
+.pair .row{grid-template-columns:230px 1fr;align-items:center}
+.pair .head{font-size:13px;padding:10px 0}.pair .head dt,.pair .head dd{color:var(--brand);font-weight:600}
+.pair .row:not(.head) dt{color:var(--muted);font-weight:500}.pair .row dd{font-weight:600}
+.narrow{max-width:760px}
+@media (max-width:760px){.pair .row{grid-template-columns:1fr}.pair .head{display:none}}
 </style>
 </head>
 <body>
-<nav><a class="nav-brand" href="/ja/">Sovereign Object OS Project</a><div class="nav-links"><a href="/ja/frameworks/">フレームワーク</a><a href="https://soosproject.ai/early-adopter">早期導入プログラム</a><a href="https://soosproject.ai/drafts" class="hide-sm">ドラフト</a><a href="/ja/" aria-current="page">日本語トップ</a><a href="/">English</a></div></nav>
+<nav><a class="nav-brand" href="/ja/">Sovereign Object OS Project</a><div class="nav-links"><a href="/ja/frameworks/" class="hide-sm">フレームワーク</a><a href="https://soosproject.ai/early-adopter" class="hide-sm">早期導入プログラム</a><a href="https://soosproject.ai/drafts" class="hide-sm">ドラフト</a><a href="/ja/" aria-current="page" class="hide-sm">日本語トップ</a><a href="/">English</a></div></nav>
 <main>
 
 <section style="margin-top:0">
-<div class="eyebrow">Agentic AI Governance Kernel</div>
-<h1>AIエージェントのための、<br>オペレーティングシステム</h1>
-<p class="lead">SOOS（Sovereign Object OS）は、自律的に動くAIエージェントに「誰の権限で、何を、どこまで行ってよいか」を定め、その判断と行動を記録・検証するためのガバナンス・カーネルです。仕様はIETFで公開し、オープンな国際標準を目指しています。</p>
+<div class="eyebrow">Sovereign Object OS</div>
+<h1>働くAIを、<br>安心して動かすためのOS</h1>
+<p class="lead">SOOS（ソース）は、自分で仕事を進めるAI、「AIエージェント」のための共通の土台です。AIは決められたルールの範囲で働き、大事なことは人が決め、したことは記録に残ります。</p>
 <div class="btns">
-<a class="btn" href="/ja/frameworks/">フレームワーク</a>
-<a class="btn alt" href="/ja/mission-critical/">ミッションクリティカルなエージェント</a>
-<a class="btn alt" href="/ja/cross-domain/">組織をまたぐエージェント取引</a>
-<a class="btn alt" href="https://soosproject.ai/early-adopter">早期導入プログラム（英語）</a>
-<a class="btn alt" href="#seminar">東京セミナー（開催報告）</a>
+<a class="btn" href="#about">SOOSとは</a>
+<a class="btn alt" href="mailto:tomsato@myauberge.jp">お問い合わせ</a>
+</div>
+</section>
+
+<section id="why">
+<div class="eyebrow">01 — なぜ必要か</div>
+<h2>AIは「答える」から「働く」へ</h2>
+<p class="narrow">これまでのAIは、質問に答える相談相手でした。これからのAIは、発注し、支払い、設備を調整します。間違いは、そのまま会社の損失になります。だから会社は、任せる前にこの4つを確かめる必要があります。</p>
+<div class="cards two" style="margin-top:24px">
+<div class="card"><h3>間違えたら、誰の責任？</h3><div class="body">誰が許可し、AIが何をしたのかを、あとから示せること。</div></div>
+<div class="card"><h3>法律や社内ルールを守る？</h3><div class="body">AIに「お願い」するだけでなく、必ず守らせるしくみがあること。</div></div>
+<div class="card"><h3>どのAIがやった？</h3><div class="body">たくさんのAIが同時に動いても、1つずつ見分けられること。</div></div>
+<div class="card"><h3>すぐに止められる？</h3><div class="body">問題が起きたら、取引先で動いているAIまで止められること。</div></div>
 </div>
 </section>
 
 <section id="about">
-<div class="eyebrow">01 — SOOSとは</div>
-<h2>AIエージェント社会に欠けている「統治の層」を標準装備</h2>
-<p style="max-width:760px">AIエージェントが予約・購買・業務処理などを人に代わって実行する時代、問われるのはモデルの賢さだけではありません。その行動を誰が許可し、誰が責任を持ち、問題が起きたときにどう検証するのか。SOOSは、エージェントへの委任、実行時のポリシー判断、人間へのエスカレーション、事後の監査までを一貫して扱う仕組みを、オープンな仕様として定義します。</p>
-<div class="cards" style="margin-top:24px">
-<div class="card"><span class="tag">Open Standard</span><h3>IETF Internet-Draft</h3><div class="body">仕様一式をIETFのインターネットドラフトとして公開。特定企業に閉じない、オープンな国際標準を目指しています。</div></div>
-<div class="card"><span class="tag">Reference Code</span><h3>リファレンス実装</h3><div class="body">TypeScriptによる参照実装を並行して開発。仕様を「動くコード」として検証しながら磨き込んでいます。</div></div>
-<div class="card"><span class="tag">From Real Industry</span><h3>現場から生まれた設計</h3><div class="body">各産業界のSIと共に現場のニーズとデータや機密情報の管理を徹底しながらAIをプログラムできる環境と開発キットを提供します。</div></div>
-</div>
-</section>
-
-<section id="ai-os">
-<div class="eyebrow">02 — 私たちのAI OS</div>
-<h2>OSがアプリを管理するように、<br>SOOSはAIエージェントを走らせる</h2>
-<p style="max-width:760px">従来のOSは、アプリケーションに権限を与え、資源を割り当て、その動作を記録します。SOOSは同じ考え方をAIエージェントに適用します。エージェントとその行動を「ソブリン・オブジェクト」として扱い、カーネルが権限・判断・証跡を一元的に統治します。</p>
-<div class="cards" style="margin-top:24px">
-<div class="card"><span class="tag">Sovereignty</span><h3>主権</h3><div class="body">誰の代理として、どの範囲で動くのか。委任（マンデート）を明示し、エージェントを与えられた権限の外に出させません。</div></div>
-<div class="card"><span class="tag">Accountability</span><h3>説明責任</h3><div class="body">判断の根拠と結果を改ざんできない形で記録。何が起きたのかを、後から第三者が検証・監査できます。</div></div>
-<div class="card"><span class="tag">Security</span><h3>セキュリティ</h3><div class="body">実行環境の完全性を確認し、判断が難しい場面では確実に人間へエスカレーション。自律性と安全性を両立します。</div></div>
-</div>
-</section>
-
-<section id="new">
-<div class="eyebrow">04 — 新着（2026年12月）</div>
-<h2>フレームワークと早期導入プログラム</h2>
-<div class="cards" style="margin-top:24px">
-<a class="card" href="/ja/frameworks/"><span class="tag">Frameworks</span><h3>ベンダー中立なフレームワーク</h3><div class="body">シリコンから行動までのトラストチェーン、AI監査、クロスドメインのエージェント停止、脆弱性サプライチェーン、Rules as Code、エージェントの生存確認など。</div><div class="more">フレームワーク →</div></a>
-<a class="card" href="https://soosproject.ai/early-adopter"><span class="tag">Developers</span><h3>早期導入プログラム</h3><div class="body">SOOS の上でエージェンティック・アプリを開発する開発者向けの招待制プログラム。2027年1月に最初の開発者向けビルドを提供予定。</div><div class="more">詳細（英語） →</div></a>
-<a class="card" href="https://soosproject.ai/drafts"><span class="tag">Specifications</span><h3>20本のドラフトを更新</h3><div class="body">2026年12月13日に15本のドラフトを IETF Datatracker に提出。Party Registry と運用手順レコード（CAP-RRS-OP）の初版を含みます。</div><div class="more">ドラフト一覧（英語） →</div></a>
-</div>
-</section>
-<section id="seminar">
-<div class="eyebrow">03 — セミナー（2026年10月1日開催・終了）</div>
-<h2>SOOS エージェンティックAI OS セミナー（東京）</h2>
-<p style="max-width:760px"><strong>本セミナーは2026年10月1日に終了しました。</strong>ご参加いただいた皆さま、ありがとうございました。今後のイベントや個別のご説明については tomsato@myauberge.jp までお問い合わせください。</p>
-<p style="max-width:760px">SOOSの考え方と仕組みを、仕様の著者が直接ご紹介します。AIエージェントの導入や統治に関心をお持ちの企業・行政・開発者の皆さまのご参加をお待ちしています。</p>
-<h3 style="margin-top:20px">2つのセッション</h3>
-<ul class="sessions">
-<li>AIエージェント・アカウンタビリティとガバナンス<span>AI Agent Accountability and Governance</span></li>
-<li>製造業におけるSOOSの活用<span>SOOS in Manufacturing</span></li>
-</ul>
-<dl class="details">
-<div class="row"><dt>日時</dt><dd>2026年10月1日（木）14:30 – 17:00（開場 14:00）</dd></div>
-<div class="row"><dt>会場</dt><dd>Incubation CANVAS TOKYO<br><span style="color:var(--muted)">東京都中央区京橋2-2-1 京橋エドグラン 29階（東京駅から徒歩5分、京橋駅直結）</span></dd></div>
-<div class="row"><dt>登壇</dt><dd>Tom Sato（SOOS 仕様著者）</dd></div>
-<div class="row"><dt>参加費・定員</dt><dd>Peatixのイベントページをご確認ください</dd></div>
+<div class="eyebrow">02 — SOOSとは</div>
+<h2>パソコンにWindowsがあるように、<br>働くAIには共通のOSを</h2>
+<p class="narrow">パソコンのソフトは、WindowsのようなOSの上で動きます。OSが、どのソフトに何を許すかを管理するので、安心して使えます。SOOSは、同じことをAIのために行います。人の社員にとって当たり前のしくみを、AIにも用意します。</p>
+<dl class="pair">
+<div class="row head"><dt>人の社員には</dt><dd>AIには、SOOSが</dd></div>
+<div class="row"><dt>社員証</dt><dd>どのAIなのかを確認する</dd></div>
+<div class="row"><dt>就業規則・業務マニュアル</dt><dd>決められたルールの範囲で動かす</dd></div>
+<div class="row"><dt>上司の決裁</dt><dd>大事な場面では、人の承認を求める</dd></div>
+<div class="row"><dt>業務日報</dt><dd>したことを、書き換えられない形で記録する</dd></div>
+<div class="row"><dt>入館証の停止</dt><dd>問題があれば、AIを止める</dd></div>
 </dl>
-
-
 </section>
 
-<hr>
-<p style="font-size:14px">仕様の詳細（英語）は <a href="https://soosproject.ai">soosproject.ai</a> をご覧ください。</p>
+<section id="open">
+<div class="eyebrow">03 — SOOSの特徴</div>
+<h2>1つの会社のものではない、公開の標準へ</h2>
+<div class="cards" style="margin-top:24px">
+<div class="card"><h3>設計図を公開</h3><div class="body">インターネットの国際標準を決める団体（IETF）に、仕様案を提出し、公開しています。誰でも読むことができます。</div></div>
+<div class="card"><h3>AIを選ばない</h3><div class="body">特定の会社のAIやクラウドに縛られない、中立の土台をめざしています。</div></div>
+<div class="card"><h3>上に、アプリをつくれる</h3><div class="body">開発キット（SDK）を用意します。2027年1月に、最初の開発者向けの版を提供する予定です。</div></div>
+</div>
+</section>
+
+<section id="use">
+<div class="eyebrow">04 — 使われる場面</div>
+<h2>間違いが許されない仕事ほど、必要になります</h2>
+<div class="cards two" style="margin-top:24px">
+<a class="card" href="/ja/mission-critical/"><h3>止められない現場</h3><div class="body">工場、金融、通信など。AIが手順の範囲で働き、人が最後に決めます。</div><div class="more">くわしく見る →</div></a>
+<a class="card" href="/ja/cross-domain/"><h3>会社をまたぐ取引</h3><div class="body">自社のAIが、取引先のAIと発注や契約を進めるときの安心をつくります。</div><div class="more">くわしく見る →</div></a>
+<a class="card" href="/ja/frameworks/vscf/"><h3>セキュリティの修正確認</h3><div class="body">「この欠陥は直ったか」を、会社どうしで証拠つきで確かめます。</div><div class="more">くわしく見る →</div></a>
+<a class="card" href="/ja/frameworks/"><h3>法律をAIが守れる形に</h3><div class="body">法律や規則を、AIが読んで守れるルールに変えます。ほかの取り組みもこちらから。</div><div class="more">くわしく見る →</div></a>
+</div>
+</section>
+
+<section id="founder">
+<div class="eyebrow">05 — つくっている人</div>
+<h2>Windowsを広めた経験を、AIの時代へ</h2>
+<p class="narrow"><strong>佐藤俊之（Tom Sato）</strong>　SOOSの発明者。MyAuberge株式会社 創業者兼CEO</p>
+<p class="narrow">マイクロソフトで、Windowsを20社以上の国内パソコンメーカーに広めました。その経験を『<a href="https://www.shinchosha.co.jp/book/610298/">マイクロソフト戦記―世界標準の作られ方―</a>』（新潮社）にまとめています。シリコンバレーでは、Eコマースのスタートアップを7年間経営しました。現在は、OpenID Foundationで国際標準づくりに参加しています。</p>
+</section>
+
+<section id="dev">
+<div class="eyebrow">06 — 開発者・専門家の方へ</div>
+<h2>技術の詳細はこちら</h2>
+<div class="cards" style="margin-top:24px">
+<a class="card" href="https://soosproject.ai/early-adopter"><h3>早期導入プログラム</h3><div class="body">SOOSの上でアプリを開発する方向けの、招待制プログラムです。</div><div class="more">詳細（英語） →</div></a>
+<a class="card" href="https://soosproject.ai/drafts"><h3>仕様（ドラフト）一覧</h3><div class="body">IETFに提出している仕様案です。2026年12月に15本を提出しました。</div><div class="more">ドラフト一覧（英語） →</div></a>
+<a class="card" href="/ja/frameworks/"><h3>フレームワーク</h3><div class="body">AIの監査、停止、本人確認などの、特定の会社に依存しない枠組みです。</div><div class="more">フレームワーク →</div></a>
+</div>
+</section>
+
+<section id="contact">
+<h2>お問い合わせ</h2>
+<p class="narrow">導入のご相談、デモ、個別のご説明は <a href="mailto:tomsato@myauberge.jp">tomsato@myauberge.jp</a> までご連絡ください。</p>
+</section>
 </main>
 <footer>
 <div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
-<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/frameworks/">Frameworks</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/ja/frameworks/">フレームワーク</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
 </footer>
 </body>
 </html>
