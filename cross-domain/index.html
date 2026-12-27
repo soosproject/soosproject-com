@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why cross-domain agent transactions are harder than they look — Sovereign Object OS Project</title>
-<meta name="description" content="Inside one company, one authority can settle any question about identity, policy, logs or blame. Between two companies, nobody has that role. What changes at the boundary, in eleven rows.">
+<meta name="description" content="Inside one company, one authority can settle any question about identity, policy, logs or blame. Between two companies, nobody has that role. What changes at the boundary, in twelve rows.">
 <meta property="og:title" content="Why cross-domain agent transactions are harder than they look">
-<meta property="og:description" content="Inside one company, one authority can settle any question about identity, policy, logs or blame. Between two companies, nobody has that role. What changes at the boundary, in eleven rows.">
+<meta property="og:description" content="Inside one company, one authority can settle any question about identity, policy, logs or blame. Between two companies, nobody has that role. What changes at the boundary, in twelve rows.">
 <link rel="alternate" hreflang="en" href="https://soosproject.com/cross-domain/"><link rel="alternate" hreflang="ja" href="https://soosproject.com/ja/cross-domain/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -143,6 +143,7 @@ table.cmp td::before{content:attr(data-l);display:block;font-size:12px;font-weig
 <table class="cmp ">
 <thead><tr><th scope="col"></th><th scope="col">Inside one domain</th><th scope="col">Across domains</th></tr></thead>
 <tbody>
+<tr><th scope="row">Connection</th><td data-l="Inside one domain">Everything already shares a network and an event bus</td><td data-l="Across domains">Both sides must first build a channel, for signals such as “stop” as well as for requests</td></tr>
 <tr><th scope="row">Identity</th><td data-l="Inside one domain">One identity provider issues and resolves every identity</td><td data-l="Across domains">Each side decides whose issuer to trust, and for what</td></tr>
 <tr><th scope="row">Authority</th><td data-l="Inside one domain">Look up the permission</td><td data-l="Across domains">Carry proof of who delegated what, with limits that hold at every hop</td></tr>
 <tr><th scope="row">Policy</th><td data-l="Inside one domain">One rule set, one engine</td><td data-l="Across domains">Two or more rule sets that may conflict, with no default winner</td></tr>
@@ -155,7 +156,7 @@ table.cmp td::before{content:attr(data-l);display:block;font-size:12px;font-weig
 <tr><th scope="row">Liability</th><td data-l="Inside one domain">An internal matter</td><td data-l="Across domains">A question of contract, regulator and jurisdiction</td></tr>
 <tr><th scope="row">Failure</th><td data-l="Inside one domain">One team investigates</td><td data-l="Across domains">Each side can be correct locally while the overall result is wrong</td></tr>
 </tbody>
-</table>
+</table><p class="txt" style="margin-top:22px"><strong>Connection comes first because other rows depend on it.</strong> Most integrations build only the request path: an API, or an agent-to-agent protocol. A request path carries what one agent asks of another. It does not tell the other side, an hour later, that the authority behind the request has been withdrawn. That takes a second path, agreed in advance: where signals are sent, who may send them, how they are verified, and what happens when they stop arriving.</p><p class="txt">Open standards exist for that path. The <a href="https://openid.net/specs/openid-sharedsignals-framework-1_0-final.html">OpenID Shared Signals Framework</a> defines how two organizations set up a stream and deliver signed security events over it. A profile for workloads and agents, Workload Identity Security Events (WISE), is in draft in the same OpenID working group. The channel is only the start: both sides still have to agree what each signal obliges them to do.</p>
 </section>
 <section id="example">
 <div class="eyebrow">The hardest case</div>
@@ -170,7 +171,8 @@ table.cmp td::before{content:attr(data-l);display:block;font-size:12px;font-weig
 <section id="needs">
 <div class="eyebrow">Requirements</div>
 <h2>What a solution needs</h2>
-<p class="txt">Whoever builds it, we think a cross-domain layer has to provide at least these five things.</p><dl class="details needs">
+<p class="txt">Whoever builds it, we think a cross-domain layer has to provide at least these six things.</p><dl class="details needs">
+<div class="row"><dt>A channel for signals</dt><dd>The two sides can reach each other for more than requests: each knows where to send a signed event, and how to verify one it receives.</dd></div>
 <div class="row"><dt>Portable authority</dt><dd>The receiver can check who delegated what, within which limits, without calling the sender’s internal systems.</dd></div>
 <div class="row"><dt>Conditions that travel</dt><dd>Requirements that matter to one side, such as a certification, reach the other in a form its agent can act on.</dd></div>
 <div class="row"><dt>Verifiable approval</dt><dd>When a person had to decide, the other side can confirm that someone with the authority did.</dd></div>
@@ -183,7 +185,7 @@ table.cmp td::before{content:attr(data-l);display:block;font-size:12px;font-weig
 <h2>Join the discussion</h2>
 <p class="txt">Which row of the comparison has hurt you most in practice, and what is missing from it? We want to hear from vendors whose customers are asking for this, and from the companies doing the asking.</p>
 <div class="btns"><a class="btn" href="mailto:tomsato@myauberge.jp?subject=Cross-domain%20agents">Contact Tom Sato</a><a class="btn alt" href="/mission-critical/">Related: mission-critical agents</a></div>
-<p class="note" style="margin-top:28px">This page describes a problem, not a product. It was written by the SOOS project (MyAuberge K.K.), which works on one possible answer. Last updated 27 December 2026.</p>
+<p class="note" style="margin-top:28px">This page describes a problem, not a product. It was written by the SOOS project (MyAuberge K.K.), which works on one possible answer and takes part in the OpenID Shared Signals working group. Last updated 27 December 2026.</p>
 </section>
 </main>
 <footer>
