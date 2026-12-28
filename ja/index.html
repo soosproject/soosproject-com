@@ -72,19 +72,40 @@ footer a:hover{color:var(--text)}
 .pair .row:not(.head) dt{color:var(--muted);font-weight:500}.pair .row dd{font-weight:600}
 .narrow{max-width:760px}
 @media (max-width:760px){.pair .row{grid-template-columns:1fr}.pair .head{display:none}}
+.points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.point{background:var(--brand-soft);border:1px solid #d5dcf4;border-radius:12px;padding:24px;display:flex;flex-direction:column;text-decoration:none;color:var(--text)}
+.point:hover{border-color:var(--brand)}
+.point h3{font-size:20px;line-height:1.4;margin-bottom:8px}
+.point p{font-size:15px;color:#45454f;margin-bottom:12px}
+.point .more{margin-top:auto;font-size:14px;font-weight:600;color:var(--brand)}
+.status{font-size:14px;margin:14px 0 0}
+.basics{font-size:20px;margin:32px 0 0}
+.nb{display:inline-block}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+@media (min-width:761px){main{padding-top:44px}}
+@media (max-width:760px){.points{grid-template-columns:1fr}.nav-brand span{display:none}.nav-brand,.nav-links a{white-space:nowrap}nav{padding:0 16px}.nav-links{gap:14px}.nav-links a.show-sm{display:inline}main{padding-top:40px}}
 </style>
 </head>
 <body>
-<nav><a class="nav-brand" href="/ja/">Sovereign Object OS Project</a><div class="nav-links"><a href="/ja/frameworks/" class="hide-sm">フレームワーク</a><a href="https://soosproject.ai/early-adopter" class="hide-sm">早期導入プログラム</a><a href="https://soosproject.ai/drafts" class="hide-sm">ドラフト</a><a href="/ja/" aria-current="page" class="hide-sm">日本語トップ</a><a href="/">English</a></div></nav>
+<nav><a class="nav-brand" href="/ja/">Sovereign Object OS<span> Project</span></a><div class="nav-links"><a href="/ja/frameworks/" class="show-sm">フレームワーク</a><a href="https://soosproject.ai/early-adopter" class="hide-sm">早期導入プログラム</a><a href="https://soosproject.ai/drafts" class="hide-sm">ドラフト</a><a href="/ja/" aria-current="page" class="hide-sm">日本語トップ</a><a href="/">English</a></div></nav>
 <main>
 
 <section style="margin-top:0">
 <div class="eyebrow">Sovereign Object OS</div>
-<h1>働くAIを、<br>安心して動かすためのOS</h1>
+<h1>働くAIを、<br><span class="nb">安心して</span><span class="nb">動かすためのOS</span></h1>
 <p class="lead">SOOS（ソース）は、自分で仕事を進めるAI、「AIエージェント」のための共通の土台です。AIは決められたルールの範囲で働き、大事なことは人が決め、したことは記録に残ります。</p>
 <div class="btns">
 <a class="btn" href="#about">SOOSとは</a>
+<a class="btn alt" href="https://soosproject.ai/early-adopter">早期導入プログラム（英語）</a>
 <a class="btn alt" href="mailto:tomsato@myauberge.jp">お問い合わせ</a>
+</div>
+<p class="status">現在開発中。2027年1月に、招待制で最初の開発者向け版を提供予定です。</p>
+<h2 class="basics">SOOSの4つの基本</h2>
+<div class="points">
+<a class="point" href="#about"><h3>アプリづくりに集中できる</h3><p>権限の委任、指示の範囲の管理、実行前の確認、記録。AIエージェントに必要な機能の多くを、OSが受け持ちます。</p><span class="more">OSが受け持つこと ↓</span></a>
+<a class="point" href="/ja/mission-critical/code/"><h3>プロンプト任せにしない</h3><p>次に何をするかは、プログラムが決めます。AIの答えに幅があっても、できることの範囲は変わりません。</p><span class="more">プロンプトとの違い →</span></a>
+<a class="point" href="/ja/cross-domain/"><h3><span class="nb">信頼関係のない会社とも、</span><span class="nb">つながる</span></h3><p>相手のAIの権限と記録を、おたがいに自分で確かめられる。そのための公開仕様です。</p><span class="more">会社をまたぐ取引の難しさ →</span></a>
+<a class="point" href="/ja/mission-critical/tee/"><h3>データの保護は、最初から</h3><p>データや外部サービスへの出入り口は1つ。アプリごとに守りをつくる必要はありません。</p><span class="more">データを守るしくみ →</span></a>
 </div>
 </section>
 
@@ -102,21 +123,21 @@ footer a:hover{color:var(--text)}
 
 <section id="about">
 <div class="eyebrow">02 — SOOSとは</div>
-<h2>パソコンにWindowsがあるように、<br>働くAIには共通のOSを</h2>
+<h2><span class="nb">パソコンに</span><span class="nb">Windowsがあるように、</span><br><span class="nb">働くAIには</span><span class="nb">共通のOSを</span></h2>
 <p class="narrow">パソコンのソフトは、WindowsのようなOSの上で動きます。OSが、どのソフトに何を許すかを管理するので、安心して使えます。SOOSは、同じことをAIのために行います。人の社員にとって当たり前のしくみを、AIにも用意します。</p>
 <dl class="pair">
 <div class="row head"><dt>人の社員には</dt><dd>AIには、SOOSが</dd></div>
 <div class="row"><dt>社員証</dt><dd>どのAIなのかを確認する</dd></div>
 <div class="row"><dt>就業規則・業務マニュアル</dt><dd>決められたルールの範囲で動かす</dd></div>
 <div class="row"><dt>上司の決裁</dt><dd>大事な場面では、人の承認を求める</dd></div>
-<div class="row"><dt>業務日報</dt><dd>したことを、書き換えられない形で記録する</dd></div>
+<div class="row"><dt>業務日報</dt><dd>したことを、改ざんがわかる形で記録する</dd></div>
 <div class="row"><dt>入館証の停止</dt><dd>問題があれば、AIを止める</dd></div>
 </dl>
 </section>
 
 <section id="open">
 <div class="eyebrow">03 — SOOSの特徴</div>
-<h2>1つの会社のものではない、公開の標準へ</h2>
+<h2><span class="nb">1つの会社のものではない、</span><span class="nb">公開の標準へ</span></h2>
 <div class="cards" style="margin-top:24px">
 <div class="card"><h3>設計図を公開</h3><div class="body">インターネットの国際標準を決める団体（IETF）に、仕様案を提出し、公開しています。誰でも読むことができます。</div></div>
 <div class="card"><h3>AIを選ばない</h3><div class="body">特定の会社のAIやクラウドに縛られない、中立の土台をめざしています。</div></div>
@@ -129,9 +150,9 @@ footer a:hover{color:var(--text)}
 <h2>間違いが許されない仕事ほど、必要になります</h2>
 <div class="cards two" style="margin-top:24px">
 <a class="card" href="/ja/mission-critical/"><h3>止められない現場</h3><div class="body">工場、金融、通信など。AIが手順の範囲で働き、人が最後に決めます。</div><div class="more">くわしく見る →</div></a>
-<a class="card" href="/ja/cross-domain/"><h3>会社をまたぐ取引</h3><div class="body">自社のAIが、取引先のAIと発注や契約を進めるときの安心をつくります。</div><div class="more">くわしく見る →</div></a>
+<a class="card" href="/ja/cross-domain/"><h3>会社をまたぐ取引</h3><div class="body">自社のAIが、取引先のAIと発注や契約を安心して進めるために、何が必要かを考えます。</div><div class="more">くわしく見る →</div></a>
 <a class="card" href="/ja/frameworks/vscf/"><h3>セキュリティの修正確認</h3><div class="body">「この欠陥は直ったか」を、会社どうしで証拠つきで確かめます。</div><div class="more">くわしく見る →</div></a>
-<a class="card" href="/ja/frameworks/"><h3>法律をAIが守れる形に</h3><div class="body">法律や規則を、AIが読んで守れるルールに変えます。ほかの取り組みもこちらから。</div><div class="more">くわしく見る →</div></a>
+<a class="card" href="/ja/frameworks/"><h3>法律をAIが守れる形に</h3><div class="body">法律や規則を、AIが読んで守れるルールに変えるための技術を提供します。ほかの取り組みもこちらから。</div><div class="more">くわしく見る →</div></a>
 </div>
 </section>
 

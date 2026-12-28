@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sovereign Object OS Project — open protocols for governed agentic AI</title>
-<meta name="description" content="Open protocols and an agentic AI operating system that make AI agents reliable enough to deploy at enterprise scale.">
-<meta property="og:title" content="Sovereign Object OS Project — open protocols for governed agentic AI">
-<meta property="og:description" content="Open protocols and an agentic AI operating system that make AI agents reliable enough to deploy at enterprise scale.">
+<title>Sovereign Object OS (SOOS) — the operating system for AI agents</title>
+<meta name="description" content="Build your app and let the operating system handle the agent: delegation, mandates, intent checks and audit records. Deterministic development, interoperability across untrusted domains, and data security by default.">
+<meta property="og:title" content="Sovereign Object OS (SOOS) — the operating system for AI agents">
+<meta property="og:description" content="Build your app and let the operating system handle the agent: delegation, mandates, intent checks and audit records. Deterministic development, interoperability across untrusted domains, and data security by default.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -66,13 +66,133 @@ footer .links{display:flex;gap:20px}
 footer a{color:var(--dim);text-decoration:none}
 footer a:hover{color:var(--text)}
 @media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+
+.hero h1{font-size:clamp(34px,5.4vw,52px);max-width:none;margin-bottom:14px}
+.hero .lead{font-size:clamp(17px,2.2vw,20px);max-width:720px;margin-bottom:24px}
+.status{font-size:14px;margin:14px 0 0}
+main{padding-top:44px}
+.points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.point{background:var(--brand-soft);border:1px solid #d5dcf4;border-radius:12px;padding:24px;display:flex;flex-direction:column;text-decoration:none;color:var(--text)}
+.point:hover{border-color:var(--brand)}
+.point h2{font-size:21px;line-height:1.3;margin-bottom:8px}
+.point p{font-size:15px;color:#45454f;margin-bottom:12px}
+.point .more{margin-top:auto;font-size:14px;font-weight:600;color:var(--brand)}
+.wide{max-width:760px}
+.layer{border:1px solid var(--border);border-radius:12px;padding:22px 24px}
+.layer h3{font-size:18px}
+.layer p{font-size:15px;margin:0}
+.layer.os{background:var(--brand-dark);border-color:var(--brand-dark);color:#fff}
+.layer.os p{color:#dfe5fa}
+.svc{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 20px;margin-top:18px}
+.svc li{font-size:14px;line-height:1.5;color:#dfe5fa;border-top:1px solid rgba(255,255,255,.35);padding-top:10px}
+.svc b{display:block;color:#fff;font-size:15px;font-weight:600}
+.link{text-align:center;font-size:14px;color:var(--muted);padding:9px 0}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cmp{width:100%;table-layout:fixed;border-collapse:collapse;margin:24px 0 18px;font-size:15px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:13px 16px;border-bottom:1px solid var(--border)}
+.cmp thead th{font-size:16px}
+.cmp thead td{width:24%}
+.cmp tbody th{font-weight:600;padding-left:0}
+.cmp td{color:var(--muted)}
+.cmp .us{background:var(--brand-soft);color:var(--text)}
+.facts{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin:24px 0 18px}
+.facts li{font-size:15px;color:var(--muted);border-top:2px solid var(--brand);padding-top:12px}
+.facts b{display:block;color:var(--text);font-size:16px;font-weight:600}
+.go{font-weight:600;font-size:15px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+@media (max-width:760px){.points,.facts,.out{grid-template-columns:1fr}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.cmp{font-size:14px}.cmp th,.cmp td{padding:11px 9px}main{padding-top:40px}.nav-links{gap:14px}.nav-links a{font-size:13px}nav{padding:0 16px}}
+@media (max-width:480px){.nav-links a[href="/events/"],.nav-links a[href$="/early-adopter"]{display:none}.nav-brand,.nav-links a{white-space:nowrap}.nav-brand span{display:none}}
 </style>
 </head>
 <body>
-<nav><a class="nav-brand" href="/">Sovereign Object OS Project</a><div class="nav-links"><a href="/frameworks/">Frameworks</a><a href="https://soosproject.ai/early-adopter">Early Adopters</a><a href="https://soosproject.ai/drafts" class="hide-sm">Drafts</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject" class="hide-sm">GitHub</a></div></nav>
+<nav><a class="nav-brand" href="/">Sovereign Object OS<span> Project</span></a><div class="nav-links"><a href="/frameworks/">Frameworks</a><a href="https://soosproject.ai/early-adopter">Early Adopters</a><a href="https://soosproject.ai/drafts" class="hide-sm">Drafts</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject" class="hide-sm">GitHub</a></div></nav>
 <main>
 
-<section style="margin-top:0" aria-labelledby="new-h">
+<section class="hero" style="margin-top:0">
+<div class="eyebrow">Sovereign Object OS (SOOS)</div>
+<h1>The operating system for AI agents.</h1>
+<p class="lead">You build the app. SOOS handles delegation, mandates, intent checks, human approval and audit records, so your agents can run in mission-critical environments.</p>
+<div class="btns">
+<a class="btn" href="https://soosproject.ai/early-adopter">Apply for early access</a>
+<a class="btn alt" href="/mission-critical/">How it works</a>
+<a class="btn alt" href="https://soosproject.ai/drafts">Read the specifications</a>
+</div>
+<p class="status">SOOS is in build. First developer builds go to invited early adopters in January 2027.</p>
+<div class="points">
+<a class="point" href="#services"><h2>Focus on your app</h2><p>Most of what an agent needs comes with the OS. You don't write your own delegation, mandate control, intent checks or audit trail.</p><span class="more">What the OS provides ↓</span></a>
+<a class="point" href="#deterministic"><h2>Deterministic, not prompt-driven</h2><p>Your code decides what happens next. The model reasons inside typed calls, so you can test, review and version an agent like any other software.</p><span class="more">Code compared with prompts ↓</span></a>
+<a class="point" href="#interop"><h2>Interoperable across untrusted domains</h2><p>Open protocols, designed so that another company can check your agent's authority and evidence without having to trust your word.</p><span class="more">Working between companies ↓</span></a>
+<a class="point" href="#security"><h2>Data security by default</h2><p>Protection is part of the OS, not something each app adds. Agents reach data, tools and models only through the kernel.</p><span class="more">How data is protected ↓</span></a>
+</div>
+</section>
+
+<section id="services">
+<h2>You write the app. The OS runs the agent.</h2>
+<p class="wide" style="margin-bottom:24px">Today, every team building with AI agents solves the same control problems from scratch. SOOS solves them once, as services every app can call.</p>
+<div class="layer"><h3>Your app</h3><p>Business logic, goals and success conditions, and the screens people use.</p></div>
+<div class="link">↓ calls</div>
+<div class="layer os"><h3>SOOS</h3><p>Provided by the operating system</p>
+<ul class="svc">
+<li><b>Agent identity</b>Which agent this is, and who answers for it</li>
+<li><b>Mandates and delegation</b>What it may do, and what it may pass on</li>
+<li><b>Intent checks</b>What it plans to do, checked before it acts</li>
+<li><b>Rules and limits</b>What it must never do, whatever it is told</li>
+<li><b>Human approval</b>Pausing for a person when a decision is theirs</li>
+<li><b>Stop and suspend</b>Withdrawing authority when something goes wrong</li>
+<li><b>Data access</b>Which data each agent and model may see</li>
+<li><b>Audit records</b>What was allowed, decided and done</li>
+</ul></div>
+<div class="link">↕ only through the kernel's gateway</div>
+<div class="out">
+<div class="layer"><h3>AI models</h3><p>Local or external</p></div>
+<div class="layer"><h3>Data and tools</h3><p>Databases, APIs, files, sensors</p></div>
+<div class="layer"><h3>Other companies</h3><p>Their agents and systems</p></div>
+</div>
+</section>
+
+<section id="deterministic">
+<h2>Your code decides. The model reasons inside it.</h2>
+<p class="wide">A prompt can give different results on different runs, and it can't be tested or approved like code. In SOOS, an agent is a program.</p>
+<table class="cmp">
+<thead><tr><td></td><th scope="col">Prompt-driven agent</th><th scope="col" class="us">SOOS agent</th></tr></thead>
+<tbody>
+<tr><th scope="row">What happens next</th><td>The model chooses the steps, the tools and when to stop</td><td class="us">Your code sets the steps and the stopping points</td></tr>
+<tr><th scope="row">Calling a model</th><td>Text in, text out</td><td class="us">A typed function with inputs, outputs and a contract</td></tr>
+<tr><th scope="row">An unexpected answer</th><td>May be interpreted and acted on</td><td class="us">Rejected, retried or sent to a person</td></tr>
+<tr><th scope="row">Change control</th><td>Behavior can shift when the model is updated</td><td class="us">Reviewed, versioned and tested like other software</td></tr>
+</tbody></table>
+<p class="wide">A model's answer can still vary. What your agent is able to do with that answer is fixed in code.</p>
+<a class="go" href="/mission-critical/code/">Programming agents deterministically →</a>
+</section>
+
+<section id="interop">
+<h2>Agents that work between companies that don't trust each other.</h2>
+<p class="wide">Inside one company, a single authority settles who may do what. Between two companies, nobody has that role. SOOS is built on open protocols so that each side can check for itself.</p>
+<ul class="facts">
+<li><b>Authority the other side can check</b>A signed mandate states who authorized the agent, for what, and for how long.</li>
+<li><b>Evidence that stands on its own</b>Tamper-evident records can be verified by someone outside your company.</li>
+<li><b>A stop that crosses the boundary</b>The goal is that when one side withdraws an agent's authority, the other side hears about it and stops too.</li>
+<li><b>No lock-in</b>The specifications are public IETF Internet-Drafts. Anyone can implement them, with or without our OS.</li>
+</ul>
+<p class="wide">This is the least settled part of the field. We are working on it in the open, including in the OpenID Shared Signals working group.</p>
+<a class="go" href="/cross-domain/">Why cross-domain transactions are hard →</a>
+</section>
+
+<section id="security">
+<h2>Data is protected before your app does anything.</h2>
+<p class="wide">Developers should not have to assemble data security around each agent. In the SOOS design, it is how the system starts.</p>
+<ul class="facts">
+<li><b>One way in and out</b>Every tool call, data request and model call passes through the kernel's gateway.</li>
+<li><b>No proof, no keys</b>The kernel gets the keys to your data only after it proves it is an approved, unmodified build.</li>
+<li><b>Each model sees only what it should</b>On every call, the kernel decides which model may see which data.</li>
+<li><b>Encrypted while in use</b>On confidential computing hardware, the cloud operator can't read the agent's memory.</li>
+</ul>
+<p class="wide">Runs on an air-gapped edge PC, on premises, or in the cloud. Encryption in use depends on the hardware.</p>
+<a class="go" href="/mission-critical/tee/">How confidential execution works →</a>
+</section>
+
+
+<section aria-labelledby="new-h">
 <div class="eyebrow" id="new-h">New · December 2026</div>
 <div class="cards two">
 <a class="card event-card" href="/mission-critical/"><span class="tag">Discussion</span><h3>What it takes to run AI agents in mission-critical environments</h3><div class="body">Eight key components in four stages, each with its own page: confidential execution, agent identity, code not prompts, model management, governance, agent management, audit and remediation.</div><div class="more">Read and discuss →</div></a>
@@ -84,31 +204,17 @@ footer a:hover{color:var(--text)}
 </section>
 
 <section>
-<div class="eyebrow">Sovereign Object OS Project</div>
-<h1>Open protocols and an agentic AI operating system that let AI agents run in mission-critical environments.</h1>
-<p class="lead">More control over what your agents do. More confidence in what they produce. Evidence that holds up across every organization they work with.</p>
-<div class="btns">
-<a class="btn" href="/mission-critical/">Mission-critical agents</a>
-<a class="btn alt" href="https://soosproject.ai/drafts">Browse Drafts</a>
-<a class="btn alt" href="/frameworks/">Frameworks</a>
-<a class="btn alt" href="https://soosproject.ai/early-adopter">Early Adopter Program</a>
-<a class="btn alt" href="https://soosproject.ai/stack">SOOS Stack</a>
-</div>
-<div class="analogy">
+<h2>The IETF foundation is solid. Agentic AI moved faster than anyone expected.</h2>
+<p style="max-width:760px">SCITT, WIMSE, CAEP, SSF, VDAF are excellent standards for a world of services and APIs. Nobody designed them for autonomous agents acting on consequential objects: contracts, financial instructions, bookings, medical records. That is not a criticism. It is simply where the technology went next, faster than anyone anticipated. We wrote the narrowest possible specifications to fill those gaps, building on existing IETF work wherever it fits.</p>
+<div class="analogy" style="margin-top:24px">
 <div class="analogy-eq"><span>Sovereign Object</span><span class="sep">is to agentic AI</span><span>what the IP packet</span><span class="sep">is to the internet</span></div>
 <div class="analogy-prose">The universal primitive that makes ecosystem-scale deployment possible.</div>
 </div>
-</section>
-
-<section>
-<h2>The IETF foundation is solid. Agentic AI moved faster than anyone expected.</h2>
-<p style="max-width:760px">SCITT, WIMSE, CAEP, SSF, VDAF are excellent standards for a world of services and APIs. Nobody designed them for autonomous agents acting on consequential objects: contracts, financial instructions, bookings, medical records. That is not a criticism. It is simply where the technology went next, faster than anyone anticipated. We wrote the narrowest possible specifications to fill those gaps, building on existing IETF work wherever it fits.</p>
 <div class="cards" style="margin-top:28px"><a class="card" href="https://soosproject.ai/drafts/idp"><h3>Intent Declaration</h3><div class="body">No common format exists for what an agent was authorized to do, by whom, with what scope, and for how long. Without verifiable scope, agents cannot safely be given wider authorization.</div><div class="more">IDP →</div></a><a class="card" href="https://soosproject.ai/drafts/mad"><h3>Delegation Chains</h3><div class="body">Multi-agent pipelines pass authority without attenuation, revocation, or propagation guarantees. A compromised sub-agent has no standard containment path.</div><div class="more">MAD →</div></a><a class="card" href="https://soosproject.ai/drafts/cap"><h3>Hard Behavioral Limits</h3><div class="body">No machine-readable standard exists for what an agent must never do, regardless of instruction. Jurisdiction-specific law as a package import, not a Cedar authoring problem.</div><div class="more">CAP →</div></a><a class="card" href="https://soosproject.ai/drafts/hem"><h3>Human Escalation</h3><div class="body">When an agent reaches the edge of its authorization, there is no standard protocol for pausing and transferring control to a human principal.</div><div class="more">HEM →</div></a><a class="card" href="https://soosproject.ai/drafts/gar"><h3>Full Session Audit</h3><div class="body">Existing audit standards do not cover the complete agent session lifecycle including partial completion, revocation state, recovery gates, and achievability. Debugging agent failures should not be reconstruction work.</div><div class="more">GAR →</div></a></div>
 </section>
 
 <section>
 <h2>Better control means better software.</h2>
-<p style="max-width:760px">Today, every team building with AI agents solves the same problems from scratch — how to keep agents on task, how to stop them when something goes wrong, how to know what they actually did. SOOS solves those problems once, at the right layer, as open standards anyone can use.</p>
 <p style="max-width:760px">An agent with a signed intent declaration can safely be given wider scope. An agent with progressive trust accumulation earns authorization based on its actual track record. An agent with a complete execution record is debuggable in minutes, not days. The engineering properties and the operational properties are the same properties.</p>
 <p style="max-width:760px"><strong>Open specifications, open reference code.</strong> The protocols are IETF Internet-Drafts that anyone can implement, and no implementation, including ours, is required to use them. MyAuberge K.K. builds the SOOS operating system on them and will also offer it as a managed enterprise service.</p>
 </section>
