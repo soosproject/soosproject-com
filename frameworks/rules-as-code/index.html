@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rules as Code for AI Agents — Sovereign Object OS Project</title>
-<meta name="description" content="How a rule can be published, discovered, evaluated and proved across organizations when AI agents act: four steps, three scenarios, a gap analysis and open research questions.">
+<meta name="description" content="How a rule can be published, discovered, evaluated and proved across organizations when AI agents act: who holds each part, four steps, three scenarios, a gap analysis and open research questions.">
 <meta property="og:title" content="Rules as Code for AI Agents">
-<meta property="og:description" content="How a rule can be published, discovered, evaluated and proved across organizations when AI agents act: four steps, three scenarios, a gap analysis and open research questions.">
+<meta property="og:description" content="How a rule can be published, discovered, evaluated and proved across organizations when AI agents act: who holds each part, four steps, three scenarios, a gap analysis and open research questions.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -146,7 +146,22 @@ table.status td:first-child{white-space:nowrap}
 .rac-q div{border-top:1px solid var(--border);padding-top:12px;font-size:14.5px;color:var(--muted)}
 .rac-q strong{display:block;color:var(--text)}
 .rac-t th:first-child{white-space:nowrap}
+.chain{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.3fr);margin-top:24px;align-items:stretch}
+.chain .nd{background:var(--brand);color:#fff;border-radius:12px;padding:16px 14px;font-weight:600;font-size:15px;line-height:1.4;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.chain a.nd:hover{background:var(--brand-dark)}
+.chain .nd.more{background:#fff;color:var(--text);border:1.5px dashed var(--dim)}
+.chain .ho{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.35;color:var(--text);padding:6px}
+.chain .ho::after{content:"\2192";color:var(--brand);font-size:20px;line-height:1.1}
+.joins{display:block;margin-top:12px;border-radius:12px;background:var(--brand-soft);border:1px solid #d5dcf4;padding:12px 16px;text-align:center;font-size:14.5px;color:var(--text);text-decoration:none}
+.back{margin-top:10px;text-align:center;font-size:13.5px;color:var(--muted)}
+.own{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.own article{border:1px solid var(--border);border-radius:12px;padding:20px 22px;scroll-margin-top:72px}
+.own h3{font-size:18px;margin:0 0 4px}
+.own .part{font-size:15px;color:var(--text);margin-bottom:12px}
+.own dl{display:grid;grid-template-columns:92px 1fr;gap:6px 12px;font-size:14px}
+.own dt{color:var(--dim);font-weight:600}.own dd{color:var(--muted)}
 .rac-p{max-width:760px}
+@media (max-width:760px){.chain,.own{grid-template-columns:1fr}.chain .ho::after{content:"\2193"}}
 @media (max-width:900px){.loop.four,.rac-st{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.loop.four,.rac-st,.rac-q{grid-template-columns:1fr}table.rac-t,.rac-t tbody,.rac-t tr,.rac-t td{display:block}.rac-t tr:first-child{display:none}.rac-t td{border:0;padding:3px 0}.rac-t tr{border-bottom:1px solid var(--border);padding:12px 0}.rac-t td[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--dim);font-weight:600}}
 </style>
@@ -159,7 +174,7 @@ table.status td:first-child{white-space:nowrap}
 <div class="eyebrow"><a href="/frameworks/" style="text-decoration:none">Frameworks</a> / Rules as Code</div>
 <h1>Rules as Code for AI Agents</h1>
 <p class="lead">How can a rule-maker publish a rule so that an AI agent in another organization can find it, apply it, and prove afterwards that it did?</p>
-<div class="btns"><a class="btn" href="https://github.com/TomSatoGH/rules-as-code-for-agents">Scenarios and gap analysis on GitHub</a><a class="btn alt" href="#steps">See the four steps</a><a class="btn alt" href="#next">Take part</a></div>
+<div class="btns"><a class="btn" href="https://github.com/TomSatoGH/rules-as-code-for-agents">Scenarios and gap analysis on GitHub</a><a class="btn alt" href="#chain">Find your part</a><a class="btn alt" href="#next">Take part</a></div>
 <div class="hero-meta"><span><strong>Status</strong> Early research discussion</span><span><strong>Covers</strong> laws, contracts, company policies and operating manuals</span><span><strong>Does not</strong> write or interpret law, or propose a protocol</span></div>
 </section>
 
@@ -168,6 +183,27 @@ table.status td:first-child{white-space:nowrap}
 <h2>Agents follow only the rules their operator wrote in</h2>
 <p class="rac-p">An AI agent that places orders, adjusts a machine or writes to customers has to respect rules made by many others: a government, a trading partner, the owner of the site it works on. Today each operator reads those rules, encodes its own version and builds it into its own system.</p>
 <p class="rac-p">That works inside one company. It breaks down when the rule changes, when it belongs to someone else, or when an outsider asks for proof. The rule-maker cannot see how its rule was encoded, and the other party has only the operator's word that it was applied.</p>
+</section>
+
+<section id="chain">
+<div class="eyebrow">The chain</div>
+<h2>Four groups each hold a part</h2>
+<p class="rac-p">No single group can do this alone. Each one owns a part, and depends on what the group before it hands over. Find yours.</p>
+<div class="chain">
+<a class="nd" href="#rule-makers">Regulators and other rule-makers</a><div class="ho">a rule that software can find and read</div><a class="nd" href="#platforms">Agent platform and tool developers</a><div class="ho">a check that names the rule</div><a class="nd" href="#enterprises">Application developers and enterprises</a><div class="ho">proof that others can verify</div><a class="nd more" href="#others">Auditors and the people affected</a>
+</div>
+<a class="joins" href="#standards"><strong>Standards bodies</strong> such as the IETF hold the joins: how each handover works between organizations that have never met</a>
+<p class="back">And back to the start: where a rule proved unclear or impossible to check, the rule-maker hears about it.</p>
+<div class="own">
+<article id="rule-makers"><h3>Regulators and other rule-makers</h3><p class="part">You make the rule findable and machine-readable, and you stay its only authority.</p><dl><dt>You own</dt><dd>The meaning of the rule, its versions and its dates in force</dd><dt>You need</dt><dd>A way to publish once, instead of every company encoding its own reading</dd><dt>You gain</dt><dd>Sight of how your rule is applied, and where it is unclear</dd></dl></article>
+<article id="platforms"><h3>Agent platform and tool developers</h3><p class="part">You check what the agent is about to do against the rules, outside the agent itself.</p><dl><dt>You own</dt><dd>The check before the action, and the record of it</dd><dt>You need</dt><dd>Rules from an identifiable source, in a form you do not have to interpret</dd><dt>You gain</dt><dd>One way to support many rule-makers, rather than one integration each</dd></dl></article>
+<article id="enterprises"><h3>Application developers and enterprises</h3><p class="part">You switch the rules on: which apply to your business, and when a person must decide.</p><dl><dt>You own</dt><dd>Your own policies, the choice of what the agent may do, and responsibility for the result</dd><dt>You need</dt><dd>Law, contracts and company policy to work side by side in one place</dd><dt>You gain</dt><dd>Agents you can put into real work, with an answer when a customer or auditor asks</dd></dl></article>
+<article id="standards"><h3>Standards bodies, such as the IETF</h3><p class="part">You make the handovers work between organizations, without deciding what any rule says.</p><dl><dt>You own</dt><dd>Common ways to identify, find and refer to a rule, and to prove it was checked</dd><dt>You need</dt><dd>Real scenarios from the other three groups before anyone writes a protocol</dd><dt>You gain</dt><dd>A clear engineering problem, kept apart from the policy debate</dd></dl></article>
+</div>
+<h3 id="others" style="margin-top:32px;scroll-margin-top:72px">Who else is in the chain</h3>
+<p class="rac-p">We expect more links. These are the ones we can see so far:</p>
+<ul class="plain"><li><strong>Legal-tech firms and encoders</strong> turn legal text into something software can run, between the rule-maker and the platform.</li><li><strong>Certifiers</strong> confirm that an encoded rule still means what the rule-maker intended.</li><li><strong>Model and cloud providers</strong> supply what the agent runs on, and some of the evidence.</li><li><strong>Auditors, courts and insurers</strong> rely on the proof, often years later.</li><li><strong>Customers, suppliers and citizens</strong> are the people the rule exists to protect.</li></ul>
+<p class="rac-p" style="margin-top:14px"><a href="https://github.com/TomSatoGH/rules-as-code-for-agents/issues/new/choose">Is your link missing? Tell us where you sit</a></p>
 </section>
 
 <section id="steps">

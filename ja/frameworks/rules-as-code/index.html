@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIエージェントのためのRules as Code — Sovereign Object OS Project</title>
-<meta name="description" content="AIエージェントが組織を越えてルールを見つけ、適用し、守ったことを証明するために：4つのステップ、3つのシナリオ、不足点の分析、未解決の研究課題。">
+<meta name="description" content="AIエージェントが組織を越えてルールを見つけ、適用し、守ったことを証明するために：それぞれの担い手、4つのステップ、3つのシナリオ、不足点の分析、未解決の研究課題。">
 <meta property="og:title" content="AIエージェントのためのRules as Code">
-<meta property="og:description" content="AIエージェントが組織を越えてルールを見つけ、適用し、守ったことを証明するために：4つのステップ、3つのシナリオ、不足点の分析、未解決の研究課題。">
+<meta property="og:description" content="AIエージェントが組織を越えてルールを見つけ、適用し、守ったことを証明するために：それぞれの担い手、4つのステップ、3つのシナリオ、不足点の分析、未解決の研究課題。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -147,7 +147,22 @@ body{font-family:'Inter','Noto Sans JP',system-ui,sans-serif}
 .rac-q div{border-top:1px solid var(--border);padding-top:12px;font-size:14.5px;color:var(--muted)}
 .rac-q strong{display:block;color:var(--text)}
 .rac-t th:first-child{white-space:nowrap}
+.chain{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.3fr);margin-top:24px;align-items:stretch}
+.chain .nd{background:var(--brand);color:#fff;border-radius:12px;padding:16px 14px;font-weight:600;font-size:15px;line-height:1.4;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.chain a.nd:hover{background:var(--brand-dark)}
+.chain .nd.more{background:#fff;color:var(--text);border:1.5px dashed var(--dim)}
+.chain .ho{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.35;color:var(--text);padding:6px}
+.chain .ho::after{content:"\2192";color:var(--brand);font-size:20px;line-height:1.1}
+.joins{display:block;margin-top:12px;border-radius:12px;background:var(--brand-soft);border:1px solid #d5dcf4;padding:12px 16px;text-align:center;font-size:14.5px;color:var(--text);text-decoration:none}
+.back{margin-top:10px;text-align:center;font-size:13.5px;color:var(--muted)}
+.own{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.own article{border:1px solid var(--border);border-radius:12px;padding:20px 22px;scroll-margin-top:72px}
+.own h3{font-size:18px;margin:0 0 4px}
+.own .part{font-size:15px;color:var(--text);margin-bottom:12px}
+.own dl{display:grid;grid-template-columns:92px 1fr;gap:6px 12px;font-size:14px}
+.own dt{color:var(--dim);font-weight:600}.own dd{color:var(--muted)}
 .rac-p{max-width:760px}
+@media (max-width:760px){.chain,.own{grid-template-columns:1fr}.chain .ho::after{content:"\2193"}}
 @media (max-width:900px){.loop.four,.rac-st{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.loop.four,.rac-st,.rac-q{grid-template-columns:1fr}table.rac-t,.rac-t tbody,.rac-t tr,.rac-t td{display:block}.rac-t tr:first-child{display:none}.rac-t td{border:0;padding:3px 0}.rac-t tr{border-bottom:1px solid var(--border);padding:12px 0}.rac-t td[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--dim);font-weight:600}}
 </style>
@@ -160,7 +175,7 @@ body{font-family:'Inter','Noto Sans JP',system-ui,sans-serif}
 <div class="eyebrow"><a href="/ja/frameworks/" style="text-decoration:none">フレームワーク</a> / Rules as Code</div>
 <h1>AIエージェントのための<br><span style="white-space:nowrap">Rules as Code</span></h1>
 <p class="lead">ルールを定める側が公開したルールを、別の組織のAIエージェントが見つけて適用し、守ったことを後から証明できるようにするには、何が必要でしょうか。</p>
-<div class="btns"><a class="btn" href="https://github.com/TomSatoGH/rules-as-code-for-agents">シナリオと不足点の分析（GitHub・英語）</a><a class="btn alt" href="#steps">4つのステップを見る</a><a class="btn alt" href="#next">参加する</a></div>
+<div class="btns"><a class="btn" href="https://github.com/TomSatoGH/rules-as-code-for-agents">シナリオと不足点の分析（GitHub・英語）</a><a class="btn alt" href="#chain">自分の役割を探す</a><a class="btn alt" href="#next">参加する</a></div>
 <div class="hero-meta"><span><strong>状態</strong> 初期の研究討議</span><span><strong>対象</strong> 法令、契約、社内規程、運用マニュアル</span><span><strong>行わないこと</strong> 法の作成や解釈、プロトコルの提案</span></div>
 </section>
 
@@ -169,6 +184,27 @@ body{font-family:'Inter','Noto Sans JP',system-ui,sans-serif}
 <h2>エージェントが守るのは、運用者が組み込んだルールだけ</h2>
 <p class="rac-p">発注をする、機械を調整する、顧客に連絡する。こうした仕事をするAIエージェントは、政府、取引先、作業先の施設など、さまざまな相手が定めたルールを守らなければなりません。現在は、運用者がそれぞれルールを読み、独自にコード化して、自社のシステムに組み込んでいます。</p>
 <p class="rac-p">一社の中ならそれで足ります。しかし、ルールが改正されたとき、ルールが他者のものであるとき、外部から証明を求められたときには通用しません。ルールを定めた側は、どうコード化されたかを確認できません。取引の相手も、「守りました」という運用者の言葉を信じるしかありません。</p>
+</section>
+
+<section id="chain">
+<div class="eyebrow">つながり</div>
+<h2>4つのグループが、それぞれの役割を担う</h2>
+<p class="rac-p">これは一つのグループだけでは実現できません。それぞれに担う部分があり、前のグループから渡されるものに支えられています。ご自身の役割を探してみてください。</p>
+<div class="chain">
+<a class="nd" href="#rule-makers">規制当局など、ルールを定める側</a><div class="ho">ソフトウェアが見つけて読めるルール</div><a class="nd" href="#platforms">エージェント基盤・ツールの開発者</a><div class="ho">どのルールかを示した確認</div><a class="nd" href="#enterprises">アプリケーション開発者と企業</a><div class="ho">他者が検証できる証明</div><a class="nd more" href="#others">監査人と、影響を受ける人々</a>
+</div>
+<a class="joins" href="#standards"><strong>標準化団体</strong>（IETFなど）は「つなぎ目」を担う：面識のない組織同士でも受け渡しができるようにする</a>
+<p class="back">そして出発点へ戻ります。ルールが不明確だった、確認できなかったという情報が、ルールを定めた側に届きます。</p>
+<div class="own">
+<article id="rule-makers"><h3>規制当局など、ルールを定める側</h3><p class="part">ルールを見つけられる、機械で読める形にします。ルールについての唯一の権威であることは変わりません。</p><dl><dt>担うもの</dt><dd>ルールの意味、版、有効期間</dd><dt>必要なもの</dt><dd>各社が独自に解釈してコード化するのではなく、一度の公開で済む方法</dd><dt>得るもの</dt><dd>ルールがどう適用され、どこが不明確なのかが見えること</dd></dl></article>
+<article id="platforms"><h3>エージェント基盤・ツールの開発者</h3><p class="part">エージェントがこれから行うことを、エージェントの外側でルールに照らして確認します。</p><dl><dt>担うもの</dt><dd>行動前の確認と、その記録</dd><dt>必要なもの</dt><dd>発行元が明らかで、自分で解釈しなくてよい形のルール</dd><dt>得るもの</dt><dd>相手ごとの個別対応ではなく、一つの方法で多くのルールに対応できること</dd></dl></article>
+<article id="enterprises"><h3>アプリケーション開発者と企業</h3><p class="part">ルールを有効にします。自社の業務にどれを適用し、どの場面で人が判断するかを決めます。</p><dl><dt>担うもの</dt><dd>自社の規程、エージェントに任せる範囲の決定、結果への責任</dd><dt>必要なもの</dt><dd>法令、契約、社内規程を一か所で併せて扱えること</dd><dt>得るもの</dt><dd>実際の業務に使え、顧客や監査人に問われたときに答えられるエージェント</dd></dl></article>
+<article id="standards"><h3>標準化団体（IETFなど）</h3><p class="part">ルールの内容には立ち入らず、組織間の受け渡しが機能するようにします。</p><dl><dt>担うもの</dt><dd>ルールを識別し、見つけ、参照し、確認したことを証明する共通の方法</dd><dt>必要なもの</dt><dd>プロトコルを書く前に、他の3グループから集めた現実のシナリオ</dd><dt>得るもの</dt><dd>政策の議論から切り離された、明確な技術課題</dd></dl></article>
+</div>
+<h3 id="others" style="margin-top:32px;scroll-margin-top:72px">ほかに誰がつながっているか</h3>
+<p class="rac-p">ほかにも担い手がいるはずです。現時点で見えているのは次の人々です。</p>
+<ul class="plain"><li><strong>リーガルテック企業など、コード化の担い手：</strong> ルールを定める側と基盤の間で、法令の文章をソフトウェアが実行できる形にする。</li><li><strong>認証者：</strong> コード化されたルールが、定めた側の意図どおりであることを確認する。</li><li><strong>モデル・クラウドの提供者：</strong> エージェントが動く環境と、証拠の一部を提供する。</li><li><strong>監査人、裁判所、保険会社：</strong> 多くの場合は何年も後に、証明を拠り所にする。</li><li><strong>顧客、取引先、市民：</strong> ルールが守ろうとしている人々。</li></ul>
+<p class="rac-p" style="margin-top:14px"><a href="https://github.com/TomSatoGH/rules-as-code-for-agents/issues/new/choose">ご自身の立場が載っていない場合は、お知らせください</a></p>
 </section>
 
 <section id="steps">
