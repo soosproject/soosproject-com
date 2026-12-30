@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェントのためのRules as Code — Sovereign Object OS Project</title>
+<meta name="description" content="AIエージェントが組織を越えてルールを見つけ、適用し、守ったことを証明するために：4つのステップ、3つのシナリオ、不足点の分析、未解決の研究課題。">
+<meta property="og:title" content="AIエージェントのためのRules as Code">
+<meta property="og:description" content="AIエージェントが組織を越えてルールを見つけ、適用し、守ったことを証明するために：4つのステップ、3つのシナリオ、不足点の分析、未解決の研究課題。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#3451b2;--brand-dark:#2a3f8f;--brand-soft:#eef1fb;--bg:#fff;--surface:#f6f6f7;--border:#e2e2e5;--text:#1b1b1f;--muted:#5f5f6b;--dim:#8a8a96;
+--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{font-size:16px;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--brand)}
+nav{border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+.nav-brand{font-weight:600;font-size:15px;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+main{flex:1;max-width:960px;margin:0 auto;padding:64px 24px 80px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:20px;max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin-bottom:32px}
+p{color:var(--muted);margin-bottom:14px}
+p strong{color:var(--text)}
+section{margin-top:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.alt{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.alt:hover{border-color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--brand)}
+.card .body{font-size:14px;color:var(--muted);line-height:1.65}
+.card .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--brand)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.event-card{background:var(--brand-soft);border-color:#d5dcf4}
+.analogy{background:var(--brand-soft);border-radius:12px;padding:20px 24px;max-width:640px;margin-top:40px}
+.analogy-eq{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brand);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.analogy-eq .sep{color:var(--dim)}
+.analogy-prose{font-size:15px;color:var(--text)}
+.details{border-top:1px solid var(--border);margin:24px 0}
+.row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.row dt{color:var(--dim);font-weight:600}
+.row dd{color:var(--text)}
+ul.sessions{list-style:none;display:grid;gap:10px;margin:16px 0 8px}
+ul.sessions li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:15px}
+ul.sessions li span{display:block;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--dim);font-style:italic}
+hr{border:0;border-top:1px solid var(--border);margin:56px 0}
+.form-row{display:flex;max-width:460px;border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.form-row input{flex:1;border:0;padding:0 18px;min-height:44px;font:inherit;font-size:14px;outline:none}
+.form-row button{border:0;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 20px;cursor:pointer}
+.form-row button:hover{background:var(--brand-dark)}
+.form-caption{font-size:12px;color:var(--dim);margin-top:8px}
+.form-msg{display:none;font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+footer .links{display:flex;gap:20px}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+</style>
+<style>
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 10px}
+table.layers{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}
+table.layers th,table.layers td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+table.layers th{color:var(--dim);font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--dim);margin:22px 0 0}
+.hero-meta span strong{color:var(--text);font-weight:600}
+blockquote.chain{border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 12px 12px 0;padding:18px 22px;font-size:17px;line-height:1.6;color:var(--text);max-width:760px;margin:18px 0}
+ul.plain{margin:10px 0 0 20px;color:var(--muted);font-size:15px;display:grid;gap:6px;max-width:760px}
+ul.plain strong{color:var(--text)}
+.stack{display:grid;grid-template-columns:1fr 64px 64px 64px;gap:10px;margin-top:24px;max-width:860px}
+.stack .layers{display:grid;gap:6px}
+.lay{display:grid;grid-template-columns:34px 130px 1fr;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:14px}
+.lay .n{font-family:var(--mono);color:var(--brand);font-weight:500}
+.lay .name{font-weight:600;color:var(--text)}
+.lay .ask{color:var(--muted)}
+.lay.g-claim{background:#fff}
+.lay.g-record{background:var(--brand-soft);border-color:#d5dcf4}
+.cross{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;font-size:14px;letter-spacing:.04em}
+.cross.c2{background:#5a6fc4}.cross.c3{background:#8090d4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border);vertical-align:-1px;margin-right:6px}
+ol.walk{counter-reset:w;list-style:none;display:grid;gap:8px;margin-top:16px;max-width:760px}
+ol.walk li{counter-increment:w;display:grid;grid-template-columns:30px 110px 1fr;gap:10px;font-size:15px;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--border)}
+ol.walk li::before{content:counter(w);font-family:var(--mono);color:var(--brand)}
+ol.walk li b{color:var(--text)}
+.grades td:first-child{font-family:var(--mono);font-weight:500;color:var(--brand);white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.rule{border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.rule h3{font-size:16px}
+.rule p{font-size:14.5px;margin:6px 0 0}
+.rule .badge{margin-bottom:8px}
+.player{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.player h3{font-size:16px}
+.player p{font-size:14px;margin:6px 0 0}
+.player .gets,.player .asks{font-size:14px;color:var(--muted);margin-top:8px}
+.player .gets b,.player .asks b{color:var(--text);font-weight:600}
+.player.wide{grid-column:1/-1;background:var(--brand-soft);border-color:#d5dcf4}
+.player.wide h3{font-size:18px}
+.player.wide ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.player.wide ul b{color:var(--text)}
+table.status td:nth-child(3){white-space:nowrap}
+.st{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;padding:2px 8px}
+.st.prod{background:#e5f4e4;color:#24663a}.st.draft{background:#f9eeda;color:#8a5a00}.st.gap{background:#fbebeb;color:#9b2c2c}
+@media (max-width:760px){.stack{grid-template-columns:1fr 40px 40px 40px}.lay{grid-template-columns:26px 1fr}.lay .ask{grid-column:2}.rules{grid-template-columns:1fr}ol.walk li{grid-template-columns:24px 1fr}ol.walk li span{grid-column:2}}
+</style>
+<style>
+.loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.stage{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--surface);display:flex;flex-direction:column;gap:4px}
+.stage.inc{background:var(--brand-soft);border-color:#d5dcf4}
+.stage .n{font-family:var(--mono);font-size:12px;color:var(--brand);letter-spacing:.08em}
+.stage h3{font-size:17px;margin:0}
+.stage .by{font-size:13.5px;color:var(--text)}
+.stage .ask{font-size:13.5px;color:var(--muted)}
+.keybar{margin-top:12px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:600;padding:10px 16px;text-align:center}
+table.status td:first-child{white-space:nowrap}
+.keybar span{font-weight:400;opacity:.85}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.controls .rule ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.controls .rule ul b{color:var(--text)}
+body{font-family:'Inter','Noto Sans JP',system-ui,sans-serif}
+@media (max-width:760px){.loop,.controls{grid-template-columns:1fr}table.status td:nth-child(3){white-space:normal}}
+</style>
+<style>
+.loop.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stage .st{align-self:flex-start;margin-top:auto}
+.stage .ask{margin-bottom:10px}
+.rac-sc{border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-top:16px}
+.rac-sc h3{font-size:18px;margin-bottom:6px}
+.rac-sc>p{font-size:15px;margin-bottom:12px;max-width:760px}
+.rac-sc .rq{color:var(--text)}
+.rac-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--border)}
+.rac-st div{padding:12px 14px 0 0;font-size:14px;color:var(--muted)}
+.rac-st b{display:block;color:var(--text);font-size:13px;margin-bottom:2px}
+.rac-st .hard b{color:#9b2c2c}
+.rac-t td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
+.rac-q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin-top:20px;max-width:900px}
+.rac-q div{border-top:1px solid var(--border);padding-top:12px;font-size:14.5px;color:var(--muted)}
+.rac-q strong{display:block;color:var(--text)}
+.rac-t th:first-child{white-space:nowrap}
+.rac-p{max-width:760px}
+@media (max-width:900px){.loop.four,.rac-st{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.loop.four,.rac-st,.rac-q{grid-template-columns:1fr}table.rac-t,.rac-t tbody,.rac-t tr,.rac-t td{display:block}.rac-t tr:first-child{display:none}.rac-t td{border:0;padding:3px 0}.rac-t tr{border-bottom:1px solid var(--border);padding:12px 0}.rac-t td[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--dim);font-weight:600}}
+</style>
+</head>
+<body>
+<nav><a class="nav-brand" href="/ja/">Sovereign Object OS Project</a><div class="nav-links"><a href="/ja/frameworks/" aria-current="page">フレームワーク</a><a href="https://soosproject.ai/early-adopter">早期導入プログラム</a><a href="https://soosproject.ai/drafts" class="hide-sm">ドラフト</a><a href="/ja/">日本語トップ</a><a href="/frameworks/rules-as-code/">English</a></div></nav>
+<main>
+
+<section style="margin-top:0">
+<div class="eyebrow"><a href="/ja/frameworks/" style="text-decoration:none">フレームワーク</a> / Rules as Code</div>
+<h1>AIエージェントのための<br><span style="white-space:nowrap">Rules as Code</span></h1>
+<p class="lead">ルールを定める側が公開したルールを、別の組織のAIエージェントが見つけて適用し、守ったことを後から証明できるようにするには、何が必要でしょうか。</p>
+<div class="btns"><a class="btn" href="https://github.com/TomSatoGH/rules-as-code-for-agents">シナリオと不足点の分析（GitHub・英語）</a><a class="btn alt" href="#steps">4つのステップを見る</a><a class="btn alt" href="#next">参加する</a></div>
+<div class="hero-meta"><span><strong>状態</strong> 初期の研究討議</span><span><strong>対象</strong> 法令、契約、社内規程、運用マニュアル</span><span><strong>行わないこと</strong> 法の作成や解釈、プロトコルの提案</span></div>
+</section>
+
+<section id="question">
+<div class="eyebrow">問い</div>
+<h2>エージェントが守るのは、運用者が組み込んだルールだけ</h2>
+<p class="rac-p">発注をする、機械を調整する、顧客に連絡する。こうした仕事をするAIエージェントは、政府、取引先、作業先の施設など、さまざまな相手が定めたルールを守らなければなりません。現在は、運用者がそれぞれルールを読み、独自にコード化して、自社のシステムに組み込んでいます。</p>
+<p class="rac-p">一社の中ならそれで足ります。しかし、ルールが改正されたとき、ルールが他者のものであるとき、外部から証明を求められたときには通用しません。ルールを定めた側は、どうコード化されたかを確認できません。取引の相手も、「守りました」という運用者の言葉を信じるしかありません。</p>
+</section>
+
+<section id="steps">
+<div class="eyebrow">4つのステップ</div>
+<h2>ルールの公開から、守ったことの証明まで</h2>
+<div class="loop four">
+<div class="stage"><span class="n">1</span><h3>公開（Publish）</h3><p class="by">発行者と版を検証できる形でルールを出す</p><p class="ask">誰のルールで、今有効なのはどの版か。</p><span class="st draft">部品はある</span></div>
+<div class="stage"><span class="n">2</span><h3>発見（Discover）</h3><p class="by">その行動に適用されるルールを見つける</p><p class="ask">誰のために、誰を相手に、どこで行動するのか。</p><span class="st gap">最大の不足</span></div>
+<div class="stage"><span class="n">3</span><h3>評価（Evaluate）</h3><p class="by">行動をルールに照らして確認する</p><p class="ask">許可か、禁止か、判断が必要か。</p><span class="st prod">一部は成熟</span></div>
+<div class="stage"><span class="n">4</span><h3>証明（Prove）</h3><p class="by">行動の前にルールを確認したことを記録する</p><p class="ask">どちらの当事者も信頼しない第三者が検証できるか。</p><span class="st draft">部品はある</span></div>
+</div>
+<p class="rac-p" style="margin-top:16px"><strong>はっきりさせておくべき限界。</strong>記録で証明できるのは、確認を行ったことまでです。確認の結果が正しかったことまでは証明できません。</p>
+</section>
+
+<section id="scenarios">
+<div class="eyebrow">シナリオ</div>
+<h2>つまずく場所が異なる3つの例</h2>
+<p class="rac-p">企業とエージェントは架空のものです。それぞれの例で最も大きくつまずくステップを赤で示しています。</p>
+
+<article class="rac-sc">
+<h3>購買エージェントが支払条件を決める</h3>
+<p>製造業者のエージェントが、日本の小規模な取引先に発注します。取適法の対象となる取引では、受領日から60日以内の、できる限り短い期間内に支払期日を定めなければなりません。この法律は2026年1月1日に改正・施行されました。</p>
+<div class="rac-st">
+<div class="hard"><b>公開</b>2025年に設定されたエージェントは古いルールのまま動き続け、改正を知る手段がありません。</div>
+<div><b>発見</b>法律が適用されるかどうかは、従業員数など、取引先の情報によって決まります。</div>
+<div><b>評価</b>「60日以内」は計算できますが、「できる限り短い期間内」は計算できません。</div>
+<div><b>証明</b>システムに残るのは注文の記録で、確認したルールやその版は残りません。</div>
+</div>
+</article>
+
+<article class="rac-sc">
+<h3>保守エージェントが他社の工場で作業する</h3>
+<p>設備メーカーのエージェントが、顧客の機械の設定値を変更しようとします。顧客の運用マニュアルでは、当直責任者の承認が必要です。</p>
+<div class="rac-st">
+<div><b>公開</b>マニュアルは社外秘の文書で、頻繁に改訂されます。</div>
+<div class="hard"><b>発見</b>エージェントの運用者はこのルールを見たことがなく、適用されることをエージェントに伝える仕組みもありません。</div>
+<div><b>評価</b>メーカーの方針は「すぐ対応」、工場の方針は「承認を待つ」。どちらを優先するかを、行動の前に決める必要があります。</div>
+<div><b>証明</b>2社が別々に記録を持ち、内容が一致しないことがあります。</div>
+</div>
+</article>
+
+<article class="rac-sc">
+<h3>督促エージェントが顧客に連絡する</h3>
+<p>企業のエージェントが、支払いの遅れている顧客に連絡します。ルールは「人に不当な圧力をかけてはならない」です。</p>
+<div class="rac-st">
+<div><b>公開</b>ルールは一文だけです。判定方法は各社が独自に作っています。</div>
+<div><b>発見</b>多くの場合、エージェントのプロンプトに書かれています。</div>
+<div class="hard"><b>評価</b>判定基準、別のモデル、または人の判断が必要です。一通ごとには問題がなくても、会話全体では違反になることがあります。</div>
+<div><b>証明</b>計算で出た「適合」も、モデルの推測による「適合」も、同じ「適合」として記録されます。</div>
+</div>
+</article>
+<p style="margin-top:16px"><a href="https://github.com/TomSatoGH/rules-as-code-for-agents/tree/main/scenarios">シナリオの全文を読む（英語）</a></p>
+</section>
+
+<section id="gaps">
+<div class="eyebrow">不足点の分析</div>
+<h2>すでにあるもの、足りないもの</h2>
+<p class="rac-p">多くの部品はすでに存在し、それらを置き換えるつもりはありません。特に、機械的に判定できるルールのための新しいエンジンは不要です。足りないのは、主にステップの間をつなぐ部分です。</p>
+<table class="layers rac-t">
+<tr><th>ステップ</th><th>既存の取り組み</th><th>足りないもの</th></tr>
+<tr><td>公開</td><td data-l="既存の取り組み">Akoma Ntoso、LegalRuleML、ELI、OSCAL、OECDのLaw as Code、SCITT</td><td data-l="足りないもの">法律、契約、マニュアルのどれにも使える、ルールの最小限の記述（発行者、版、有効期間）</td></tr>
+<tr><td>発見</td><td data-l="既存の取り組み">AIPREF、ODRL、OAuth、WIMSEが、それぞれ隣接する課題を扱う</td><td data-l="足りないもの">この行動にどのルールが適用されるかを尋ね、矛盾を解決する方法。一つの登録簿がすべてを左右する形は避ける</td></tr>
+<tr><td>評価</td><td data-l="既存の取り組み">Cedar、OPA、XACML、AuthZEN</td><td data-l="足りないもの">判定結果から公開されたルールへのつながりと、判断を要するルールの扱い方</td></tr>
+<tr><td>証明</td><td data-l="既存の取り組み">SCITT、RATS、提案中のAUDIT</td><td data-l="足りないもの">「行動Aの前に、ルールXの版Yを、この方法で評価した」と示す共通の方法</td></tr>
+</table>
+<p class="note" style="margin-top:12px">2026年12月時点の編集者による初期の見解で、記載した団体やプロジェクトの立場を示すものではありません。<a href="https://github.com/TomSatoGH/rules-as-code-for-agents/blob/main/gap-analysis.md">分析の全文と出典（英語）</a></p>
+</section>
+
+<section id="questions">
+<div class="eyebrow">未解決の問い</div>
+<h2>研究で最初に答えるべきこと</h2>
+<div class="rac-q">
+<div><strong>忠実性</strong>コード化されたルールが、定めた側の意図と一致していることをどう示すか。</div>
+<div><strong>版の管理</strong>行動の時点で有効だったのはどの版か。</div>
+<div><strong>矛盾</strong>利用者、運用者、現場のルールが異なるとき、どれを優先するか。</div>
+<div><strong>判断</strong>判定基準や別のモデルで決められることは何で、専門家が必要なことは何か。</div>
+<div><strong>強制</strong>モデルの中、その周辺のソフトウェア、さらに外側で、それぞれ何を担うべきか。</div>
+<div><strong>証拠</strong>確認が行動より先だったことを示す、最小限の記録とは何か。</div>
+</div>
+<p style="margin-top:18px"><a href="https://github.com/TomSatoGH/rules-as-code-for-agents/blob/main/research-questions.md">8つの研究課題をすべて見る（英語）</a></p>
+</section>
+
+<section id="next">
+<div class="eyebrow">今後</div>
+<h2>現状と参加の方法</h2>
+<dl class="details">
+<div class="row"><dt>これまで</dt><dd>2026年11月19日、サンフランシスコのIETF 127でサイドミーティングを開催。主催はTom Sato（マイオーベルジュ株式会社）とSteven Mih（Action State）。現地とリモートで約40名が参加</dd></div>
+<div class="row"><dt>次</dt><dd>2027年3月のIETF 128（クアラルンプール）に向けて、シナリオと不足点の分析をIRTFでの研究討議に持ち込む。検討の場は未定</dd></div>
+<div class="row"><dt>募集</dt><dd>ルールを定める側、コンプライアンス担当者、エージェント開発者からのシナリオ。分析への訂正。法情報学の研究者</dd></div>
+</dl>
+<div class="btns"><a class="btn" href="https://github.com/TomSatoGH/rules-as-code-for-agents/issues/new/choose">シナリオや訂正を送る</a><a class="btn alt" href="mailto:tomsato@myauberge.jp?subject=Rules%20as%20Code">tomsato@myauberge.jp にメール</a><a class="btn alt" href="/ja/frameworks/">フレームワーク一覧</a></div>
+<p class="note" style="margin-top:28px">参加にも実装にも、SOOSを含む特定の製品は必要ありません。このページは便宜上SOOSプロジェクトが掲載しているもので、標準化団体や他の組織による推奨を意味しません。IETFのサイドミーティングはIETFの公式会合ではありません。支払条件のシナリオは<a href="https://www.gov-online.go.jp/article/202511/entry-9983.html">政府広報オンラインの解説</a>を簡略化したもので、法的助言ではありません。最終更新：2026年12月30日。</p>
+</section>
+
+</main>
+<footer>
+<div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/frameworks/">Frameworks</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
+</footer>
+</body>
+</html>
