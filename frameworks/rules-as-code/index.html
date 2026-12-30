@@ -258,6 +258,21 @@ table.status td:first-child{white-space:nowrap}
 <p style="margin-top:16px"><a href="https://github.com/TomSatoGH/rules-as-code-for-agents/tree/main/scenarios">Read the scenarios in full</a></p>
 </section>
 
+<section id="sandbox">
+<div class="eyebrow">The larger picture</div>
+<h2>A sandbox controls what an agent can reach. A rule says what it may do there</h2>
+<p class="rac-p">Agent sandboxes now enforce policy outside the agent: which files it can read, which networks it can call, which keys it never sees. That is the right foundation. Rules as Code starts at the next question. Take the buying agent:</p>
+<table class="layers rac-t rac-s">
+<tr><th></th><th>Sandbox policy</th><th>Rule</th></tr>
+<tr class="sb"><td class="q">The question</td><td data-l="Sandbox policy">May this agent call the ordering system?</td><td data-l="Rule">May this order be paid in 90 days?</td></tr>
+<tr class="sb"><td class="q">Who writes it</td><td data-l="Sandbox policy">The operator</td><td data-l="Rule">A legislature, a trading partner or a site owner</td></tr>
+<tr class="sb"><td class="q">What it looks at</td><td data-l="Sandbox policy">Files, processes, network and API requests</td><td data-l="Rule">What the action means, and facts about the other party</td></tr>
+<tr class="sb"><td class="q">When it changes</td><td data-l="Sandbox policy">When the operator edits it</td><td data-l="Rule">When the rule-maker amends it</td></tr>
+</table>
+<p class="rac-p" style="margin-top:16px">An order that breaks the payment law can pass every sandbox check, because calling the ordering system is allowed. The two fit together: the sandbox is where a rule can be enforced, and the rule tells the sandbox what to enforce, on whose authority and in which version.</p>
+<p><a href="https://github.com/TomSatoGH/rules-as-code-for-agents/blob/main/gap-analysis.md#sandboxes-and-rules">How this fits with existing sandboxes</a></p>
+</section>
+
 <section id="gaps">
 <div class="eyebrow">Gap analysis</div>
 <h2>What exists, and what is missing</h2>
@@ -266,7 +281,7 @@ table.status td:first-child{white-space:nowrap}
 <tr><th>Step</th><th>Existing work</th><th>What is missing</th></tr>
 <tr><td>Publish</td><td data-l="Existing work">Akoma Ntoso, LegalRuleML, ELI, OSCAL, OECD Law as Code, SCITT</td><td data-l="What is missing">A minimum description of a rule set (issuer, version, dates in force) that suits a law, a contract and a manual alike</td></tr>
 <tr><td>Discover</td><td data-l="Existing work">AIPREF, ODRL, OAuth and WIMSE each cover a neighbouring problem</td><td data-l="What is missing">A way to ask which rules apply to this action, and to settle conflicts, without one directory becoming a gatekeeper</td></tr>
-<tr><td>Evaluate</td><td data-l="Existing work">Cedar, OPA, XACML, AuthZEN</td><td data-l="What is missing">A link from the decision back to the published rule, and a way to handle rules that need judgment</td></tr>
+<tr><td>Evaluate</td><td data-l="Existing work">Cedar, OPA, XACML, AuthZEN, agent sandboxes</td><td data-l="What is missing">A link from the decision back to the published rule, and a way to handle rules that need judgment</td></tr>
 <tr><td>Prove</td><td data-l="Existing work">SCITT, RATS, the proposed AUDIT work</td><td data-l="What is missing">A common way to say "rule set X, version Y was evaluated, by this method, before action A"</td></tr>
 </table>
 <p class="note" style="margin-top:12px">The editor's initial reading, December 2026; not the position of any group or project named. <a href="https://github.com/TomSatoGH/rules-as-code-for-agents/blob/main/gap-analysis.md">Full analysis and sources</a></p>
