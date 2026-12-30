@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules as Code for AI Agents — Sovereign Object OS Project</title>
+<meta name="description" content="How a rule can be published, discovered, evaluated and proved across organizations when AI agents act: who holds each part, four steps, three scenarios, a gap analysis and open research questions.">
+<meta property="og:title" content="Rules as Code for AI Agents">
+<meta property="og:description" content="How a rule can be published, discovered, evaluated and proved across organizations when AI agents act: who holds each part, four steps, three scenarios, a gap analysis and open research questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#3451b2;--brand-dark:#2a3f8f;--brand-soft:#eef1fb;--bg:#fff;--surface:#f6f6f7;--border:#e2e2e5;--text:#1b1b1f;--muted:#5f5f6b;--dim:#8a8a96;
+--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{font-size:16px;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--brand)}
+nav{border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+.nav-brand{font-weight:600;font-size:15px;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+main{flex:1;max-width:960px;margin:0 auto;padding:64px 24px 80px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:20px;max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin-bottom:32px}
+p{color:var(--muted);margin-bottom:14px}
+p strong{color:var(--text)}
+section{margin-top:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.alt{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.alt:hover{border-color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--brand)}
+.card .body{font-size:14px;color:var(--muted);line-height:1.65}
+.card .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--brand)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.event-card{background:var(--brand-soft);border-color:#d5dcf4}
+.analogy{background:var(--brand-soft);border-radius:12px;padding:20px 24px;max-width:640px;margin-top:40px}
+.analogy-eq{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brand);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.analogy-eq .sep{color:var(--dim)}
+.analogy-prose{font-size:15px;color:var(--text)}
+.details{border-top:1px solid var(--border);margin:24px 0}
+.row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.row dt{color:var(--dim);font-weight:600}
+.row dd{color:var(--text)}
+ul.sessions{list-style:none;display:grid;gap:10px;margin:16px 0 8px}
+ul.sessions li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:15px}
+ul.sessions li span{display:block;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--dim);font-style:italic}
+hr{border:0;border-top:1px solid var(--border);margin:56px 0}
+.form-row{display:flex;max-width:460px;border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.form-row input{flex:1;border:0;padding:0 18px;min-height:44px;font:inherit;font-size:14px;outline:none}
+.form-row button{border:0;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 20px;cursor:pointer}
+.form-row button:hover{background:var(--brand-dark)}
+.form-caption{font-size:12px;color:var(--dim);margin-top:8px}
+.form-msg{display:none;font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+footer .links{display:flex;gap:20px}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+</style>
+<style>
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 10px}
+table.layers{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}
+table.layers th,table.layers td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+table.layers th{color:var(--dim);font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--dim);margin:22px 0 0}
+.hero-meta span strong{color:var(--text);font-weight:600}
+blockquote.chain{border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 12px 12px 0;padding:18px 22px;font-size:17px;line-height:1.6;color:var(--text);max-width:760px;margin:18px 0}
+ul.plain{margin:10px 0 0 20px;color:var(--muted);font-size:15px;display:grid;gap:6px;max-width:760px}
+ul.plain strong{color:var(--text)}
+.stack{display:grid;grid-template-columns:1fr 64px 64px 64px;gap:10px;margin-top:24px;max-width:860px}
+.stack .layers{display:grid;gap:6px}
+.lay{display:grid;grid-template-columns:34px 130px 1fr;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:14px}
+.lay .n{font-family:var(--mono);color:var(--brand);font-weight:500}
+.lay .name{font-weight:600;color:var(--text)}
+.lay .ask{color:var(--muted)}
+.lay.g-claim{background:#fff}
+.lay.g-record{background:var(--brand-soft);border-color:#d5dcf4}
+.cross{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;font-size:14px;letter-spacing:.04em}
+.cross.c2{background:#5a6fc4}.cross.c3{background:#8090d4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border);vertical-align:-1px;margin-right:6px}
+ol.walk{counter-reset:w;list-style:none;display:grid;gap:8px;margin-top:16px;max-width:760px}
+ol.walk li{counter-increment:w;display:grid;grid-template-columns:30px 110px 1fr;gap:10px;font-size:15px;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--border)}
+ol.walk li::before{content:counter(w);font-family:var(--mono);color:var(--brand)}
+ol.walk li b{color:var(--text)}
+.grades td:first-child{font-family:var(--mono);font-weight:500;color:var(--brand);white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.rule{border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.rule h3{font-size:16px}
+.rule p{font-size:14.5px;margin:6px 0 0}
+.rule .badge{margin-bottom:8px}
+.player{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.player h3{font-size:16px}
+.player p{font-size:14px;margin:6px 0 0}
+.player .gets,.player .asks{font-size:14px;color:var(--muted);margin-top:8px}
+.player .gets b,.player .asks b{color:var(--text);font-weight:600}
+.player.wide{grid-column:1/-1;background:var(--brand-soft);border-color:#d5dcf4}
+.player.wide h3{font-size:18px}
+.player.wide ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.player.wide ul b{color:var(--text)}
+table.status td:nth-child(3){white-space:nowrap}
+.st{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;padding:2px 8px}
+.st.prod{background:#e5f4e4;color:#24663a}.st.draft{background:#f9eeda;color:#8a5a00}.st.gap{background:#fbebeb;color:#9b2c2c}
+@media (max-width:760px){.stack{grid-template-columns:1fr 40px 40px 40px}.lay{grid-template-columns:26px 1fr}.lay .ask{grid-column:2}.rules{grid-template-columns:1fr}ol.walk li{grid-template-columns:24px 1fr}ol.walk li span{grid-column:2}}
+</style>
+<style>
+.loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.stage{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--surface);display:flex;flex-direction:column;gap:4px}
+.stage.inc{background:var(--brand-soft);border-color:#d5dcf4}
+.stage .n{font-family:var(--mono);font-size:12px;color:var(--brand);letter-spacing:.08em}
+.stage h3{font-size:17px;margin:0}
+.stage .by{font-size:13.5px;color:var(--text)}
+.stage .ask{font-size:13.5px;color:var(--muted)}
+.keybar{margin-top:12px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:600;padding:10px 16px;text-align:center}
+table.status td:first-child{white-space:nowrap}
+.keybar span{font-weight:400;opacity:.85}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.controls .rule ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.controls .rule ul b{color:var(--text)}
+@media (max-width:760px){.loop,.controls{grid-template-columns:1fr}table.status td:nth-child(3){white-space:normal}}
+</style>
+<style>
+.loop.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stage .st{align-self:flex-start;margin-top:auto}
+.stage .ask{margin-bottom:10px}
+.rac-sc{border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-top:16px}
+.rac-sc h3{font-size:18px;margin-bottom:6px}
+.rac-sc>p{font-size:15px;margin-bottom:12px;max-width:760px}
+.rac-sc .rq{color:var(--text)}
+.rac-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--border)}
+.rac-st div{padding:12px 14px 0 0;font-size:14px;color:var(--muted)}
+.rac-st b{display:block;color:var(--text);font-size:13px;margin-bottom:2px}
+.rac-st .hard b{color:#9b2c2c}
+.rac-t td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
+.rac-q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin-top:20px;max-width:900px}
+.rac-q div{border-top:1px solid var(--border);padding-top:12px;font-size:14.5px;color:var(--muted)}
+.rac-q strong{display:block;color:var(--text)}
+.rac-t th:first-child{white-space:nowrap}
+.chain{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.3fr);margin-top:24px;align-items:stretch}
+.chain .nd{background:var(--brand);color:#fff;border-radius:12px;padding:16px 14px;font-weight:600;font-size:15px;line-height:1.4;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.chain a.nd:hover{background:var(--brand-dark)}
+.chain .nd.more{background:#fff;color:var(--text);border:1.5px dashed var(--dim)}
+.chain .ho{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.35;color:var(--text);padding:6px}
+.chain .ho::after{content:"\2192";color:var(--brand);font-size:20px;line-height:1.1}
+.joins{display:block;margin-top:12px;border-radius:12px;background:var(--brand-soft);border:1px solid #d5dcf4;padding:12px 16px;text-align:center;font-size:14.5px;color:var(--text);text-decoration:none}
+.back{margin-top:10px;text-align:center;font-size:13.5px;color:var(--muted)}
+.own{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.own article{border:1px solid var(--border);border-radius:12px;padding:20px 22px;scroll-margin-top:72px}
+.own h3{font-size:18px;margin:0 0 4px}
+.own .part{font-size:15px;color:var(--text);margin-bottom:12px}
+.own dl{display:grid;grid-template-columns:92px 1fr;gap:6px 12px;font-size:14px}
+.own dt{color:var(--dim);font-weight:600}.own dd{color:var(--muted)}
+.pic{margin:26px 0 14px}.pic svg{display:block;width:100%;height:auto;font-family:inherit}.pic .pic-n{display:none;max-width:400px;margin:0 auto}
+@media (max-width:760px){.pic .pic-w{display:none}.pic .pic-n{display:block}}
+.rac-p{max-width:760px}
+@media (max-width:760px){.chain,.own{grid-template-columns:1fr}.chain .ho::after{content:"\2193"}}
+@media (max-width:900px){.loop.four,.rac-st{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.loop.four,.rac-st,.rac-q{grid-template-columns:1fr}table.rac-t,.rac-t tbody,.rac-t tr,.rac-t td{display:block}.rac-t tr:first-child{display:none}.rac-t td{border:0;padding:3px 0}.rac-t tr{border-bottom:1px solid var(--border);padding:12px 0}.rac-t td[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--dim);font-weight:600}}
+</style>
+</head>
+<body>
+<nav><a class="nav-brand" href="/">Sovereign Object OS Project</a><div class="nav-links"><a href="/frameworks/" aria-current="page">Frameworks</a><a href="https://soosproject.ai/early-adopter">Early Adopters</a><a href="https://soosproject.ai/drafts" class="hide-sm">Drafts</a><a href="/events/">Events</a><a href="/ja/frameworks/rules-as-code/">日本語</a><a href="https://github.com/soosproject" class="hide-sm">GitHub</a></div></nav>
+<main>
+
+<section style="margin-top:0">
+<div class="eyebrow"><a href="/frameworks/" style="text-decoration:none">Frameworks</a> / Rules as Code</div>
+<h1>Rules as Code for AI Agents</h1>
+<p class="lead">How can a rule-maker publish a rule so that an AI agent in another organization can find it, apply it, and prove afterwards that it did?</p>
+<div class="btns"><a class="btn" href="https://github.com/TomSatoGH/rules-as-code-for-agents">Scenarios and gap analysis on GitHub</a><a class="btn alt" href="#chain">Find your part</a><a class="btn alt" href="#next">Take part</a></div>
+<div class="hero-meta"><span><strong>Status</strong> Early research discussion</span><span><strong>Covers</strong> laws, contracts, company policies and operating manuals</span><span><strong>Does not</strong> write or interpret law, or propose a protocol</span></div>
+</section>
+
+<section id="question">
+<div class="eyebrow">The question</div>
+<h2>Agents follow only the rules their operator wrote in</h2>
+<p class="rac-p">An AI agent that places orders, adjusts a machine or writes to customers has to respect rules made by many others: a government, a trading partner, the owner of the site it works on. Today each operator reads those rules, encodes its own version and builds it into its own system.</p>
+<p class="rac-p">That works inside one company. It breaks down when the rule changes, when it belongs to someone else, or when an outsider asks for proof. The rule-maker cannot see how its rule was encoded, and the other party has only the operator's word that it was applied.</p>
+</section>
+
+<section id="chain">
+<div class="eyebrow">The chain</div>
+<h2>Four groups each hold a part</h2>
+<p class="rac-p">No single group can do this alone. Each one owns a part, and depends on what the group before it hands over. Find yours.</p>
+<div class="chain">
+<a class="nd" href="#rule-makers">Regulators and other rule-makers</a><div class="ho">a rule that software can find and read</div><a class="nd" href="#platforms">Agent platform and tool developers</a><div class="ho">a check that names the rule</div><a class="nd" href="#enterprises">Application developers and enterprises</a><div class="ho">proof that others can verify</div><a class="nd more" href="#others">Auditors and the people affected</a>
+</div>
+<a class="joins" href="#standards"><strong>Standards bodies</strong> such as the IETF hold the joins: how each handover works between organizations that have never met</a>
+<p class="back">And back to the start: where a rule proved unclear or impossible to check, the rule-maker hears about it.</p>
+<div class="own">
+<article id="rule-makers"><h3>Regulators and other rule-makers</h3><p class="part">You make the rule findable and machine-readable, and you stay its only authority.</p><dl><dt>You own</dt><dd>The meaning of the rule, its versions and its dates in force</dd><dt>You need</dt><dd>A way to publish once, instead of every company encoding its own reading</dd><dt>You gain</dt><dd>Sight of how your rule is applied, and where it is unclear</dd></dl></article>
+<article id="platforms"><h3>Agent platform and tool developers</h3><p class="part">You check what the agent is about to do against the rules, outside the agent itself.</p><dl><dt>You own</dt><dd>The check before the action, and the record of it</dd><dt>You need</dt><dd>Rules from an identifiable source, in a form you do not have to interpret</dd><dt>You gain</dt><dd>One way to support many rule-makers, rather than one integration each</dd></dl></article>
+<article id="enterprises"><h3>Application developers and enterprises</h3><p class="part">You switch the rules on: which apply to your business, and when a person must decide.</p><dl><dt>You own</dt><dd>Your own policies, the choice of what the agent may do, and responsibility for the result</dd><dt>You need</dt><dd>Law, contracts and company policy to work side by side in one place</dd><dt>You gain</dt><dd>Agents you can put into real work, with an answer when a customer or auditor asks</dd></dl></article>
+<article id="standards"><h3>Standards bodies, such as the IETF</h3><p class="part">You make the handovers work between organizations, without deciding what any rule says.</p><dl><dt>You own</dt><dd>Common ways to identify, find and refer to a rule, and to prove it was checked</dd><dt>You need</dt><dd>Real scenarios from the other three groups before anyone writes a protocol</dd><dt>You gain</dt><dd>A clear engineering problem, kept apart from the policy debate</dd></dl></article>
+</div>
+<h3 id="others" style="margin-top:32px;scroll-margin-top:72px">Who else is in the chain</h3>
+<p class="rac-p">We expect more links. These are the ones we can see so far:</p>
+<ul class="plain"><li><strong>Legal-tech firms and encoders</strong> turn legal text into something software can run, between the rule-maker and the platform.</li><li><strong>Certifiers</strong> confirm that an encoded rule still means what the rule-maker intended.</li><li><strong>Model and cloud providers</strong> supply what the agent runs on, and some of the evidence.</li><li><strong>Auditors, courts and insurers</strong> rely on the proof, often years later.</li><li><strong>Customers, suppliers and citizens</strong> are the people the rule exists to protect.</li></ul>
+<p class="rac-p" style="margin-top:14px"><a href="https://github.com/TomSatoGH/rules-as-code-for-agents/issues/new/choose">Is your link missing? Tell us where you sit</a></p>
+</section>
+
+<section id="steps">
+<div class="eyebrow">Four steps</div>
+<h2>From a published rule to proof that it was followed</h2>
+<div class="loop four">
+<div class="stage"><span class="n">1</span><h3>Publish</h3><p class="by">Issue rules with a verifiable issuer and version</p><p class="ask">Whose rule is this, and which version is in force?</p><span class="st draft">Pieces exist</span></div>
+<div class="stage"><span class="n">2</span><h3>Discover</h3><p class="by">Find which rules apply to an action in its context</p><p class="ask">Who am I acting for, who am I dealing with, and where?</p><span class="st gap">Widest gap</span></div>
+<div class="stage"><span class="n">3</span><h3>Evaluate</h3><p class="by">Check an action against those rules</p><p class="ask">Is it allowed, forbidden, or a matter of judgment?</p><span class="st prod">Mature in part</span></div>
+<div class="stage"><span class="n">4</span><h3>Prove</h3><p class="by">Record that the rules were checked before the action</p><p class="ask">Can someone who trusts neither party verify it?</p><span class="st draft">Pieces exist</span></div>
+</div>
+<p class="rac-p" style="margin-top:16px"><strong>A limit to state openly.</strong> A record can prove that a check took place. It cannot prove that the check was correct.</p>
+</section>
+
+<section id="scenarios">
+<div class="eyebrow">Scenarios</div>
+<h2>Three cases that get stuck in different places</h2>
+<p class="rac-p">The companies and agents are invented. The step where each case gets stuck most is marked in red.</p>
+
+<article class="rac-sc">
+<h3>A buying agent sets payment terms</h3>
+<p>A manufacturer's agent orders from a small supplier in Japan. For the transactions it covers, the law requires a payment date within 60 days of receipt, and as short as possible. The law was amended from 1 January 2026.</p>
+<div class="rac-st">
+<div class="hard"><b>Publish</b>An agent set up in 2025 still applies the old rule. Nothing tells it the law changed.</div>
+<div><b>Discover</b>Whether the law applies depends on facts about the supplier, such as its headcount.</div>
+<div><b>Evaluate</b>"60 days" is a calculation. "As short as possible" is not.</div>
+<div><b>Prove</b>The system logs the order, not the rule or its version.</div>
+</div>
+</article>
+
+<article class="rac-sc">
+<h3>A maintenance agent works at someone else's plant</h3>
+<p>An equipment vendor's agent wants to change a setpoint on a customer's machine. The customer's operating manual says a shift supervisor must approve it.</p>
+<div class="rac-st">
+<div><b>Publish</b>The manual is a confidential document that is revised often.</div>
+<div class="hard"><b>Discover</b>The agent's operator has never seen the rule, and nothing tells the agent that it applies.</div>
+<div><b>Evaluate</b>The vendor's policy says act fast; the plant's says wait. One has to win before the action.</div>
+<div><b>Prove</b>Two companies keep two logs that may not agree.</div>
+</div>
+</article>
+
+<article class="rac-sc">
+<h3>A collections agent talks to a customer</h3>
+<p>A company's agent writes to someone about an overdue bill. The rule is "do not put undue pressure on a person".</p>
+<div class="rac-st">
+<div><b>Publish</b>The rule is one sentence. Each company invents its own test for it.</div>
+<div><b>Discover</b>Usually written into the agent's prompt.</div>
+<div class="hard"><b>Evaluate</b>It needs a rubric, a second model or a person. No single message may break the rule while the whole conversation does.</div>
+<div><b>Prove</b>A calculated yes and a model's guess are both recorded as a pass.</div>
+</div>
+</article>
+<p style="margin-top:16px"><a href="https://github.com/TomSatoGH/rules-as-code-for-agents/tree/main/scenarios">Read the scenarios in full</a></p>
+</section>
+
+<section id="sandbox">
+<div class="eyebrow">The larger picture</div>
+<h2>A sandbox controls what an agent can reach. A rule says what it may do there</h2>
+<p class="rac-p">Agent sandboxes now enforce policy outside the agent: which files it can read, which networks it can call, which keys it never sees. That is the right foundation. Rules as Code starts at the next question. Take the buying agent:</p>
+<div class="pic"><svg class="pic-w" viewBox="0 0 912 430" role="img" aria-label="Diagram. An agent asks to place an order paid in 90 days. The sandbox policy, written by the operator, allows the call to the ordering system. The rule, published by a rule-maker, limits payment to 60 days, so the order is blocked. Both checks go into a record that auditors can verify."><defs><marker id="bwen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3451b2"/></marker><marker id="rwen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9b2c2c"/></marker></defs><rect x="158" y="1" width="238" height="325" rx="14" fill="#f6f6f7" stroke="#e2e2e5" /><rect x="414" y="1" width="300" height="325" rx="14" fill="#eef1fb" stroke="#b9c5ee" /><text x="277" y="29.2" font-size="15" fill="#1b1b1f" font-weight="600" text-anchor="middle">The sandbox today</text><text x="564" y="29.2" font-size="15" fill="#2a3f8f" font-weight="600" text-anchor="middle">What Rules as Code adds</text><rect x="202" y="46" width="150" height="50" rx="10" fill="#fff" stroke="#c9cbd3" /><text x="277" y="75.9" font-size="14" fill="#1b1b1f" font-weight="600" text-anchor="middle">Operator</text><rect x="426" y="46" width="88" height="50" rx="10" fill="#3451b2" stroke="#3451b2" /><text x="470" y="75.7" font-size="13.5" fill="#fff" font-weight="600" text-anchor="middle">Regulator</text><rect x="520" y="46" width="88" height="50" rx="10" fill="#3451b2" stroke="#3451b2" /><text x="564" y="67.2" font-size="13.5" fill="#fff" font-weight="600" text-anchor="middle">Trading</text><text x="564" y="84.2" font-size="13.5" fill="#fff" font-weight="600" text-anchor="middle">partner</text><rect x="614" y="46" width="88" height="50" rx="10" fill="#3451b2" stroke="#3451b2" /><text x="658" y="67.2" font-size="13.5" fill="#fff" font-weight="600" text-anchor="middle">Site</text><text x="658" y="84.2" font-size="13.5" fill="#fff" font-weight="600" text-anchor="middle">owner</text><polyline points="277,96 277,208" fill="none" stroke="#3451b2" stroke-width="2" marker-end="url(#bwen)" /><text x="289" y="154.6" font-size="13" fill="#5f5f6b" font-weight="400" text-anchor="start">writes the policy</text><polyline points="564,96 564,208" fill="none" stroke="#3451b2" stroke-width="2" marker-end="url(#bwen)" /><text x="576" y="140.9" font-size="14" fill="#2a3f8f" font-weight="600" text-anchor="start">1 Publish</text><text x="576" y="166.9" font-size="14" fill="#2a3f8f" font-weight="600" text-anchor="start">2 Discover</text><text x="552" y="196" font-size="14" fill="#2a3f8f" font-weight="600" text-anchor="end">3 Evaluate</text><rect x="170" y="212" width="214" height="100" rx="10" fill="#fff" stroke="#24663a" stroke-width="2"/><text x="277.0" y="239.2" font-size="15" fill="#1b1b1f" font-weight="600" text-anchor="middle">What can it reach?</text><text x="277.0" y="263.7" font-size="13.5" fill="#5f5f6b" font-weight="400" text-anchor="middle">The ordering system</text><rect x="235.0" y="278" width="84" height="24" rx="12" fill="#24663a"/><text x="277.0" y="294.6" font-size="13" fill="#fff" font-weight="600" text-anchor="middle">Allowed</text><rect x="426" y="212" width="276" height="100" rx="10" fill="#fff" stroke="#9b2c2c" stroke-width="2"/><text x="564.0" y="239.2" font-size="15" fill="#1b1b1f" font-weight="600" text-anchor="middle">What may it do there?</text><text x="564.0" y="263.7" font-size="13.5" fill="#5f5f6b" font-weight="400" text-anchor="middle">The rule: pay within 60 days</text><rect x="522.0" y="278" width="84" height="24" rx="12" fill="#9b2c2c"/><text x="564.0" y="294.6" font-size="13" fill="#fff" font-weight="600" text-anchor="middle">Blocked</text><rect x="1" y="212" width="118" height="100" rx="10" fill="#1b1b1f" stroke="#1b1b1f" /><text x="60" y="241.2" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">Agent</text><text x="60" y="274.1" font-size="13" fill="#d9dae0" font-weight="400" text-anchor="middle">Order: pay</text><text x="60" y="291.1" font-size="13" fill="#d9dae0" font-weight="400" text-anchor="middle">in 90 days</text><polyline points="119,262 166,262" fill="none" stroke="#3451b2" stroke-width="2" marker-end="url(#bwen)" /><polyline points="384,262 422,262" fill="none" stroke="#3451b2" stroke-width="2" marker-end="url(#bwen)" /><polyline points="702,262 786,262" fill="none" stroke="#9b2c2c" stroke-width="2" marker-end="url(#rwen)" stroke-dasharray="5 5"/><circle cx="741" cy="262" r="10" fill="#fff" stroke="#9b2c2c" stroke-width="2"/><path d="M737 258l8 8M745 258l-8 8" stroke="#9b2c2c" stroke-width="2"/><rect x="791" y="222" width="120" height="80" rx="10" fill="#fff" stroke="#c9cbd3" /><text x="851" y="257.9" font-size="14" fill="#1b1b1f" font-weight="600" text-anchor="middle">Ordering</text><text x="851" y="275.9" font-size="14" fill="#1b1b1f" font-weight="600" text-anchor="middle">system</text><polyline points="277,312 277,362" fill="none" stroke="#3451b2" stroke-width="2" marker-end="url(#bwen)" /><polyline points="564,312 564,362" fill="none" stroke="#3451b2" stroke-width="2" marker-end="url(#bwen)" /><rect x="158" y="366" width="556" height="62" rx="10" fill="#3451b2" stroke="#3451b2" /><text x="178" y="402.2" font-size="15" fill="#fff" font-weight="600" text-anchor="start">4 Prove</text><text x="486" y="392.9" font-size="14" fill="#fff" font-weight="400" text-anchor="middle">Record: which policy, which rule and version,</text><text x="486" y="410.9" font-size="14" fill="#fff" font-weight="400" text-anchor="middle">checked before the action</text><polyline points="714,397 787,397" fill="none" stroke="#3451b2" stroke-width="2" marker-end="url(#bwen)" /><rect x="791" y="366" width="120" height="62" rx="10" fill="#fff" stroke="#c9cbd3" /><text x="851" y="401.9" font-size="14" fill="#1b1b1f" font-weight="600" text-anchor="middle">Auditors</text></svg><svg class="pic-n" viewBox="0 0 340 790" role="img" aria-label="Diagram. An agent asks to place an order paid in 90 days. The sandbox policy, written by the operator, allows the call to the ordering system. The rule, published by a rule-maker, limits payment to 60 days, so the order is blocked. Both checks go into a record that auditors can verify."><defs><marker id="bnen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3451b2"/></marker><marker id="rnen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9b2c2c"/></marker></defs><rect x="70" y="1" width="200" height="62" rx="10" fill="#1b1b1f" stroke="#1b1b1f" /><text x="170" y="25.2" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">Agent</text><text x="170" y="47.5" font-size="13" fill="#d9dae0" font-weight="400" text-anchor="middle">Order: pay in 90 days</text><polyline points="170,63 170,86" fill="none" stroke="#3451b2" stroke-width="2" marker-end="url(#bnen)" /><rect x="1" y="90" width="338" height="214" rx="14" fill="#f6f6f7" stroke="#e2e2e5" /><text x="170" y="117.2" font-size="15" fill="#1b1b1f" font-weight="600" text-anchor="middle">The sandbox today</text><rect x="85" y="130" width="170" height="36" rx="10" fill="#fff" stroke="#c9cbd3" /><text x="170" y="152.9" font-size="14" fill="#1b1b1f" font-weight="600" text-anchor="middle">Operator</text><polyline points="170,166 170,188" fill="none" stroke="#3451b2" stroke-width="2" marker-end="url(#bnen)" /><text x="182" y="181.6" font-size="13" fill="#5f5f6b" font-weight="400" text-anchor="start">writes the policy</text><rect x="26" y="192" width="288" height="100" rx="10" fill="#fff" stroke="#24663a" stroke-width="2"/><text x="170.0" y="219.2" font-size="15" fill="#1b1b1f" font-weight="600" text-anchor="middle">What can it reach?</text><text x="170.0" y="243.7" font-size="13.5" fill="#5f5f6b" font-weight="400" text-anchor="middle">The ordering system</text><rect x="128.0" y="258" width="84" height="24" rx="12" fill="#24663a"/><text x="170.0" y="274.6" font-size="13" fill="#fff" font-weight="600" text-anchor="middle">Allowed</text><polyline points="170,304 170,326" fill="none" stroke="#3451b2" stroke-width="2" marker-end="url(#bnen)" /><rect x="1" y="330" width="338" height="266" rx="14" fill="#eef1fb" stroke="#b9c5ee" /><text x="170" y="357.2" font-size="15" fill="#2a3f8f" font-weight="600" text-anchor="middle">What Rules as Code adds</text><rect x="20" y="370" width="96" height="48" rx="10" fill="#3451b2" stroke="#3451b2" /><text x="68" y="398.7" font-size="13.5" fill="#fff" font-weight="600" text-anchor="middle">Regulator</text><rect x="122" y="370" width="96" height="48" rx="10" fill="#3451b2" stroke="#3451b2" /><text x="170" y="390.2" font-size="13.5" fill="#fff" font-weight="600" text-anchor="middle">Trading</text><text x="170" y="407.2" font-size="13.5" fill="#fff" font-weight="600" text-anchor="middle">partner</text><rect x="224" y="370" width="96" height="48" rx="10" fill="#3451b2" stroke="#3451b2" /><text x="272" y="390.2" font-size="13.5" fill="#fff" font-weight="600" text-anchor="middle">Site</text><text x="272" y="407.2" font-size="13.5" fill="#fff" font-weight="600" text-anchor="middle">owner</text><polyline points="170,418 170,480" fill="none" stroke="#3451b2" stroke-width="2" marker-end="url(#bnen)" /><text x="158" y="440.9" font-size="14" fill="#2a3f8f" font-weight="600" text-anchor="end">1 Publish</text><text x="182" y="440.9" font-size="14" fill="#2a3f8f" font-weight="600" text-anchor="start">2 Discover</text><text x="182" y="468.9" font-size="14" fill="#2a3f8f" font-weight="600" text-anchor="start">3 Evaluate</text><rect x="26" y="484" width="288" height="100" rx="10" fill="#fff" stroke="#9b2c2c" stroke-width="2"/><text x="170.0" y="511.2" font-size="15" fill="#1b1b1f" font-weight="600" text-anchor="middle">What may it do there?</text><text x="170.0" y="535.7" font-size="13.5" fill="#5f5f6b" font-weight="400" text-anchor="middle">The rule: pay within 60 days</text><rect x="128.0" y="550" width="84" height="24" rx="12" fill="#9b2c2c"/><text x="170.0" y="566.5" font-size="13" fill="#fff" font-weight="600" text-anchor="middle">Blocked</text><polyline points="90,596 90,626" fill="none" stroke="#3451b2" stroke-width="2" marker-end="url(#bnen)" /><rect x="1" y="630" width="180" height="86" rx="10" fill="#3451b2" stroke="#3451b2" /><text x="91" y="655.2" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">4 Prove</text><text x="91" y="681.7" font-size="13.5" fill="#fff" font-weight="400" text-anchor="middle">Record: policy,</text><text x="91" y="699.7" font-size="13.5" fill="#fff" font-weight="400" text-anchor="middle">rule and version</text><polyline points="265,596 265,650" fill="none" stroke="#9b2c2c" stroke-width="2" marker-end="url(#rnen)" stroke-dasharray="5 5"/><circle cx="265" cy="620" r="10" fill="#fff" stroke="#9b2c2c" stroke-width="2"/><path d="M261 616l8 8M269 616l-8 8" stroke="#9b2c2c" stroke-width="2"/><rect x="199" y="654" width="140" height="62" rx="10" fill="#fff" stroke="#c9cbd3" /><text x="269" y="680.9" font-size="14" fill="#1b1b1f" font-weight="600" text-anchor="middle">Ordering</text><text x="269" y="698.9" font-size="14" fill="#1b1b1f" font-weight="600" text-anchor="middle">system</text><polyline points="91,716 91,742" fill="none" stroke="#3451b2" stroke-width="2" marker-end="url(#bnen)" /><rect x="1" y="746" width="180" height="42" rx="10" fill="#fff" stroke="#c9cbd3" /><text x="91" y="771.9" font-size="14" fill="#1b1b1f" font-weight="600" text-anchor="middle">Auditors</text></svg></div>
+<table class="layers rac-t rac-s">
+<tr><th></th><th>Sandbox policy</th><th>Rule</th></tr>
+<tr class="sb"><td class="q">The question</td><td data-l="Sandbox policy">May this agent call the ordering system?</td><td data-l="Rule">May this order be paid in 90 days?</td></tr>
+<tr class="sb"><td class="q">Who writes it</td><td data-l="Sandbox policy">The operator</td><td data-l="Rule">A legislature, a trading partner or a site owner</td></tr>
+<tr class="sb"><td class="q">What it looks at</td><td data-l="Sandbox policy">Files, processes, network and API requests</td><td data-l="Rule">What the action means, and facts about the other party</td></tr>
+<tr class="sb"><td class="q">When it changes</td><td data-l="Sandbox policy">When the operator edits it</td><td data-l="Rule">When the rule-maker amends it</td></tr>
+</table>
+<p class="rac-p" style="margin-top:16px">An order that breaks the payment law can pass every sandbox check, because calling the ordering system is allowed. The two fit together: the sandbox is where a rule can be enforced, and the rule tells the sandbox what to enforce, on whose authority and in which version.</p>
+<div class="btns"><a class="btn" href="https://github.com/TomSatoGH/rules-as-code-for-agents/blob/main/reference-architecture.md">Read the reference architecture</a><a class="btn alt" href="https://github.com/TomSatoGH/rules-as-code-for-agents/blob/main/gap-analysis.md#sandboxes-and-rules">How this fits with existing sandboxes</a></div>
+</section>
+
+<section id="gaps">
+<div class="eyebrow">Gap analysis</div>
+<h2>What exists, and what is missing</h2>
+<p class="rac-p">Much of this already exists, and nothing here should replace it. Mechanical checks in particular need no new engine. What is missing is mostly the link between the steps.</p>
+<table class="layers rac-t">
+<tr><th>Step</th><th>Existing work</th><th>What is missing</th></tr>
+<tr><td>Publish</td><td data-l="Existing work">Akoma Ntoso, LegalRuleML, ELI, OSCAL, OECD Law as Code, SCITT</td><td data-l="What is missing">A minimum description of a rule set (issuer, version, dates in force) that suits a law, a contract and a manual alike</td></tr>
+<tr><td>Discover</td><td data-l="Existing work">AIPREF, ODRL, OAuth and WIMSE each cover a neighbouring problem</td><td data-l="What is missing">A way to ask which rules apply to this action, and to settle conflicts, without one directory becoming a gatekeeper</td></tr>
+<tr><td>Evaluate</td><td data-l="Existing work">Cedar, OPA, XACML, AuthZEN, agent sandboxes</td><td data-l="What is missing">A link from the decision back to the published rule, and a way to handle rules that need judgment</td></tr>
+<tr><td>Prove</td><td data-l="Existing work">SCITT, RATS, the proposed AUDIT work</td><td data-l="What is missing">A common way to say "rule set X, version Y was evaluated, by this method, before action A"</td></tr>
+</table>
+<p class="note" style="margin-top:12px">The editor's initial reading, December 2026; not the position of any group or project named. <a href="https://github.com/TomSatoGH/rules-as-code-for-agents/blob/main/gap-analysis.md">Full analysis and sources</a></p>
+</section>
+
+<section id="questions">
+<div class="eyebrow">Open questions</div>
+<h2>What research has to answer first</h2>
+<div class="rac-q">
+<div><strong>Fidelity</strong>How can anyone show that an encoded rule matches what the rule-maker meant?</div>
+<div><strong>Versioning</strong>Which version was in force at the moment of the action?</div>
+<div><strong>Conflict</strong>When the user, the operator and the site have different rules, which one wins?</div>
+<div><strong>Judgment</strong>What can a rubric or a second model decide, and what still needs an expert?</div>
+<div><strong>Enforcement</strong>What belongs in the model, in the software around it, and outside both?</div>
+<div><strong>Evidence</strong>What is the smallest record that proves the check came first?</div>
+</div>
+<p style="margin-top:18px"><a href="https://github.com/TomSatoGH/rules-as-code-for-agents/blob/main/research-questions.md">All eight research questions</a></p>
+</section>
+
+<section id="next">
+<div class="eyebrow">Next</div>
+<h2>Status and how to take part</h2>
+<dl class="details">
+<div class="row"><dt>So far</dt><dd>Side meeting at IETF 127 in San Francisco, 19 November 2026, organized by Tom Sato (MyAuberge K.K.) and Steven Mih (Action State), with about 40 participants on site and remote</dd></div>
+<div class="row"><dt>Next</dt><dd>Bring the scenarios and gap analysis to a research discussion in the IRTF, working toward IETF 128 in Kuala Lumpur, March 2027. The venue is not settled</dd></div>
+<div class="row"><dt>Looking for</dt><dd>Scenarios from rule-makers, compliance teams and agent developers; corrections to the gap analysis; researchers in legal informatics</dd></div>
+</dl>
+<div class="btns"><a class="btn" href="https://github.com/TomSatoGH/rules-as-code-for-agents/issues/new/choose">Send a scenario or correction</a><a class="btn alt" href="mailto:tomsato@myauberge.jp?subject=Rules%20as%20Code">Email tomsato@myauberge.jp</a><a class="btn alt" href="/frameworks/">All frameworks</a></div>
+<p class="note" style="margin-top:28px">No product is needed to take part or to implement anything here, SOOS included. This page is hosted by the SOOS project for convenience and does not imply endorsement by any standards body or organization. IETF side meetings are not IETF sessions. The payment-terms scenario is simplified from a <a href="https://www.gov-online.go.jp/article/202511/entry-9983.html">Government of Japan explanation</a> and is not legal advice. Last updated 30 December 2026.</p>
+</section>
+
+</main>
+<footer>
+<div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/frameworks/">Frameworks</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
+</footer>
+</body>
+</html>
