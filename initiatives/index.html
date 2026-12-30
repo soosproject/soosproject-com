@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecosystem initiatives — Sovereign Object OS Project</title>
+<meta name="description" content="Shared problems in AI agent security that no single specification owns, and what we have started: post-quantum token size, conflicting terms, subject identifiers and early security review.">
+<meta property="og:title" content="Ecosystem initiatives — Sovereign Object OS Project">
+<meta property="og:description" content="Shared problems in AI agent security that no single specification owns, and what we have started: post-quantum token size, conflicting terms, subject identifiers and early security review.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#3451b2;--brand-dark:#2a3f8f;--brand-soft:#eef1fb;--bg:#fff;--surface:#f6f6f7;--border:#e2e2e5;--text:#1b1b1f;--muted:#5f5f6b;--dim:#8a8a96;
+--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{font-size:16px;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--brand)}
+nav{border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+.nav-brand{font-weight:600;font-size:15px;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+main{flex:1;max-width:960px;margin:0 auto;padding:64px 24px 80px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:20px;max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin-bottom:32px}
+p{color:var(--muted);margin-bottom:14px}
+p strong{color:var(--text)}
+section{margin-top:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.alt{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.alt:hover{border-color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--brand)}
+.card .body{font-size:14px;color:var(--muted);line-height:1.65}
+.card .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--brand)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.event-card{background:var(--brand-soft);border-color:#d5dcf4}
+.analogy{background:var(--brand-soft);border-radius:12px;padding:20px 24px;max-width:640px;margin-top:40px}
+.analogy-eq{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brand);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.analogy-eq .sep{color:var(--dim)}
+.analogy-prose{font-size:15px;color:var(--text)}
+.details{border-top:1px solid var(--border);margin:24px 0}
+.row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.row dt{color:var(--dim);font-weight:600}
+.row dd{color:var(--text)}
+ul.sessions{list-style:none;display:grid;gap:10px;margin:16px 0 8px}
+ul.sessions li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:15px}
+ul.sessions li span{display:block;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--dim);font-style:italic}
+hr{border:0;border-top:1px solid var(--border);margin:56px 0}
+.form-row{display:flex;max-width:460px;border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.form-row input{flex:1;border:0;padding:0 18px;min-height:44px;font:inherit;font-size:14px;outline:none}
+.form-row button{border:0;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 20px;cursor:pointer}
+.form-row button:hover{background:var(--brand-dark)}
+.form-caption{font-size:12px;color:var(--dim);margin-top:8px}
+.form-msg{display:none;font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+footer .links{display:flex;gap:20px}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+</style>
+<style>
+.fw{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px 26px;margin-top:18px}
+.fw h3{font-size:19px;margin:6px 0 10px}
+.fw .q{font-size:15px;color:var(--text);font-style:italic;margin-bottom:10px}
+.fw p{font-size:14.5px;margin-bottom:10px}
+.fw .meta{display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14px;border-top:1px solid var(--border);padding-top:12px;margin-top:6px}
+.fw .meta dt{color:var(--dim);font-weight:600}
+.fw .meta dd{color:var(--text)}
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 10px}
+.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.principles div{border-left:3px solid var(--brand);padding:4px 0 4px 14px;font-size:14.5px;color:var(--muted)}
+.principles strong{display:block;color:var(--text);margin-bottom:2px}
+table.layers{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}
+table.layers th,table.layers td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+table.layers th{color:var(--dim);font-weight:600}
+@media (max-width:760px){.principles{grid-template-columns:1fr}.fw .meta{grid-template-columns:1fr}}
+</style>
+
+<style>
+.example{display:grid;grid-template-columns:110px 1fr;gap:0;border-top:1px solid var(--border);margin-top:20px}
+.example>div{padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.example .when{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding-top:17px}
+.example .what{color:var(--text)}
+.example .what span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.example a{font-weight:600;text-decoration:none}
+.map{border-collapse:collapse;width:100%;font-size:14px;margin-top:20px}
+.map th,.map td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+.map th{color:var(--dim);font-weight:600;font-size:13px}
+.map td.layer{font-weight:600;color:var(--text);width:130px}
+.map td.layer span{display:block;font-weight:400;color:var(--dim);font-size:12.5px}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;border-radius:10px;padding:2px 10px;margin:2px 6px 2px 0;background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.chip.ps{background:#f3efe6;color:#6b5418}
+.map tr.cross td{background:var(--surface)}
+.scale{display:flex;flex-wrap:wrap;gap:0;margin-top:18px;font-size:13.5px}
+.scale div{flex:1 1 160px;border:1px solid var(--border);border-left:0;padding:12px 14px;color:var(--muted)}
+.scale div:first-child{border-left:1px solid var(--border);border-radius:10px 0 0 10px}
+.scale div:last-child{border-radius:0 10px 10px 0}
+.scale strong{display:block;color:var(--text);font-size:14px;margin-bottom:2px}
+.scale .n{font-family:var(--mono);font-size:11px;color:var(--brand)}
+.badge.ps{color:#6b5418;background:#f3efe6}
+@media (max-width:760px){.example{grid-template-columns:1fr}.example .when{padding-bottom:0;border-bottom:0}.scale div{border-left:1px solid var(--border);border-radius:0!important}}
+</style>
+</head>
+<body>
+<nav><a class="nav-brand" href="/">Sovereign Object OS Project</a><div class="nav-links"><a href="/frameworks/">Frameworks</a><a href="https://soosproject.ai/early-adopter">Early Adopters</a><a href="https://soosproject.ai/drafts" class="hide-sm">Drafts</a><a href="/events/">Events</a><a href="/ja/initiatives/">日本語</a><a href="https://github.com/soosproject" class="hide-sm">GitHub</a></div></nav>
+<main>
+<section style="margin-top:0">
+<div class="eyebrow">Ecosystem initiatives</div>
+<h1>Problems that belong to everyone, and so to no one</h1>
+<p class="lead">Some problems in agent security sit between specifications, companies and standards bodies. When we run into one, we take the initiative: we collect the facts, publish them openly, and invite the people affected to work out the answer together.</p>
+<div class="btns"><a class="btn" href="#initiatives">See the initiatives</a><a class="btn alt" href="#involved">Take part</a></div>
+</section>
+
+<section id="initiatives" style="margin-top:56px">
+<div class="eyebrow">The initiatives</div>
+<h2>Four problems we are working on</h2>
+<p style="max-width:760px">None of these is a standard, and no working group has adopted any of them. They are starting points, and corrections are welcome.</p>
+<article class="fw" id="pq-token-size">
+<span class="badge">First version · 30 December 2026</span>
+<h3>Post-quantum tokens that don't fit</h3>
+<p class="q">What happens when security tokens grow about ten times larger, and web servers won't accept them?</p>
+<p>Many security tokens travel in HTTP headers, and most web servers limit header size to about 8 KB. In our tests, a pair of workload identity tokens took about 900 bytes with today's signatures and about 12,900 bytes with ML-DSA-65, a post-quantum signature. At default settings, Tomcat, Apache and nginx (over HTTP/1.1) reject the larger request before the application ever sees it.</p>
+<p>The token formats come from standards bodies and open source projects. The limits come from web servers, cloud services and browsers. No single group sees the whole problem.</p>
+<dl class="meta"><dt>For</dt><dd>Authors of token specifications, server and cloud operators, security teams planning post-quantum migration</dd><dt>So far</dt><dd>Measured token sizes, tests against common servers, what each specification says, and the options with their costs. It does not recommend one solution</dd><dt>Wanted</dt><dd>Measurements from more clouds and gateways, and real failures</dd><dt>Links</dt><dd><a href="https://github.com/TomSatoGH/pq-token-size">Facts and test code</a> · <a href="https://github.com/TomSatoGH/pq-token-size/issues">Comments</a></dd></dl>
+</article>
+<article class="fw" id="authority-terms">
+<span class="badge">First version · 30 December 2026</span>
+<h3>One word, several meanings</h3>
+<p class="q">When a message says “the grant was revoked”, what should the receiver stop?</p>
+<p>In one specification a grant is a lasting permission, so everything done under it should stop. In another it is a short-lived token, so only that token is affected. “Delegation”, “mandate” and “mission” have the same problem.</p>
+<p>Each document is mostly clear when read alone. The trouble starts when someone implements two of them together. A developer may notice the conflict and ask. A coding agent may pick one meaning and carry on.</p>
+<dl class="meta"><dt>For</dt><dd>Specification authors, implementers, and anyone building with coding agents</dd><dt>So far</dt><dd>Definitions quoted side by side, where they collide, and a proposed definition for each word to argue with. No document is asked to change</dd><dt>Wanted</dt><dd>Authors to check that their document is described correctly</dd><dt>Disclosure</dt><dd>The editor also edits Mandate Lifecycle Events, one of the documents compared</dd><dt>Links</dt><dd><a href="https://github.com/TomSatoGH/agent-authority-terms">Comparison</a> · <a href="https://github.com/TomSatoGH/agent-authority-terms/issues">Comments</a></dd></dl>
+</article>
+<article class="fw" id="subject-identifiers">
+<span class="badge">Discussion draft</span>
+<h3>Which agent is this message about?</h3>
+<p class="q">When one organization warns another about an agent, will both sides recognize the same agent?</p>
+<p>The OpenID Shared Signals Framework lets organizations tell each other that something has changed, for example that a session was revoked. New profiles are extending it to workloads and AI agents, and each is choosing its own way to name them. One proposal identifies a single run of a workload by its session, another by its instance.</p>
+<p>If those choices drift apart, a receiver may not match a warning to the agent it is about.</p>
+<dl class="meta"><dt>For</dt><dd>Authors of Shared Signals profiles, and teams building transmitters and receivers</dd><dt>So far</dt><dd>A problem statement, the needs of each profile, and a proposal for a short set of shared rules</dd><dt>Wanted</dt><dd>Profile authors to describe what their subjects need</dd><dt>Disclosure</dt><dd>The editor also edits Mandate Lifecycle Events, one of the profiles affected</dd><dt>Links</dt><dd><a href="https://github.com/TomSatoGH/ssf-subject-guidelines">Proposal</a> · <a href="https://github.com/TomSatoGH/ssf-subject-guidelines/blob/main/problem-statement.md">Problem statement</a> · <a href="https://github.com/TomSatoGH/ssf-subject-guidelines/issues">Comments</a></dd></dl>
+</article>
+<article class="fw" id="security-review">
+<span class="badge">Working document · v0.4</span>
+<h3>Security review that comes early enough</h3>
+<p class="q">How can the author of a new specification find security gaps before other people do?</p>
+<p>Security review often comes late, when a design is hard to change. This is a process that authors can run themselves, written for IETF work on workload identity (WIMSE). It covers the documents a draft depends on, the mechanisms it uses, a checklist that grows from real findings, and small attack tests that are actually run.</p>
+<p>We built it for our own drafts, then used it on other authors' drafts.</p>
+<dl class="meta"><dt>For</dt><dd>Authors and reviewers of Internet-Drafts, especially first-time authors</dd><dt>So far</dt><dd>The process, the checklist and prompts for use with an AI model</dd><dt>Wanted</dt><dd>Findings from your own drafts, and reviewers with formal-methods experience</dd><dt>Links</dt><dd><a href="https://soosproject.ai/security/">Overview</a> · <a href="https://soosproject.ai/security/wimse">Process and checklist</a></dd></dl>
+</article>
+</section>
+
+<section id="how">
+<div class="eyebrow">How we work</div>
+<h2>Facts first, answers together</h2>
+<div class="principles">
+<div><strong>Start with the facts</strong>We publish what we measured or quoted, and say what we have not tested.</div>
+<div><strong>Authors have the last word</strong>If we describe your document wrongly, tell us and we will correct it.</div>
+<div><strong>Open to everyone</strong>Comments are public, and you don't need to belong to a standards body or use SOOS. Co-maintainers from other projects are welcome.</div>
+<div><strong>Decisions stay where they belong</strong>Any change to a specification is made by its authors and its working group, not here.</div>
+</div>
+<h3 style="margin-top:32px">How this differs from our frameworks</h3>
+<p style="max-width:760px">Our <a href="/frameworks/">frameworks</a> each propose a design for one question, such as how to audit an agent or stop it everywhere. The initiatives on this page start from a problem that several existing specifications share. One effort does both: <a href="/frameworks/rules-as-code/">Rules as Code for AI Agents</a> is listed with the frameworks.</p>
+<p class="note" style="margin-top:14px">This page is hosted by the SOOS project, and its editor works for MyAuberge K.K., which builds SOOS. Listing a problem here does not mean that any standards body or author named in the documents endorses this work. Comments on these pages are not contributions to the IETF or the OpenID Foundation.</p>
+</section>
+
+<section id="involved">
+<h2>Take part</h2>
+<p style="max-width:760px">The best place to comment is the Issues page of each initiative. For wider discussion, join the <a href="https://join.slack.com/t/agentaccountability/shared_invite/zt-4ku6lafg7-bE35BpfcfhnZsvKdabPHpg">agentaccountability Slack</a>. If you know of a problem that belongs on this page, write to <a href="mailto:tomsato@myauberge.jp">tomsato@myauberge.jp</a>.</p>
+<div class="btns"><a class="btn" href="https://join.slack.com/t/agentaccountability/shared_invite/zt-4ku6lafg7-bE35BpfcfhnZsvKdabPHpg">Join the Slack</a><a class="btn alt" href="mailto:tomsato@myauberge.jp">Suggest a problem</a><a class="btn alt" href="/ja/initiatives/">日本語</a></div>
+</section>
+<p class="note" style="margin-top:40px">Last updated 30 December 2026.</p>
+</main>
+<footer>
+<div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/frameworks/">Frameworks</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
+</footer>
+</body>
+</html>
