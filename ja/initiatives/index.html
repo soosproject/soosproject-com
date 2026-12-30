@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エコシステムへの取り組み — Sovereign Object OS Project</title>
+<meta name="description" content="一つの仕様や組織だけでは解決できない、AIエージェントのセキュリティの共通課題と、私たちが始めた取り組み。耐量子トークンの大きさ、用語の不一致、対象の識別、早期のセキュリティレビュー。">
+<meta property="og:title" content="エコシステムへの取り組み — Sovereign Object OS Project">
+<meta property="og:description" content="一つの仕様や組織だけでは解決できない、AIエージェントのセキュリティの共通課題と、私たちが始めた取り組み。耐量子トークンの大きさ、用語の不一致、対象の識別、早期のセキュリティレビュー。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#3451b2;--brand-dark:#2a3f8f;--brand-soft:#eef1fb;--bg:#fff;--surface:#f6f6f7;--border:#e2e2e5;--text:#1b1b1f;--muted:#5f5f6b;--dim:#8a8a96;
+--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{font-size:16px;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--brand)}
+nav{border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+.nav-brand{font-weight:600;font-size:15px;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+main{flex:1;max-width:960px;margin:0 auto;padding:64px 24px 80px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:20px;max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin-bottom:32px}
+p{color:var(--muted);margin-bottom:14px}
+p strong{color:var(--text)}
+section{margin-top:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.alt{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.alt:hover{border-color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--brand)}
+.card .body{font-size:14px;color:var(--muted);line-height:1.65}
+.card .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--brand)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.event-card{background:var(--brand-soft);border-color:#d5dcf4}
+.analogy{background:var(--brand-soft);border-radius:12px;padding:20px 24px;max-width:640px;margin-top:40px}
+.analogy-eq{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brand);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.analogy-eq .sep{color:var(--dim)}
+.analogy-prose{font-size:15px;color:var(--text)}
+.details{border-top:1px solid var(--border);margin:24px 0}
+.row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.row dt{color:var(--dim);font-weight:600}
+.row dd{color:var(--text)}
+ul.sessions{list-style:none;display:grid;gap:10px;margin:16px 0 8px}
+ul.sessions li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:15px}
+ul.sessions li span{display:block;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--dim);font-style:italic}
+hr{border:0;border-top:1px solid var(--border);margin:56px 0}
+.form-row{display:flex;max-width:460px;border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.form-row input{flex:1;border:0;padding:0 18px;min-height:44px;font:inherit;font-size:14px;outline:none}
+.form-row button{border:0;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 20px;cursor:pointer}
+.form-row button:hover{background:var(--brand-dark)}
+.form-caption{font-size:12px;color:var(--dim);margin-top:8px}
+.form-msg{display:none;font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+footer .links{display:flex;gap:20px}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+</style>
+<style>
+.fw{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px 26px;margin-top:18px}
+.fw h3{font-size:19px;margin:6px 0 10px}
+.fw .q{font-size:15px;color:var(--text);font-style:italic;margin-bottom:10px}
+.fw p{font-size:14.5px;margin-bottom:10px}
+.fw .meta{display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14px;border-top:1px solid var(--border);padding-top:12px;margin-top:6px}
+.fw .meta dt{color:var(--dim);font-weight:600}
+.fw .meta dd{color:var(--text)}
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 10px}
+.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.principles div{border-left:3px solid var(--brand);padding:4px 0 4px 14px;font-size:14.5px;color:var(--muted)}
+.principles strong{display:block;color:var(--text);margin-bottom:2px}
+table.layers{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}
+table.layers th,table.layers td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+table.layers th{color:var(--dim);font-weight:600}
+@media (max-width:760px){.principles{grid-template-columns:1fr}.fw .meta{grid-template-columns:1fr}}
+</style>
+<style>body{font-family:"Inter","Noto Sans JP",system-ui,sans-serif}</style>
+<style>
+.example{display:grid;grid-template-columns:110px 1fr;gap:0;border-top:1px solid var(--border);margin-top:20px}
+.example>div{padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.example .when{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding-top:17px}
+.example .what{color:var(--text)}
+.example .what span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.example a{font-weight:600;text-decoration:none}
+.map{border-collapse:collapse;width:100%;font-size:14px;margin-top:20px}
+.map th,.map td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+.map th{color:var(--dim);font-weight:600;font-size:13px}
+.map td.layer{font-weight:600;color:var(--text);width:130px}
+.map td.layer span{display:block;font-weight:400;color:var(--dim);font-size:12.5px}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;border-radius:10px;padding:2px 10px;margin:2px 6px 2px 0;background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.chip.ps{background:#f3efe6;color:#6b5418}
+.map tr.cross td{background:var(--surface)}
+.scale{display:flex;flex-wrap:wrap;gap:0;margin-top:18px;font-size:13.5px}
+.scale div{flex:1 1 160px;border:1px solid var(--border);border-left:0;padding:12px 14px;color:var(--muted)}
+.scale div:first-child{border-left:1px solid var(--border);border-radius:10px 0 0 10px}
+.scale div:last-child{border-radius:0 10px 10px 0}
+.scale strong{display:block;color:var(--text);font-size:14px;margin-bottom:2px}
+.scale .n{font-family:var(--mono);font-size:11px;color:var(--brand)}
+.badge.ps{color:#6b5418;background:#f3efe6}
+@media (max-width:760px){.example{grid-template-columns:1fr}.example .when{padding-bottom:0;border-bottom:0}.scale div{border-left:1px solid var(--border);border-radius:0!important}}
+</style>
+</head>
+<body>
+<nav><a class="nav-brand" href="/ja/">Sovereign Object OS Project</a><div class="nav-links"><a href="/ja/frameworks/">フレームワーク</a><a href="https://soosproject.ai/early-adopter">早期導入プログラム</a><a href="https://soosproject.ai/drafts" class="hide-sm">ドラフト</a><a href="/ja/">日本語トップ</a><a href="/initiatives/">English</a></div></nav>
+<main>
+<section style="margin-top:0">
+<div class="eyebrow">エコシステムへの取り組み</div>
+<h1>みんなの問題は、<br>誰の担当でもない</h1>
+<p class="lead">AIエージェントのセキュリティには、仕様と仕様、企業と企業、標準化団体と標準化団体の間に落ちてしまう問題があります。私たちはそうした問題を見つけたら、自分たちから動きます。事実を集めて公開し、影響を受ける方々と一緒に答えを探します。</p>
+<div class="btns"><a class="btn" href="#initiatives">取り組みを見る</a><a class="btn alt" href="#involved">参加する</a></div>
+</section>
+
+<section id="initiatives" style="margin-top:56px">
+<div class="eyebrow">取り組み一覧</div>
+<h2>いま取り組んでいる4つの問題</h2>
+<p style="max-width:760px">いずれも標準ではなく、ワーキンググループに採択されたものでもありません。議論の出発点として公開しており、誤りのご指摘を歓迎します。</p>
+<article class="fw" id="pq-token-size">
+<span class="badge">初版 · 2026年12月30日</span>
+<h3>耐量子暗号のトークンが、入りきらない</h3>
+<p class="q">セキュリティトークンが約10倍に大きくなり、Webサーバーが受け付けなくなったら、どうなるのか。</p>
+<p>セキュリティトークンの多くはHTTPヘッダーで送られますが、ほとんどのWebサーバーはヘッダーの大きさを約8KBに制限しています。私たちの測定では、ワークロードの身元を示すトークン一組は、現在の署名方式で約900バイト、耐量子署名の ML-DSA-65 では約12,900バイトでした。初期設定の Tomcat、Apache、nginx（HTTP/1.1）は、アプリケーションに届く前にこのリクエストを拒否します。</p>
+<p>トークンの形式を決めるのは標準化団体やオープンソースのプロジェクトで、上限を決めるのはWebサーバー、クラウド、ブラウザです。問題の全体が見えている組織はありません。</p>
+<dl class="meta"><dt>対象</dt><dd>トークン仕様の著者、サーバーやクラウドの運用者、耐量子暗号への移行を計画するセキュリティ担当者</dd><dt>現在</dt><dd>トークンの大きさの測定、主要なサーバーでの試験、各仕様の記述、選択肢とその代償を公開。特定の解決策は推奨していません</dd><dt>募集</dt><dd>ほかのクラウドやゲートウェイでの測定結果、実際に起きた障害の例</dd><dt>リンク</dt><dd><a href="https://github.com/TomSatoGH/pq-token-size">調査結果と試験コード</a> · <a href="https://github.com/TomSatoGH/pq-token-size/issues">コメント</a></dd></dl>
+</article>
+<article class="fw" id="authority-terms">
+<span class="badge">初版 · 2026年12月30日</span>
+<h3>同じ言葉なのに、意味が違う</h3>
+<p class="q">「grant が取り消された」と通知されたら、受け取った側は何を止めるべきか。</p>
+<p>ある仕様では、grant は継続する許可を指すため、その許可に基づく処理をすべて止める必要があります。別の仕様では短命なトークンを指すため、止めるのはそのトークンだけです。delegation、mandate、mission にも同じ問題があります。</p>
+<p>どの文書も、単独で読めばおおむね明確です。問題は、二つを組み合わせて実装するときに起こります。人間の開発者なら矛盾に気づいて質問するかもしれません。コーディングエージェントは、どちらかの意味を選んでそのまま進めてしまうおそれがあります。</p>
+<dl class="meta"><dt>対象</dt><dd>仕様の著者、実装者、コーディングエージェントを使う開発者</dd><dt>現在</dt><dd>各仕様の定義の引用と比較、食い違う箇所、議論のたたき台となる定義案を公開。どの文書にも変更は求めていません</dd><dt>募集</dt><dd>自分の文書が正しく説明されているかの、著者による確認</dd><dt>利害関係</dt><dd>編集者は、比較対象の一つである Mandate Lifecycle Events の編集者でもあります</dd><dt>リンク</dt><dd><a href="https://github.com/TomSatoGH/agent-authority-terms">比較資料</a> · <a href="https://github.com/TomSatoGH/agent-authority-terms/issues">コメント</a></dd></dl>
+</article>
+<article class="fw" id="subject-identifiers">
+<span class="badge">検討用ドラフト</span>
+<h3>その通知は、どのエージェントの話か</h3>
+<p class="q">ある組織が別の組織にエージェントの異常を知らせたとき、双方は同じエージェントだと認識できるのか。</p>
+<p>OpenID Shared Signals Framework は、セッションの失効などの変化を組織間で知らせ合うためのしくみです。これをワークロードやAIエージェントに広げる新しいプロファイルが次々に作られていますが、対象の示し方はそれぞれ異なります。ワークロードの1回の実行を、セッションで識別する案もあれば、インスタンスで識別する案もあります。</p>
+<p>このままばらばらに進むと、受け取った側が、警告とその対象のエージェントを結びつけられないおそれがあります。</p>
+<dl class="meta"><dt>対象</dt><dd>Shared Signals のプロファイルの著者、送信側・受信側の開発者</dd><dt>現在</dt><dd>問題提起、プロファイルごとの要件、短い共通ルールの提案を公開</dd><dt>募集</dt><dd>各プロファイルが必要とする対象の示し方についての、著者からの情報</dd><dt>利害関係</dt><dd>編集者は、影響を受けるプロファイルの一つである Mandate Lifecycle Events の編集者でもあります</dd><dt>リンク</dt><dd><a href="https://github.com/TomSatoGH/ssf-subject-guidelines">提案</a> · <a href="https://github.com/TomSatoGH/ssf-subject-guidelines/blob/main/problem-statement.md">問題提起</a> · <a href="https://github.com/TomSatoGH/ssf-subject-guidelines/issues">コメント</a></dd></dl>
+</article>
+<article class="fw" id="security-review">
+<span class="badge">作業文書 · v0.4</span>
+<h3>セキュリティレビューを、もっと早い段階で</h3>
+<p class="q">新しい仕様の著者が、ほかの人に指摘される前に、自分でセキュリティの穴を見つけるには。</p>
+<p>セキュリティレビューは、設計を変えにくくなってから行われることが少なくありません。これは、著者が自分で実施できるレビュー手順です。IETFのワークロード識別（WIMSE）の仕様向けに作りました。参照している文書の確認、使っているしくみの確認、実際の指摘から育てているチェックリスト、小さな攻撃コードを実際に動かす試験で構成しています。</p>
+<p>もともと自分たちのドラフトのために作り、その後、ほかの著者のドラフトにも使いました。</p>
+<dl class="meta"><dt>対象</dt><dd>Internet-Draft の著者とレビュー担当者。特に初めて書く方</dd><dt>現在</dt><dd>手順、チェックリスト、AIモデル用のプロンプトを公開</dd><dt>募集</dt><dd>ご自身のドラフトで見つかった指摘事項、形式手法の経験があるレビュー担当者</dd><dt>リンク</dt><dd><a href="https://soosproject.ai/security/">概要</a> · <a href="https://soosproject.ai/security/wimse">手順とチェックリスト</a></dd></dl>
+</article>
+</section>
+
+<section id="how">
+<div class="eyebrow">進め方</div>
+<h2>まず事実を。答えは一緒に</h2>
+<div class="principles">
+<div><strong>事実から始める</strong>測定した結果や引用した内容を公開し、試していないことは「未検証」と明記します。</div>
+<div><strong>最終的な判断は著者に</strong>文書の説明に誤りがあればお知らせください。訂正します。</div>
+<div><strong>誰でも参加できる</strong>コメントは公開です。標準化団体への所属も、SOOS の利用も必要ありません。ほかのプロジェクトからの共同管理者も歓迎します。</div>
+<div><strong>決めるのは、本来の場所で</strong>仕様を変更するかどうかは、その著者とワーキンググループが決めます。ここでは決めません。</div>
+</div>
+<h3 style="margin-top:32px">フレームワークとの違い</h3>
+<p style="max-width:760px"><a href="/ja/frameworks/">フレームワーク</a>は、エージェントの監査や一斉停止など、一つの問いに対する設計の提案です。このページの取り組みは、既存の複数の仕様に共通する問題から出発しています。両方の性格を持つ <a href="/ja/frameworks/rules-as-code/">Rules as Code</a> は、フレームワークのページに掲載しています。</p>
+<p class="note" style="margin-top:14px">このページは SOOS プロジェクトが掲載しており、編集者は SOOS を開発するマイオーベルジュ株式会社に所属しています。ここに掲載していることは、標準化団体や、資料に登場する文書の著者がこの取り組みを支持していることを意味しません。コメントは、IETF や OpenID Foundation への正式な貢献としては扱われません。</p>
+</section>
+
+<section id="involved">
+<h2>参加するには</h2>
+<p style="max-width:760px">コメントは、各取り組みの GitHub Issues にお寄せください。幅広い議論には <a href="https://join.slack.com/t/agentaccountability/shared_invite/zt-4ku6lafg7-bE35BpfcfhnZsvKdabPHpg">agentaccountability Slack</a> をご利用ください。このページで取り上げるべき問題をご存じの方は、<a href="mailto:tomsato@myauberge.jp">tomsato@myauberge.jp</a> までお知らせください。</p>
+<div class="btns"><a class="btn" href="https://join.slack.com/t/agentaccountability/shared_invite/zt-4ku6lafg7-bE35BpfcfhnZsvKdabPHpg">Slack に参加する</a><a class="btn alt" href="mailto:tomsato@myauberge.jp">問題を知らせる</a><a class="btn alt" href="/initiatives/">English</a></div>
+</section>
+<p class="note" style="margin-top:40px">2026年12月30日更新。リンク先の資料は英語です。</p>
+</main>
+<footer>
+<div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/frameworks/">Frameworks</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
+</footer>
+</body>
+</html>
