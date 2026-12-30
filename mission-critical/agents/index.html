@@ -62,7 +62,8 @@ hr{border:0;border-top:1px solid var(--border);margin:56px 0}
 .form-caption{font-size:12px;color:var(--dim);margin-top:8px}
 .form-msg{display:none;font-size:14px;margin-top:10px}
 footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
-footer .links{display:flex;gap:20px}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media (min-width:761px) and (max-width:900px){.nav-links{gap:14px}.nav-brand,.nav-links a{white-space:nowrap}}
 footer a{color:var(--dim);text-decoration:none}
 footer a:hover{color:var(--text)}
 @media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
@@ -240,7 +241,7 @@ footer .links{flex-wrap:wrap;row-gap:6px}footer .links a{white-space:nowrap}
 </style>
 </head>
 <body>
-<nav><a class="nav-brand" href="/">Sovereign Object OS Project</a><div class="nav-links"><a href="/frameworks/">Frameworks</a><a href="https://soosproject.ai/early-adopter">Early Adopters</a><a href="https://soosproject.ai/drafts" class="hide-sm">Drafts</a><a href="/events/">Events</a><a href="/ja/mission-critical/agents/">日本語</a><a href="https://github.com/soosproject" class="hide-sm">GitHub</a></div></nav>
+<nav><a class="nav-brand" href="/">Sovereign Object OS Project</a><div class="nav-links"><a href="/frameworks/">Frameworks</a><a href="/initiatives/" class="hide-sm">Initiatives</a><a href="https://soosproject.ai/early-adopter">Early Adopters</a><a href="https://soosproject.ai/drafts" class="hide-sm">Drafts</a><a href="/events/">Events</a><a href="/ja/mission-critical/agents/">日本語</a><a href="https://github.com/soosproject" class="hide-sm">GitHub</a></div></nav>
 <main>
 <section style="margin-top:0">
 <div class="eyebrow"><a href="/mission-critical/" style="text-decoration:none">Mission-critical agents</a> · Component 6 of 8 · Run</div>
@@ -339,7 +340,7 @@ footer .links{flex-wrap:wrap;row-gap:6px}footer .links a{white-space:nowrap}
 </main>
 <footer>
 <div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
-<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/frameworks/">Frameworks</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/frameworks/">Frameworks</a><a href="/initiatives/">Initiatives</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
 </footer>
 </body>
 </html>
