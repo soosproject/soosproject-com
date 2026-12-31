@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエージェントを会社の枠を越えて止める — Sovereign Object OS Project</title>
+<meta name="description" content="AIエージェントを止めたとき、取引先や決済事業者はどう知るのか。操作できるデモ付きの解説です。">
+<meta property="og:title" content="AIエージェントを会社の枠を越えて止める">
+<meta property="og:description" content="AIエージェントを止めたとき、取引先や決済事業者はどう知るのか。操作できるデモ付きの解説です。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#3451b2;--brand-dark:#2a3f8f;--brand-soft:#eef1fb;--bg:#fff;--surface:#f6f6f7;--border:#e2e2e5;--text:#1b1b1f;--muted:#5f5f6b;--dim:#8a8a96;
+--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{font-size:16px;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--brand)}
+nav{border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+.nav-brand{font-weight:600;font-size:15px;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+main{flex:1;max-width:960px;margin:0 auto;padding:64px 24px 80px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:20px;max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin-bottom:32px}
+p{color:var(--muted);margin-bottom:14px}
+p strong{color:var(--text)}
+section{margin-top:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.alt{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.alt:hover{border-color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--brand)}
+.card .body{font-size:14px;color:var(--muted);line-height:1.65}
+.card .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--brand)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.event-card{background:var(--brand-soft);border-color:#d5dcf4}
+.analogy{background:var(--brand-soft);border-radius:12px;padding:20px 24px;max-width:640px;margin-top:40px}
+.analogy-eq{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brand);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.analogy-eq .sep{color:var(--dim)}
+.analogy-prose{font-size:15px;color:var(--text)}
+.details{border-top:1px solid var(--border);margin:24px 0}
+.row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.row dt{color:var(--dim);font-weight:600}
+.row dd{color:var(--text)}
+ul.sessions{list-style:none;display:grid;gap:10px;margin:16px 0 8px}
+ul.sessions li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:15px}
+ul.sessions li span{display:block;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--dim);font-style:italic}
+hr{border:0;border-top:1px solid var(--border);margin:56px 0}
+.form-row{display:flex;max-width:460px;border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.form-row input{flex:1;border:0;padding:0 18px;min-height:44px;font:inherit;font-size:14px;outline:none}
+.form-row button{border:0;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 20px;cursor:pointer}
+.form-row button:hover{background:var(--brand-dark)}
+.form-caption{font-size:12px;color:var(--dim);margin-top:8px}
+.form-msg{display:none;font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media (min-width:761px) and (max-width:900px){.nav-links{gap:14px}.nav-brand,.nav-links a{white-space:nowrap}}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+</style>
+<style>
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 10px}
+table.layers{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}
+table.layers th,table.layers td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+table.layers th{color:var(--dim);font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--dim);margin:22px 0 0}
+.hero-meta span strong{color:var(--text);font-weight:600}
+blockquote.chain{border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 12px 12px 0;padding:18px 22px;font-size:17px;line-height:1.6;color:var(--text);max-width:760px;margin:18px 0}
+ul.plain{margin:10px 0 0 20px;color:var(--muted);font-size:15px;display:grid;gap:6px;max-width:760px}
+ul.plain strong{color:var(--text)}
+.stack{display:grid;grid-template-columns:1fr 64px 64px 64px;gap:10px;margin-top:24px;max-width:860px}
+.stack .layers{display:grid;gap:6px}
+.lay{display:grid;grid-template-columns:34px 130px 1fr;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface);font-size:14px}
+.lay .n{font-family:var(--mono);color:var(--brand);font-weight:500}
+.lay .name{font-weight:600;color:var(--text)}
+.lay .ask{color:var(--muted)}
+.lay.g-claim{background:#fff}
+.lay.g-record{background:var(--brand-soft);border-color:#d5dcf4}
+.cross{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;font-size:14px;letter-spacing:.04em}
+.cross.c2{background:#5a6fc4}.cross.c3{background:#8090d4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border);vertical-align:-1px;margin-right:6px}
+ol.walk{counter-reset:w;list-style:none;display:grid;gap:8px;margin-top:16px;max-width:760px}
+ol.walk li{counter-increment:w;display:grid;grid-template-columns:30px 110px 1fr;gap:10px;font-size:15px;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--border)}
+ol.walk li::before{content:counter(w);font-family:var(--mono);color:var(--brand)}
+ol.walk li b{color:var(--text)}
+.grades td:first-child{font-family:var(--mono);font-weight:500;color:var(--brand);white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.rule{border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.rule h3{font-size:16px}
+.rule p{font-size:14.5px;margin:6px 0 0}
+.rule .badge{margin-bottom:8px}
+.player{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
+.player h3{font-size:16px}
+.player p{font-size:14px;margin:6px 0 0}
+.player .gets,.player .asks{font-size:14px;color:var(--muted);margin-top:8px}
+.player .gets b,.player .asks b{color:var(--text);font-weight:600}
+.player.wide{grid-column:1/-1;background:var(--brand-soft);border-color:#d5dcf4}
+.player.wide h3{font-size:18px}
+.player.wide ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.player.wide ul b{color:var(--text)}
+table.status td:nth-child(3){white-space:nowrap}
+.st{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;padding:2px 8px}
+.st.prod{background:#e5f4e4;color:#24663a}.st.draft{background:#f9eeda;color:#8a5a00}.st.gap{background:#fbebeb;color:#9b2c2c}
+@media (max-width:760px){.stack{grid-template-columns:1fr 40px 40px 40px}.lay{grid-template-columns:26px 1fr}.lay .ask{grid-column:2}.rules{grid-template-columns:1fr}ol.walk li{grid-template-columns:24px 1fr}ol.walk li span{grid-column:2}}
+</style>
+<style>
+.loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.stage{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:var(--surface);display:flex;flex-direction:column;gap:4px}
+.stage.inc{background:var(--brand-soft);border-color:#d5dcf4}
+.stage .n{font-family:var(--mono);font-size:12px;color:var(--brand);letter-spacing:.08em}
+.stage h3{font-size:17px;margin:0}
+.stage .by{font-size:13.5px;color:var(--text)}
+.stage .ask{font-size:13.5px;color:var(--muted)}
+.keybar{margin-top:12px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:600;padding:10px 16px;text-align:center}
+table.status td:first-child{white-space:nowrap}
+.keybar span{font-weight:400;opacity:.85}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.controls .rule ul{margin:8px 0 0 18px;font-size:14.5px;color:var(--muted);display:grid;gap:5px}
+.controls .rule ul b{color:var(--text)}
+body{font-family:'Inter','Noto Sans JP',system-ui,sans-serif}
+@media (max-width:760px){.loop,.controls{grid-template-columns:1fr}table.status td:nth-child(3){white-space:normal}}
+</style>
+<style>
+h1{word-break:auto-phrase;text-wrap:balance}
+@media (max-width:760px){table.status,table.status tbody,table.status tr,table.status td{display:block}table.status tr:first-child{display:none}table.status tr{border-bottom:1px solid var(--border);padding:10px 0}table.status td{border:0!important;padding:2px 0!important;white-space:normal!important}table.status td:nth-child(3){white-space:normal}.nav-links{gap:12px}.nav-brand{font-size:13px;line-height:1.2}}
+table.status td:first-child{white-space:normal}
+.shot{display:block;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:22px 0 10px;background:#0E1318}
+.shot img{display:block;width:100%;height:auto}.shot:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+ol.how{margin:18px 0 22px 22px;display:grid;gap:8px;max-width:760px;font-size:15.5px;color:var(--muted)}ol.how b{color:var(--text)}
+</style>
+</head>
+<body>
+<nav><a class="nav-brand" href="/ja/">Sovereign Object OS Project</a><div class="nav-links"><a href="/ja/frameworks/" aria-current="page">フレームワーク</a><a href="/ja/initiatives/" class="hide-sm">取り組み</a><a href="https://soosproject.ai/early-adopter">早期導入プログラム</a><a href="https://soosproject.ai/drafts" class="hide-sm">ドラフト</a><a href="/ja/">日本語トップ</a><a href="/frameworks/suspension/">English</a></div></nav>
+<main>
+<section style="margin-top:0">
+<div class="eyebrow"><a href="/ja/frameworks/" style="text-decoration:none">フレームワーク</a> / エージェント停止</div>
+<h1>AIエージェントを止めたとき、取引先には誰が知らせるのか</h1>
+<p class="lead">自社のエージェントは、自社で止められます。しかし、そのエージェントと取引している仕入先や決済事業者は停止を知らず、エージェントの操作を受け付け続けるおそれがあります。</p>
+<div class="btns"><a class="btn" href="/frameworks/suspension/demo/" target="_blank" rel="noopener">デモを開く（英語）</a><a class="btn alt" href="https://github.com/TomSatoGH/agent-suspension-framework">フレームワークを読む</a><a class="btn alt" href="https://github.com/soosproject/MLE">イベント仕様を読む</a></div>
+<div class="hero-meta"><span><strong>状態</strong> OpenID Shared Signals WG に向けた個人ドラフト2件。いずれも未採択</span><span><strong>定めるもの</strong> 誰がエージェントを止められるか、誰に知らせるか、受け取った側は何をするか</span><span><strong>Shared Signals 1.1 の変更</strong> 不要</span></div>
+</section>
+
+<section id="demo">
+<div class="eyebrow">デモ</div>
+<h2>4社が関わる、1件の購買</h2>
+<p style="max-width:760px">A社が備品を購入し、B社のエージェントが代わりに発注します。4社のどの立場でも画面を見ることができ、各社に見えるのは自社の情報だけです。</p>
+<a class="shot" href="/frameworks/suspension/demo/" target="_blank" rel="noopener"><img src="/frameworks/suspension/console.png" width="1800" height="1635" alt="A社として表示したデモ画面。購買エージェントと支払いエージェントは稼働中だが、許可は一時停止されている。B社のエージェントの状態はA社からは見えない。右側にキルスイッチがある。"></a>
+<ol class="how"><li><b>Company A</b>（A社）の画面で、右側のオレンジ色の <b>Suspend</b>（一時停止）ボタンを押します。</li><li><b>B's agent confirms order 4471</b> を押します。B社のエージェントが注文を確定しようとしますが、仕入先が拒否します。</li><li><b>Supplier</b>（仕入先）を開きます。A社向けの注文は保留になり、B社が別の顧客のために出した注文はそのまま有効です。</li><li><b>Start again</b> で最初に戻り、<b>Supplier knows B's agent works under A's permission</b> のチェックを外して、手順1と2を繰り返します。今度は注文が通ってしまい、どの会社の画面にも問題は表示されません。</li></ol>
+<div class="btns"><a class="btn" href="/frameworks/suspension/demo/" target="_blank" rel="noopener">デモを開く（英語）</a></div>
+<p class="note" style="margin-top:12px">新しいウィンドウで開きます。画面は英語です。架空の企業によるモックアップで、メッセージの送受信は模擬です。</p>
+</section>
+
+<section id="problem">
+<div class="eyebrow">課題</div>
+<h2>許可は取り消したのに、仕入先は受け付けてしまう</h2>
+<p style="max-width:760px">ある会社が、購買エージェントに5万ドルまでの支出を許可します。エージェントは仕入先と交渉を始めます。その後、予算が削られ、会社は許可を取り消します。</p>
+<p style="max-width:760px">会社は自社のシステム内でエージェントを止められます。しかし、エージェントの認証情報はまだ有効なので、仕入先は注文を受け付けてしまうかもしれません。現在、仕入先が停止を知る手段はメールか電話で、知らされないこともあります。</p>
+</section>
+
+<section id="idea">
+<div class="eyebrow">考え方</div>
+<h2>許可を出した側が、その許可に依拠する全員に知らせる</h2>
+<p style="max-width:760px">「この許可は一時停止、縮小、または取り消された」という署名付きのメッセージを送ります。仕入先は、エージェントの次の操作を拒否します。エージェントの協力は不要で、エージェントが停止を知っている必要もありません。メッセージは OpenID の <a href="https://github.com/openid/sharedsignals">Shared Signals Framework</a> で届けます。ユーザーのセッションやアカウントについては、すでに同じことが行われています。</p>
+<div class="rules">
+<div class="rule"><span class="badge">メッセージ</span><h3><a href="https://github.com/soosproject/MLE">Mandate Lifecycle Events（MLE）</a></h3><p>許可（マンデート）の付与、縮小、一時停止、再開、取り消しを知らせるイベントです。</p></div>
+<div class="rule"><span class="badge">使い方</span><h3><a href="https://github.com/TomSatoGH/agent-suspension-framework">エージェント停止フレームワーク</a></h3><p>誰が何を送るか、受け取った側は何をするか、どの記録を残すかを定めます。新しいメッセージは定義しません。</p></div>
+</div>
+<p style="max-width:760px;margin-top:14px">エージェントの認証情報を扱う <a href="https://github.com/openid/ssf-wise-profile">WISE</a> と併せて使います。認証情報は有効でも許可が残っていないことがあるため、両方が必要です。</p>
+</section>
+
+<section id="roles">
+<div class="eyebrow">役割</div>
+<h2>送る側と受け取る側</h2>
+<ul class="plain">
+<li><strong>送るのは、許可を出した側です。</strong>エージェントを開発・運用している会社とは限りません。</li>
+<li><strong>受け取るのは、許可に依拠する側です。</strong>店舗、仕入先、決済事業者などです。</li>
+<li><strong>エージェント自身は、どちらでもありません。</strong></li>
+</ul>
+<p style="max-width:760px;margin-top:14px">A社が許可を取り消すと、仕入先はB社が手伝いに出したエージェントも止めます。B社のエージェントは、A社の許可があるから動いていたためです。ただし、仕入先がA社の許可に基づくものだと知っている場合に限ります。知らない場合は、B社が停止を伝える必要があります。</p>
+</section>
+
+<section id="reasons">
+<div class="eyebrow">使う場面</div>
+<h2>エージェントを止める3つの理由</h2>
+<ul class="plain">
+<li><strong>予算の削減。</strong>エージェントに問題はなく、会社の方針が変わった場合です。</li>
+<li><strong>アカウントの乗っ取り。</strong>攻撃者が管理職のアカウントを乗っ取り、エージェントに許可を与えます。アカウントを取り戻しても、その許可は他社でまだ有効です。アカウントに何が起きたかを知らせる <a href="https://github.com/openid/sharedsignals/issues/371">OpenID Recovery Events</a>（提案中）に続く処理にあたります。</li>
+<li><strong>エージェントの侵害。</strong>調査の間、許可を一時停止します。取引先は新しい操作を拒否し、完了していない支払いを保留します。誤報だった場合は、許可を出した会社に確認してから受け付けを再開します。</li>
+</ul>
+</section>
+
+<section id="scope">
+<div class="eyebrow">範囲</div>
+<h2>この仕組みが行わないこと</h2>
+<ul class="plain">
+<li><strong>エージェント自体を停止させること。</strong>それは、エージェントを動かしているプラットフォームの役割です。</li>
+<li><strong>各社が実際に対応したと証明すること。</strong>送った側にわかるのは、メッセージが届いたことだけです。</li>
+<li><strong>エージェント同士でメッセージを送ること。</strong><a href="https://datatracker.ietf.org/doc/draft-nandakumar-oauth-delegation-revocation/">Security Events for Revocation of Agent Delegations</a> など、別の提案があります。</li>
+<li><strong>エージェントが許可の範囲を守ったと証明すること。</strong><a href="https://github.com/stafordtituss/amep">AMEP</a> が取り組んでいます。</li>
+<li><strong>受信していない相手に届けること。</strong>参加は任意です。</li>
+</ul>
+</section>
+
+<section id="status">
+<div class="eyebrow">成熟度</div>
+<h2>デモを実際に作るために必要なもの</h2>
+<table class="layers status">
+<tr><th>部分</th><th>仕様</th><th>状態</th></tr>
+<tr><td>各エージェントが誰か</td><td>WIMSE のワークロードID</td><td><span class="st draft">IETFドラフト</span></td></tr>
+<tr><td>許可とその変更</td><td>Mandate Lifecycle Events（MLE）</td><td><span class="st draft">個人ドラフト</span></td></tr>
+<tr><td>エージェントの認証情報</td><td>WISE</td><td><span class="st draft">OpenID WGドラフト</span></td></tr>
+<tr><td>どの停止を使うか、誰が送れるか、受け取った側は何をするか</td><td>エージェント停止フレームワーク</td><td><span class="st draft">個人ドラフト</span></td></tr>
+<tr><td>会社間でのメッセージ送信</td><td>Shared Signals Framework、RFC 8417、RFC 8935</td><td><span class="st prod">公開済み</span></td></tr>
+<tr><td>エージェントが動いているか</td><td><a href="/ja/frameworks/#liveness">エージェント・ライブネス</a></td><td><span class="st gap">問題提起</span></td></tr>
+<tr><td>仕入先から買い手への報告</td><td>まだない</td><td><span class="st gap">未解決</span></td></tr>
+<tr><td>B社のエージェントがA社の許可で動いていると、仕入先がどう知るか</td><td>まだない</td><td><span class="st gap">未解決</span></td></tr>
+</table>
+</section>
+
+<section id="next">
+<div class="eyebrow">参加</div>
+<h2>ご意見をいただきたいこと</h2>
+<ul class="plain">
+<li><strong>エージェントを受け入れるサービスを運営している方へ。</strong>エージェントが止められたとき、何を、どれくらい早く知る必要がありますか。</li>
+<li><strong>許可の出どころ。</strong>仕入先は、必要以上の情報を見ずに、B社のエージェントがA社の許可で動いていることをどう知ればよいでしょうか。</li>
+<li><strong>受け取る側からの報告。</strong>止めたはずのエージェントがまだ動いていることに最初に気づくのは、多くの場合、仕入先です。1件の誤った報告でエージェントがどこでも止まってしまうことを避けながら、どう報告すればよいでしょうか。</li>
+<li><strong>許可の縮小。</strong>A社が上限を5万ドルから2万ドルに下げたら、B社のエージェントにもすぐ適用すべきでしょうか。</li>
+<li><strong>確認する相手がいない場合。</strong>エージェントを所有する会社が廃業していたら、どうすべきでしょうか。</li>
+</ul>
+<p style="max-width:760px;margin:16px 0 20px">ご意見は GitHub の Issue に、1件につき1つの話題でお寄せください。共著者とレビュアーを募集しています。エージェントを受け入れるサービスを運営している方は特に歓迎します。受け取る側の処理を示す<a href="https://github.com/TomSatoGH/agent-suspension-framework/tree/main/examples/core">サンプルコード</a>もあります。</p>
+<div class="btns"><a class="btn" href="https://github.com/TomSatoGH/agent-suspension-framework/issues">フレームワークのIssue</a><a class="btn alt" href="https://github.com/soosproject/MLE/issues">MLEのIssue</a><a class="btn alt" href="mailto:tomsato@myauberge.jp?subject=Agent%20suspension">編集者に連絡</a><a class="btn alt" href="/ja/frameworks/">フレームワーク一覧</a></div>
+<p class="note" style="margin-top:28px">このフレームワークは、SOOSを含め、特定の企業や製品を名指ししません。実装にそれらは必要ありません。このページは便宜上SOOSプロジェクトが掲載しているもので、標準化団体や他の組織による推奨を意味しません。正式な内容は英語のドラフトです。最終更新：2026年12月31日。</p>
+</section>
+</main>
+<footer>
+<div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/ja/frameworks/">フレームワーク</a><a href="/ja/initiatives/">取り組み</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
+</footer>
+</body>
+</html>

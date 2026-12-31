@@ -133,7 +133,7 @@ table.layers th{color:var(--dim);font-weight:600}
 <div class="when">実行中</div>
 <div class="what">ホテルが、その依頼を信頼してよいか判断する。<span>エージェントがどのハードウェア・基盤・組織の上で動いたか、それぞれの主張をどんな証拠が裏付けるか。<a href="#s2a">Silicon-to-Action トラストチェーン</a></span></div>
 <div class="when">実行中</div>
-<div class="what">旅行会社が、自社のエージェントが乗っ取られたことに気づく。<span>停止の指示がホテルと決済事業者に届き、それぞれがエージェントのアクセスを閉じたことを証明する。<a href="#suspension">エージェント停止・失効</a></span></div>
+<div class="what">旅行会社が、自社のエージェントが乗っ取られたことに気づく。<span>停止の指示がホテルと決済事業者に届き、それぞれがエージェントの次の操作を拒否する。<a href="#suspension">エージェント停止・失効</a></span></div>
 <div class="when">実行中</div>
 <div class="what">エージェントの応答が途絶える。<span>まだ動いているのか、もう消えたのか。エージェント自身の申告に頼らず、第三者が検証できる証拠で確かめる。<a href="#liveness">エージェント・ライブネス</a></span></div>
 <div class="when">事後</div>
@@ -195,9 +195,9 @@ table.layers th{color:var(--dim);font-weight:600}
 <article class="fw" id="suspension">
 <span class="badge">2 · 準備中</span>
 <h3>クロスドメイン・エージェント停止・失効</h3>
-<p class="q">エージェントを止める必要が生じたとき、そのエージェントが関わるすべての組織が、それを知り、対応し、対応したことを証明するには？</p>
-<p>OpenID Shared Signals Framework を使い、信頼ドメインをまたいでエージェントを停止・失効させます。受信側の各組織がアクセスを閉じたことの証拠も扱います。モデル開発者、クラウド、企業のいずれでも任意に実装できます。</p>
-<dl class="meta"><dt>対象</dt><dd>モデル開発者、クラウド、IDプロバイダー、エージェントを運用する企業</dd><dt>現状</dt><dd>フレームワーク本文と Mandate Lifecycle Events プロファイルを GitHub で公開</dd><dt>検討の場</dt><dd>OpenID Foundation Shared Signals WG</dd><dt>リンク</dt><dd><a href="https://github.com/TomSatoGH/agent-suspension-framework">フレームワーク</a> · <a href="https://github.com/soosproject/MLE">Mandate Lifecycle Events プロファイル</a></dd></dl>
+<p class="q">エージェントを止める必要が生じたとき、そのエージェントが関わるすべての組織が、それを知り、対応するには？</p>
+<p>OpenID Shared Signals Framework を使い、信頼ドメインをまたいでエージェントを停止・失効させます。何を送り、受け取り、適用したかの記録も扱います。モデル開発者、クラウド、企業のいずれでも任意に実装できます。</p>
+<dl class="meta"><dt>対象</dt><dd>モデル開発者、クラウド、IDプロバイダー、エージェントを運用する企業</dd><dt>現状</dt><dd>ドラフト -00（2026年12月31日）、Mandate Lifecycle Events、サンプルコード、操作できるデモを公開</dd><dt>検討の場</dt><dd>OpenID Foundation Shared Signals WG</dd><dt>リンク</dt><dd><a href="/ja/frameworks/suspension/">解説</a> · <a href="/frameworks/suspension/demo/" target="_blank" rel="noopener">デモ（英語）</a> · <a href="https://github.com/TomSatoGH/agent-suspension-framework">フレームワーク</a> · <a href="https://github.com/soosproject/MLE">Mandate Lifecycle Events プロファイル</a></dd></dl>
 </article>
 
 <article class="fw" id="vscf">

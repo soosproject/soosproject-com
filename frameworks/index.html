@@ -133,7 +133,7 @@ table.layers th{color:var(--dim);font-weight:600}
 <div class="when">During</div>
 <div class="what">The hotel decides whether to trust the request. <span>What hardware, platform and organization the agent ran on, and what evidence backs each claim. <a href="#s2a">Silicon-to-Action Trust Chain</a></span></div>
 <div class="when">During</div>
-<div class="what">The travel company finds its agent has been compromised. <span>A stop order reaches the hotel and the payment provider, and each proves it closed the agent's access. <a href="#suspension">Agent Suspension</a></span></div>
+<div class="what">The travel company finds its agent has been compromised. <span>A stop order reaches the hotel and the payment provider, and each refuses the agent's next action. <a href="#suspension">Agent Suspension</a></span></div>
 <div class="when">During</div>
 <div class="what">The agent goes quiet. <span>Is it still running, or gone? Evidence that a third party can check answers, without trusting the agent's own word. <a href="#liveness">Agent Liveness</a></span></div>
 <div class="when">After</div>
@@ -195,9 +195,9 @@ table.layers th{color:var(--dim);font-weight:600}
 <article class="fw" id="suspension">
 <span class="badge">2 · In preparation</span>
 <h3>Cross-Domain Agent Suspension and Revocation</h3>
-<p class="q">When an agent must be stopped, how does every organization it is acting in learn about it, act on it, and prove that it did?</p>
-<p>Suspending and revoking agents across trust domains with the OpenID Shared Signals Framework, with evidence that each receiving domain has closed the agent's access. Voluntary, and implementable by any model developer, cloud or enterprise.</p>
-<dl class="meta"><dt>For</dt><dd>Model developers, clouds, identity providers, enterprises running agents</dd><dt>Today</dt><dd>Framework text and a Mandate Lifecycle Events profile on GitHub</dd><dt>Venue</dt><dd>OpenID Foundation, Shared Signals WG</dd><dt>Links</dt><dd><a href="https://github.com/TomSatoGH/agent-suspension-framework">Framework</a> · <a href="https://github.com/soosproject/MLE">Mandate Lifecycle Events profile</a></dd></dl>
+<p class="q">When an agent must be stopped, how does every organization it is acting in learn about it and act on it?</p>
+<p>Suspending and revoking agents across trust domains with the OpenID Shared Signals Framework, with records of what was sent, received and applied. Voluntary, and implementable by any model developer, cloud or enterprise.</p>
+<dl class="meta"><dt>For</dt><dd>Model developers, clouds, identity providers, enterprises running agents</dd><dt>Today</dt><dd>Draft -00 (31 December 2026), Mandate Lifecycle Events, sample code and an interactive demo</dd><dt>Venue</dt><dd>OpenID Foundation, Shared Signals WG</dd><dt>Links</dt><dd><a href="/frameworks/suspension/">Explainer</a> · <a href="/frameworks/suspension/demo/" target="_blank" rel="noopener">Demo</a> · <a href="https://github.com/TomSatoGH/agent-suspension-framework">Framework</a> · <a href="https://github.com/soosproject/MLE">Mandate Lifecycle Events profile</a></dd></dl>
 </article>
 
 <article class="fw" id="vscf">
@@ -264,7 +264,7 @@ table.layers th{color:var(--dim);font-weight:600}
 <p style="max-width:760px">To co-author, implement or review a framework, join the discussion in its venue or contact the editor at <a href="mailto:tomsato@myauberge.jp">tomsato@myauberge.jp</a>. To build on a working implementation, see the <a href="https://soosproject.ai/early-adopter">SOOS Early Adopter Program</a>.</p>
 <div class="btns"><a class="btn" href="mailto:tomsato@myauberge.jp">Contact the editor</a><a class="btn alt" href="/ja/frameworks/">日本語</a></div>
 </section>
-<p class="note" style="margin-top:40px">Last updated 17 December 2026.</p>
+<p class="note" style="margin-top:40px">Last updated 31 December 2026.</p>
 </main>
 <footer>
 <div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>

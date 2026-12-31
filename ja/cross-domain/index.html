@@ -158,7 +158,7 @@ body{font-family:'Inter','Noto Sans JP',system-ui,sans-serif}
 <tr><th scope="row">責任</th><td data-l="一つのドメインの中">社内の問題</td><td data-l="ドメインをまたぐ場合">契約、規制当局、法域の問題</td></tr>
 <tr><th scope="row">障害</th><td data-l="一つのドメインの中">一つのチームが調査する</td><td data-l="ドメインをまたぐ場合">双方がそれぞれ正しくても、全体の結果が誤っていることがある</td></tr>
 </tbody>
-</table><p class="txt" style="margin-top:22px"><strong>「接続」を最初に置いたのは、ほかの行がこれに依存するからです。</strong>多くの連携では、APIやエージェント間プロトコルといった、要求のための経路しか作りません。この経路が運ぶのは、一方のエージェントが他方に求める内容です。要求の裏付けとなる権限が1時間後に取り消されても、それを相手に伝えることはできません。そのためには、もう一つの経路を事前に取り決めておく必要があります。信号をどこに送るか、誰が送ってよいか、どう検証するか、届かなくなったらどうするか、という取り決めです。</p><p class="txt">この経路には、オープンな標準があります。<a href="https://openid.net/specs/openid-sharedsignals-framework-1_0-final.html">OpenID Shared Signals Framework</a>は、二つの組織がストリームを設定し、署名付きのセキュリティイベントを届ける方法を定めています。ワークロードとエージェント向けのプロファイルであるWorkload Identity Security Events（WISE）は、同じOpenIDのワーキンググループでドラフト段階にあります。ただし、通信路は出発点にすぎません。それぞれの信号を受けたとき何をする義務があるのかを、双方で合意する必要があります。</p>
+</table><p class="txt" style="margin-top:22px"><strong>「接続」を最初に置いたのは、ほかの行がこれに依存するからです。</strong>多くの連携では、APIやエージェント間プロトコルといった、要求のための経路しか作りません。この経路が運ぶのは、一方のエージェントが他方に求める内容です。要求の裏付けとなる権限が1時間後に取り消されても、それを相手に伝えることはできません。そのためには、もう一つの経路を事前に取り決めておく必要があります。信号をどこに送るか、誰が送ってよいか、どう検証するか、届かなくなったらどうするか、という取り決めです。</p><p class="txt">この経路には、オープンな標準があります。<a href="https://openid.net/specs/openid-sharedsignals-framework-1_0-final.html">OpenID Shared Signals Framework</a>は、二つの組織がストリームを設定し、署名付きのセキュリティイベントを届ける方法を定めています。ワークロードとエージェント向けのプロファイルであるWorkload Identity Security Events（WISE）は、同じOpenIDのワーキンググループでドラフト段階にあります。ただし、通信路は出発点にすぎません。それぞれの信号を受けたとき何をする義務があるのかを、双方で合意する必要があります。<a href="/ja/frameworks/suspension/">購買の途中で一社がエージェントを止めると何が起きるか</a>を、操作できるデモ付きで紹介しています。</p>
 </section>
 <section id="example">
 <div class="eyebrow">最も難しい場合</div>
@@ -187,7 +187,7 @@ body{font-family:'Inter','Noto Sans JP',system-ui,sans-serif}
 <h2>議論にご参加ください</h2>
 <p class="txt">比較表のどの行に、実際に最も苦労されましたか。足りない行はありますか。顧客からこうした要望を受けているベンダーの方、そして要望を出している企業の方のご意見をお待ちしています。</p>
 <div class="btns"><a class="btn" href="mailto:tomsato@myauberge.jp?subject=Cross-domain%20agents">佐藤俊之に連絡する</a><a class="btn alt" href="/ja/mission-critical/">関連ページ：ミッションクリティカルなエージェント</a></div>
-<p class="note" style="margin-top:28px">このページは製品ではなく、課題を説明するものです。執筆したSOOSプロジェクト（マイオーベルジュ株式会社）は、考えられる答えの一つに取り組んでおり、OpenIDのShared Signalsワーキンググループにも参加しています。最終更新：2026年12月27日。</p>
+<p class="note" style="margin-top:28px">このページは製品ではなく、課題を説明するものです。執筆したSOOSプロジェクト（マイオーベルジュ株式会社）は、考えられる答えの一つに取り組んでおり、OpenIDのShared Signalsワーキンググループにも参加しています。最終更新：2026年12月31日。</p>
 </section>
 </main>
 <footer>
