@@ -126,12 +126,12 @@ table.layers th{color:var(--dim);font-weight:600}
 <h2>いま取り組んでいる4つの問題</h2>
 <p style="max-width:760px">いずれも標準ではなく、ワーキンググループに採択されたものでもありません。議論の出発点として公開しており、誤りのご指摘を歓迎します。</p>
 <article class="fw" id="pq-token-size">
-<span class="badge">初版 · 2026年12月30日</span>
+<span class="badge">更新 · 2027年1月2日</span>
 <h3>耐量子暗号のトークンが、入りきらない</h3>
 <p class="q">セキュリティトークンが約10倍に大きくなり、Webサーバーが受け付けなくなったら、どうなるのか。</p>
 <p>セキュリティトークンの多くはHTTPヘッダーで送られますが、ほとんどのWebサーバーはヘッダーの大きさを約8KBに制限しています。私たちの測定では、ワークロードの身元を示すトークン一組は、現在の署名方式で約900バイト、耐量子署名の ML-DSA-65 では約12,900バイトでした。初期設定の Tomcat、Apache、nginx（HTTP/1.1）は、アプリケーションに届く前にこのリクエストを拒否します。</p>
 <p>トークンの形式を決めるのは標準化団体やオープンソースのプロジェクトで、上限を決めるのはWebサーバー、クラウド、ブラウザです。問題の全体が見えている組織はありません。</p>
-<dl class="meta"><dt>対象</dt><dd>トークン仕様の著者、サーバーやクラウドの運用者、耐量子暗号への移行を計画するセキュリティ担当者</dd><dt>現在</dt><dd>トークンの大きさの測定、主要なサーバーでの試験、各仕様の記述、選択肢とその代償を公開。特定の解決策は推奨していません</dd><dt>募集</dt><dd>ほかのクラウドやゲートウェイでの測定結果、実際に起きた障害の例</dd><dt>リンク</dt><dd><a href="https://github.com/TomSatoGH/pq-token-size">調査結果と試験コード</a> · <a href="https://github.com/TomSatoGH/pq-token-size/issues">コメント</a></dd></dl>
+<dl class="meta"><dt>対象</dt><dd>トークン仕様の著者、サーバーやクラウドの運用者、耐量子暗号への移行を計画するセキュリティ担当者</dd><dt>現在</dt><dd>トークンの大きさの測定、主要なサーバーでの試験、各仕様の記述、選択肢とその代償を公開。特定の解決策は推奨していません</dd><dt>募集</dt><dd>ほかのクラウドやゲートウェイでの測定結果、実際に起きた障害の例</dd><dt>リンク</dt><dd><a href="/ja/initiatives/post-quantum/">経営者向けの解説</a> · <a href="https://github.com/TomSatoGH/pq-token-size">調査結果と試験コード</a> · <a href="https://github.com/TomSatoGH/pq-token-size/issues">コメント</a></dd></dl>
 </article>
 <article class="fw" id="authority-terms">
 <span class="badge">初版 · 2026年12月30日</span>
@@ -178,7 +178,7 @@ table.layers th{color:var(--dim);font-weight:600}
 <p style="max-width:760px">コメントは、各取り組みの GitHub Issues にお寄せください。幅広い議論には <a href="https://join.slack.com/t/agentaccountability/shared_invite/zt-4ku6lafg7-bE35BpfcfhnZsvKdabPHpg">agentaccountability Slack</a> をご利用ください。このページで取り上げるべき問題をご存じの方は、<a href="mailto:tomsato@myauberge.jp">tomsato@myauberge.jp</a> までお知らせください。</p>
 <div class="btns"><a class="btn" href="https://join.slack.com/t/agentaccountability/shared_invite/zt-4ku6lafg7-bE35BpfcfhnZsvKdabPHpg">Slack に参加する</a><a class="btn alt" href="mailto:tomsato@myauberge.jp">問題を知らせる</a><a class="btn alt" href="/initiatives/">English</a></div>
 </section>
-<p class="note" style="margin-top:40px">2026年12月30日更新。リンク先の資料は英語です。</p>
+<p class="note" style="margin-top:40px">2027年1月2日更新。リンク先の資料は英語です。</p>
 </main>
 <footer>
 <div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>

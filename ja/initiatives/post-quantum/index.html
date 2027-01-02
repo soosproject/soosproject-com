@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暗号の世代交代：米NSAの勧告と日本企業への影響 — Sovereign Object OS Project</title>
+<meta name="description" content="経営者向けのわかりやすい解説。2026年12月に日米で何が発表されたか、どの企業が先に確認すべきか、暗号の更新でAIエージェントが動かなくなることがあるのはなぜか。">
+<meta property="og:title" content="暗号の世代交代：米NSAの勧告と日本企業への影響">
+<meta property="og:description" content="経営者向けのわかりやすい解説。2026年12月に日米で何が発表されたか、どの企業が先に確認すべきか、暗号の更新でAIエージェントが動かなくなることがあるのはなぜか。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#3451b2;--brand-dark:#2a3f8f;--brand-soft:#eef1fb;--bg:#fff;--surface:#f6f6f7;--border:#e2e2e5;--text:#1b1b1f;--muted:#5f5f6b;--dim:#8a8a96;
+--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{font-size:16px;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--brand)}
+nav{border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+.nav-brand{font-weight:600;font-size:15px;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+main{flex:1;max-width:960px;margin:0 auto;padding:64px 24px 80px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:20px;max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin-bottom:32px}
+p{color:var(--muted);margin-bottom:14px}
+p strong{color:var(--text)}
+section{margin-top:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.alt{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.alt:hover{border-color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--brand)}
+.card .body{font-size:14px;color:var(--muted);line-height:1.65}
+.card .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--brand)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.event-card{background:var(--brand-soft);border-color:#d5dcf4}
+.analogy{background:var(--brand-soft);border-radius:12px;padding:20px 24px;max-width:640px;margin-top:40px}
+.analogy-eq{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brand);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.analogy-eq .sep{color:var(--dim)}
+.analogy-prose{font-size:15px;color:var(--text)}
+.details{border-top:1px solid var(--border);margin:24px 0}
+.row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.row dt{color:var(--dim);font-weight:600}
+.row dd{color:var(--text)}
+ul.sessions{list-style:none;display:grid;gap:10px;margin:16px 0 8px}
+ul.sessions li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:15px}
+ul.sessions li span{display:block;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--dim);font-style:italic}
+hr{border:0;border-top:1px solid var(--border);margin:56px 0}
+.form-row{display:flex;max-width:460px;border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.form-row input{flex:1;border:0;padding:0 18px;min-height:44px;font:inherit;font-size:14px;outline:none}
+.form-row button{border:0;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 20px;cursor:pointer}
+.form-row button:hover{background:var(--brand-dark)}
+.form-caption{font-size:12px;color:var(--dim);margin-top:8px}
+.form-msg{display:none;font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media (min-width:761px) and (max-width:900px){.nav-links{gap:14px}.nav-brand,.nav-links a{white-space:nowrap}}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+</style>
+<style>
+.fw{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px 26px;margin-top:18px}
+.fw h3{font-size:19px;margin:6px 0 10px}
+.fw .q{font-size:15px;color:var(--text);font-style:italic;margin-bottom:10px}
+.fw p{font-size:14.5px;margin-bottom:10px}
+.fw .meta{display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14px;border-top:1px solid var(--border);padding-top:12px;margin-top:6px}
+.fw .meta dt{color:var(--dim);font-weight:600}
+.fw .meta dd{color:var(--text)}
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 10px}
+.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.principles div{border-left:3px solid var(--brand);padding:4px 0 4px 14px;font-size:14.5px;color:var(--muted)}
+.principles strong{display:block;color:var(--text);margin-bottom:2px}
+table.layers{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}
+table.layers th,table.layers td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+table.layers th{color:var(--dim);font-weight:600}
+@media (max-width:760px){.principles{grid-template-columns:1fr}.fw .meta{grid-template-columns:1fr}}
+</style>
+<style>body{font-family:"Inter","Noto Sans JP",system-ui,sans-serif}</style>
+<style>
+.example{display:grid;grid-template-columns:110px 1fr;gap:0;border-top:1px solid var(--border);margin-top:20px}
+.example>div{padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.example .when{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding-top:17px}
+.example .what{color:var(--text)}
+.example .what span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.example a{font-weight:600;text-decoration:none}
+.map{border-collapse:collapse;width:100%;font-size:14px;margin-top:20px}
+.map th,.map td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+.map th{color:var(--dim);font-weight:600;font-size:13px}
+.map td.layer{font-weight:600;color:var(--text);width:130px}
+.map td.layer span{display:block;font-weight:400;color:var(--dim);font-size:12.5px}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;border-radius:10px;padding:2px 10px;margin:2px 6px 2px 0;background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.chip.ps{background:#f3efe6;color:#6b5418}
+.map tr.cross td{background:var(--surface)}
+.scale{display:flex;flex-wrap:wrap;gap:0;margin-top:18px;font-size:13.5px}
+.scale div{flex:1 1 160px;border:1px solid var(--border);border-left:0;padding:12px 14px;color:var(--muted)}
+.scale div:first-child{border-left:1px solid var(--border);border-radius:10px 0 0 10px}
+.scale div:last-child{border-radius:0 10px 10px 0}
+.scale strong{display:block;color:var(--text);font-size:14px;margin-bottom:2px}
+.scale .n{font-family:var(--mono);font-size:11px;color:var(--brand)}
+.badge.ps{color:#6b5418;background:#f3efe6}
+@media (max-width:760px){.example{grid-template-columns:1fr}.example .when{padding-bottom:0;border-bottom:0}.scale div{border-left:1px solid var(--border);border-radius:0!important}}
+</style>
+<style>
+.doc{max-width:760px}
+.doc ul{margin:10px 0 18px 20px;color:var(--muted);display:grid;gap:8px}
+.doc ul strong,.doc td strong{color:var(--text)}
+.doc table{border-collapse:collapse;width:100%;font-size:15px;margin:16px 0 20px}
+.doc th,.doc td{border-bottom:1px solid var(--border);padding:10px 12px 10px 0;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:var(--dim);font-weight:600;font-size:13px}
+.doc td:first-child,.doc th{min-width:64px}
+.doc section{margin-top:56px}
+.scroll{overflow-x:auto}
+.key{background:var(--brand-soft);border-radius:12px;padding:20px 24px;margin:24px 0}
+.key p{margin:0;color:var(--text)}
+figure{margin:20px 0}figure svg{width:100%;height:auto;display:block;min-width:600px}
+figcaption{font-size:13px;color:var(--dim);margin-top:6px}
+@media (max-width:760px){.doc td,.doc th{padding-right:10px;font-size:14px}}
+</style>
+</head>
+<body>
+<nav><a class="nav-brand" href="/ja/">Sovereign Object OS Project</a><div class="nav-links"><a href="/ja/frameworks/">フレームワーク</a><a href="/ja/initiatives/" class="hide-sm" aria-current="page">取り組み</a><a href="https://soosproject.ai/early-adopter">早期導入プログラム</a><a href="https://soosproject.ai/drafts" class="hide-sm">ドラフト</a><a href="/ja/">日本語トップ</a><a href="/initiatives/post-quantum/">English</a></div></nav>
+<main>
+<div class="doc">
+<div class="eyebrow"><a href="/ja/initiatives/" style="text-decoration:none">エコシステムへの取り組み</a> / 耐量子暗号</div>
+<h1>暗号の世代交代：<br>米NSAの勧告と日本企業への影響</h1>
+<div class="lead" style="max-width:760px"><p><strong>政府は優先度の高い情報システムの暗号を、2031年までに新しい方式へ移す方針です。米国の標準では、広く使われている方式の一部が、2028年から新たな利用を認められなくなります。</strong> 今日すぐに何かを止める必要はありません。ただし移行には何年もかかり、多くは取引先の製品に左右されます。確認を始めるなら今です。</p></div><p>暗号は、情報を秘密に保つだけではありません。相手が本人であること、契約書やソフトウェアが本物であることも確かめています。新しい方式は<strong>耐量子計算機暗号（PQC）⁠</strong>と呼ばれ、今のコンピューターにも、将来の量子コンピューターにも破られにくいように作られています。</p><div class="key"><p><strong>通信を秘密に保つ「鍵」は、量子時代への準備が整いました。一方、アプリやAIエージェントの「身分証」は、大きすぎて途中のシステムが受け取れないことがまだ多くあります。</strong> 秘密を守るためのPQCは、すでに広く使われています。Cloudflareは2025年10月、同社が扱う<a href="https://blog.cloudflare.com/pq-2025/">人間による通信の半分以上</a>を保護していると発表しました。しかし、アプリやエージェントが何者かを証明するPQCは、通信の途中で拒否されることがあります。その理由は、後半の当社の調査で説明します。</p></div>
+<section id="announced"><h2>何が発表されたか</h2>
+<p>2026年12月に、大きな発表が三つ続きました。</p>
+<ul>
+<li><strong>12月2日、米NSA（国家安全保障局）：</strong> 国の安全保障に関わるシステムの保有者と納入企業に、<a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">移行を直ちに加速するよう勧告</a>しました。期限は示していません。</li>
+<li><strong>12月25日、日本政府：</strong> 総理が各大臣に、<a href="https://www.kantei.go.jp/jp/105/actions/202612/25security.html">優先度の高い情報システムの移行を2031年までに進めるよう指示</a>しました。工程表は2026年度中に作られます。社会全体の移行も後押しする方針です。</li>
+<li><strong>12月30日、米国の五つの政府機関：</strong> <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/">民間企業にも移行を急ぐよう強く促し</a>ました。同じ日に、標準化機関のNISTが<a href="https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition">日程を前倒し</a>しました。</li>
+</ul>
+<figure class="scroll"><svg viewBox="0 0 760 330" role="img" aria-label="日本の最初の目標は2031年、米国の期限はその前に来る" font-size="13" font-family="inherit"><text x="24" y="28" font-size="15" font-weight="600" fill="#1b1b1f">日本の最初の目標は2031年、米国の期限はその前に来る</text><text x="24" y="48" font-size="12" fill="#5f5f6b">日本政府の目標と、米国の標準化機関NISTの日程</text><line x1="330" x2="330" y1="90" y2="310" stroke="#e2e2e5"/><text x="330" y="80" text-anchor="middle" font-size="12" fill="#5f5f6b">2027</text><line x1="401" x2="401" y1="90" y2="310" stroke="#e2e2e5"/><text x="401" y="80" text-anchor="middle" font-size="12" fill="#5f5f6b">2029</text><line x1="472" x2="472" y1="90" y2="310" stroke="#e2e2e5"/><text x="472" y="80" text-anchor="middle" font-size="12" fill="#5f5f6b">2031</text><line x1="543" x2="543" y1="90" y2="310" stroke="#e2e2e5"/><text x="543" y="80" text-anchor="middle" font-size="12" fill="#5f5f6b">2033</text><line x1="614" x2="614" y1="90" y2="310" stroke="#e2e2e5"/><text x="614" y="80" text-anchor="middle" font-size="12" fill="#5f5f6b">2035</text><line x1="330" x2="650" y1="90" y2="90" stroke="#8a8a96"/><line x1="330" x2="366" y1="122" y2="122" stroke="#e2e2e5"/><path d="M365.6 114l8 8l-8 8l-8 -8z" fill="#8a8a96"/><text x="380" y="126" font-size="12" fill="#1b1b1f">2027年末</text><text x="24" y="120" fill="#1b1b1f">米国：よく使われる短い鍵が終了</text><text x="24" y="136" font-size="12" fill="#5f5f6b">P-256、Ed25519</text><line x1="330" x2="401" y1="166" y2="166" stroke="#e2e2e5"/><path d="M401.1 158l8 8l-8 8l-8 -8z" fill="#8a8a96"/><text x="415" y="170" font-size="12" fill="#1b1b1f">2028年末</text><text x="24" y="164" fill="#1b1b1f">米国：RSAなどが非推奨に</text><text x="24" y="180" font-size="12" fill="#5f5f6b">長い鍵の楕円曲線暗号も含む</text><line x1="330" x2="508" y1="210" y2="210" stroke="#e2e2e5"/><path d="M507.8 202l8 8l-8 8l-8 -8z" fill="#3451b2"/><text x="522" y="214" font-size="12" font-weight="600" fill="#1b1b1f">2031年まで</text><text x="24" y="208" font-weight="600" fill="#1b1b1f">日本：優先度の高い政府システム</text><text x="24" y="224" font-size="12" fill="#5f5f6b">総理指示、2026年12月25日</text><line x1="330" x2="543" y1="254" y2="254" stroke="#e2e2e5"/><path d="M543.3 246l8 8l-8 8l-8 -8z" fill="#8a8a96"/><text x="557" y="258" font-size="12" fill="#1b1b1f">2032年末</text><text x="24" y="252" fill="#1b1b1f">米国：従来の方式が原則終了</text><text x="24" y="268" font-size="12" fill="#5f5f6b">予定。一部に例外あり</text><line x1="330" x2="650" y1="298" y2="298" stroke="#e2e2e5"/><path d="M650.0 290l8 8l-8 8l-8 -8z" fill="#8a8a96"/><text x="664" y="302" font-size="12" fill="#1b1b1f">2035年まで</text><text x="24" y="296" fill="#1b1b1f">日本：政府機関全体の目標</text><text x="24" y="312" font-size="12" fill="#5f5f6b">原則としての期限</text></svg></figure><p class="note">主な期限、2027年から2035年</p>
+<p>これらの期限は、ほとんどの民間企業を直接には縛りません。多くの場合、契約条件、官公庁との取引、監査、製品の更新を通じて影響が届きます。</p>
+</section><section id="why-now"><h2>なぜ今なのか、何が危ないのか</h2>
+<p>急ぐ理由は二つあります。</p>
+<ul>
+<li><strong>量子コンピューター。</strong> 十分に大きなものができれば、今の一般的な方式は破られます。まだ実現していません。</li>
+<li><strong>AI。</strong> OpenAIとAnthropicは12月5日、未公開のAIモデルを試す中で、インターネットを守る暗号の一部に<a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">数学的な弱点を見つけた</a>と発表しました。一般の人への差し迫った脅威ではなく、新しいPQCの標準にも影響しないとしています。詳細は公表されていません。</li>
+</ul>
+<p>企業にとってのリスクは、大きく二つに分かれます。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>リスク</th>
+<th>起こりうること</th>
+<th>いつ問題になるか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>秘密</strong></td>
+<td>暗号化されたデータを今のうちに盗み、数年後に読む。NSAは、すでに収集が行われているとしている</td>
+<td>長く秘密にすべき情報は、今から</td>
+</tr>
+<tr>
+<td><strong>信用</strong></td>
+<td>ログイン、電子署名、ソフトウェアの更新が偽造される</td>
+<td>従来の方式が破られた時点から。更新できない機器は危険が残る</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="more-than-update"><h2>ソフトウェアの更新だけでは済まない理由</h2>
+<ul>
+<li><strong>あらゆる所で使われています。</strong> ウェブサイト、VPN、決済、ICカード、クラウド、工場の設備。どこで使っているかを一覧にしている企業は多くありません。</li>
+<li><strong>取引先に左右されます。</strong> 大半は購入した製品の中にあるため、自社の進み具合は取引先の進み具合で決まります。</li>
+<li><strong>更新できない機器があります。</strong> ハードウェアに組み込まれた仕組みは後から変えにくく、交換が必要になる場合があるとNSAは指摘しています。</li>
+<li><strong>新しい電子署名はかなり大きくなります。</strong> 今の代表的な署名は64バイトですが、新しいものは3,309バイトになります。そのため、動いていたシステムが動かなくなることがあります。次の当社の調査で説明します。</li>
+</ul>
+</section><section id="findings"><h2>当社の取り組みと、わかったこと</h2>
+<p><strong>暗号を新しくすると、AIエージェントが動かなくなることがあります。しかも、エラーを見ても原因がわからない場合があります。</strong> これが、これまでの調査で得た一番の発見です。</p>
+<p>当社、マイオーベルジュ株式会社は、AIエージェントのためのOS「SOOS」を開発しています。AIエージェントは、会社に代わって予約、購入、調査などを行います。そのたびに、自分が何者で、誰の許可を得ているかを証明しなければなりません。この証明は、通信の<strong>ヘッダー</strong>という部分に入ります。ヘッダーに書ける量には限りがあり、途中のシステムがすべて目を通します。</p>
+<p>当社は、エージェント向けの主な新しい規格を調べ、広く使われている12種類のウェブサーバー構成に、初期設定のまま見本の通信を送りました。次の表は、エージェントがツールを呼び出す典型的な例です。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>暗号の方式</th>
+<th>ヘッダーの大きさ</th>
+<th>受け取りを拒否した構成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>現在の方式</td>
+<td>1,776バイト</td>
+<td>12のうち0</td>
+</tr>
+<tr>
+<td>PQC（小さい方式）</td>
+<td>13,408バイト</td>
+<td>12のうち2</td>
+</tr>
+<tr>
+<td>PQC（より強い方式）</td>
+<td>18,099バイト</td>
+<td>12のうち8</td>
+</tr>
+</tbody>
+</table></div>
+<p>ほかにも、次のことがわかりました。</p>
+<ul>
+<li><strong>ヘッダーは、もともと埋まりかけていました。</strong> 新しい規格がそれぞれ証明を書き加えるためです。PQCは、ぎりぎりの状態を失敗に変えます。</li>
+<li><strong>合計を数えている人がいません。</strong> どの規格も自分の部分だけを説明しています。全体の大きさを数えているものは見つかりませんでした。</li>
+<li><strong>ウェブサーバーだけの問題ではありません。</strong> ファイアウォール、ゲートウェイ、クラウドサービスにも上限があります。ある試験では、プロキシとファイアウォールを通った通信を、最後のアプリケーションサーバーが拒否しました。</li>
+<li><strong>大きな通信の一部しか検査しないファイアウォールがあります。</strong> AWSの資料によると、同社の<a href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-oversize-request-components.html">ファイアウォールサービス</a>が検査できるのは、ヘッダーの先頭から最大8KBまでです。当社では試験していません。</li>
+<li><strong>原因に気づきにくい失敗です。</strong> ログインの失敗やサーバーの故障に見えることがあり、別の場所を調べてしまいかねません。</li>
+<li><strong>一つの対策では足りません。</strong> たとえば上限を上げると、サーバーを守るための仕組みが弱くなります。</li>
+</ul>
+<p><strong>読者の皆さまへ：</strong> AIエージェントの利用を考えているなら、製品ごとの確認だけでなく、PQCを有効にした状態で通信経路全体を試験するよう、提供元に求めてください。</p>
+<p><strong>国際的な標準化コミュニティとの連携：</strong> この問題は、一社だけでは解決できません。規格は開かれた団体で作られています。中心となるのは、デジタルの本人確認を扱う<strong>OpenID Foundation</strong>と、インターネットの技術標準を作る<strong>IETF</strong>です。当社は両方の活動に参加し、IETFには自ら標準の草案も提出しています。</p>
+<ul>
+<li><strong>規格を作る場で問題を提起しています。</strong> たとえば、OpenIDの作業部会で<a href="https://github.com/openid/sharedsignals/issues/373">公開の議論</a>を始めました。</li>
+<li><strong>規格の作成に携わる人たちに結果を伝えています。</strong> 誤りがあれば指摘してもらうよう、お願いしています。</li>
+<li><strong>調査を公開しています。</strong> 開発者は誰でも、試験を実行し、疑問を投げかけ、内容を加えることができます。</li>
+</ul>
+<p><strong>出発点となった研究：</strong> 当社の調査は、富士榮尚寛氏と鈴木茂哉氏の論文<a href="https://arxiv.org/abs/2612.40065">Post-Quantum OpenID Connect</a>から始まりました。両氏は、PQCを使ったログイン全体の負担を測定し、途中のシステムの上限を未解決の課題として挙げています。当社はその課題に取り組みました。両氏が本資料を確認、または支持しているわけではありません。OpenID Foundationも、<a href="https://openid.net/post-quantum-openid-connect/">PQCに対応したログインについての外部専門家の記事</a>を公開しています。なお、本資料の調査結果は当社独自のもので、両団体の公式見解ではありません。</p>
+<p><strong>現在の状況：</strong> <a href="https://github.com/TomSatoGH/pq-token-size">調査結果と試験プログラムは公開</a>しており、誰でも再現できます（英語）。まだ初期の結果で、規格の作成者による確認は受けていません。当社の設計にも同じ問題がないか確認を進めています。判断材料が足りないため、現時点では特定の解決策を推奨していません。</p>
+</section><section id="who"><h2>先に確認すべき企業</h2>
+<ul>
+<li><strong>長く秘密にすべき情報を持つ企業：</strong> 医療記録、設計図、法務文書、M&amp;Aの計画など</li>
+<li><strong>長く使う機器を作る、または使う企業：</strong> 工場、医療機器、自動車、エネルギー、ビル設備など</li>
+<li><strong>官公庁、防衛、重要インフラに納入する企業：</strong> 米国と取引がある場合は特に</li>
+<li><strong>社会の信用を支える企業：</strong> 銀行、決済、本人確認、ソフトウェアの提供元など</li>
+</ul>
+<p>クラウドサービスを中心に使う小さな会社では、対応の多くを提供元が行います。会社の役割は、提供元に予定を尋ね、自社の端末とソフトウェアを最新に保つことです。</p>
+</section><section id="questions"><h2>今すべき五つの質問</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>質問</th>
+<th>尋ねる相手</th>
+<th>望ましい答え</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>暗号と電子署名をどこで使っているか</td>
+<td>IT・セキュリティ責任者</td>
+<td>一覧、またはその完成予定日</td>
+</tr>
+<tr>
+<td>10年以上秘密にすべき情報はどれか</td>
+<td>法務と各事業の責任者</td>
+<td>短い一覧と、それぞれの担当者</td>
+</tr>
+<tr>
+<td>製品はいつPQCに対応するか。どの標準を使うか</td>
+<td>主な取引先すべて</td>
+<td>時期と、ML-KEM、ML-DSAという標準名</td>
+</tr>
+<tr>
+<td>この機器は更新できるか、交換が必要か</td>
+<td>機器のメーカー</td>
+<td>機種ごとの明確な答え</td>
+</tr>
+<tr>
+<td>新しい契約でPQCへの対応を求めているか</td>
+<td>調達部門</td>
+<td>2028年以降も使うものには求めている</td>
+</tr>
+</tbody>
+</table></div>
+<p>まず一覧から始めてください。NSAが示す最初の手順も同じです。何があるかを調べ、リスクを評価し、重要なものから対応します。</p>
+</section><section id="not-mean"><h2>誤解しやすい点</h2>
+<ul>
+<li><strong>緊急停止の指示ではありません。</strong> 米国の政府機関は12月2日に、<a href="https://innovatopia.jp/cyber-security/cyber-security-news/121959/">差し迫った広範な脅威ではない</a>との見方を示しました。12月30日にも、この評価は変わっていないとしています。</li>
+<li><strong>過去の文書が無効になるわけではありません。</strong> NISTは、すでにある署名の確認と、保護済みのデータを開くことを引き続き認めています。</li>
+<li><strong>量子コンピューターも、「量子」と名のつく製品も必要ありません。</strong> PQCは普通のコンピューターで動きます。</li>
+</ul>
+</section><section id="sources"><h2>出典</h2>
+<ul>
+<li><a href="https://www.kantei.go.jp/jp/105/actions/202612/25security.html">首相官邸「サイバーセキュリティ戦略本部」、2026年12月25日</a></li>
+<li><a href="https://novaist.jp/articles/japan-post-quantum-migration/">2031年と2035年の目標についての解説記事</a></li>
+<li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSAの報道発表、2026年12月2日</a>（英語）</li>
+<li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/">米国の五つの政府機関による共同声明、2026年12月30日</a>（英語）。内容は<a href="https://afludiary.blogspot.com/2026/12/nsa-press-release-usg-follow-up-joint.html">転載記事</a>で確認</li>
+<li><a href="https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition">NISTの発表</a>と<a href="https://csrc.nist.gov/projects/crypto-transitions/timelines">日程表</a>、2026年12月30日（英語）</li>
+<li><a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">OpenAIとAnthropicの共同声明、2026年12月5日</a>（英語）</li>
+</ul>
+<p><em>本資料は一般的な情報であり、特定の企業への法律上、またはセキュリティ上の助言ではありません。作成には、本文に登場するAI企業の一社であるAnthropicのAIモデル、Claudeを使用しました。</em></p></section>
+<div class="btns" style="margin-top:40px"><a class="btn" href="https://github.com/TomSatoGH/pq-token-size">調査結果と試験プログラム（英語）</a><a class="btn alt" href="/ja/initiatives/">取り組み一覧</a><a class="btn alt" href="/initiatives/post-quantum/">English</a></div>
+<p class="note" style="margin-top:28px">2027年1月2日公開。</p>
+</div>
+</main>
+<footer>
+<div>© 2027 MyAuberge K.K. — Sovereign Object OS Project</div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/ja/frameworks/">フレームワーク</a><a href="/ja/initiatives/">取り組み</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
+</footer>
+</body>
+</html>

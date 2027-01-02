@@ -126,12 +126,12 @@ table.layers th{color:var(--dim);font-weight:600}
 <h2>Four problems we are working on</h2>
 <p style="max-width:760px">None of these is a standard, and no working group has adopted any of them. They are starting points, and corrections are welcome.</p>
 <article class="fw" id="pq-token-size">
-<span class="badge">First version · 30 December 2026</span>
+<span class="badge">Updated · 2 January 2027</span>
 <h3>Post-quantum tokens that don't fit</h3>
 <p class="q">What happens when security tokens grow about ten times larger, and web servers won't accept them?</p>
 <p>Many security tokens travel in HTTP headers, and most web servers limit header size to about 8 KB. In our tests, a pair of workload identity tokens took about 900 bytes with today's signatures and about 12,900 bytes with ML-DSA-65, a post-quantum signature. At default settings, Tomcat, Apache and nginx (over HTTP/1.1) reject the larger request before the application ever sees it.</p>
 <p>The token formats come from standards bodies and open source projects. The limits come from web servers, cloud services and browsers. No single group sees the whole problem.</p>
-<dl class="meta"><dt>For</dt><dd>Authors of token specifications, server and cloud operators, security teams planning post-quantum migration</dd><dt>So far</dt><dd>Measured token sizes, tests against common servers, what each specification says, and the options with their costs. It does not recommend one solution</dd><dt>Wanted</dt><dd>Measurements from more clouds and gateways, and real failures</dd><dt>Links</dt><dd><a href="https://github.com/TomSatoGH/pq-token-size">Facts and test code</a> · <a href="https://github.com/TomSatoGH/pq-token-size/issues">Comments</a></dd></dl>
+<dl class="meta"><dt>For</dt><dd>Authors of token specifications, server and cloud operators, security teams planning post-quantum migration</dd><dt>So far</dt><dd>Measured token sizes, tests against common servers, what each specification says, and the options with their costs. It does not recommend one solution</dd><dt>Wanted</dt><dd>Measurements from more clouds and gateways, and real failures</dd><dt>Links</dt><dd><a href="/initiatives/post-quantum/">Guide for business leaders</a> · <a href="https://github.com/TomSatoGH/pq-token-size">Facts and test code</a> · <a href="https://github.com/TomSatoGH/pq-token-size/issues">Comments</a></dd></dl>
 </article>
 <article class="fw" id="authority-terms">
 <span class="badge">First version · 30 December 2026</span>
@@ -178,7 +178,7 @@ table.layers th{color:var(--dim);font-weight:600}
 <p style="max-width:760px">The best place to comment is the Issues page of each initiative. For wider discussion, join the <a href="https://join.slack.com/t/agentaccountability/shared_invite/zt-4ku6lafg7-bE35BpfcfhnZsvKdabPHpg">agentaccountability Slack</a>. If you know of a problem that belongs on this page, write to <a href="mailto:tomsato@myauberge.jp">tomsato@myauberge.jp</a>.</p>
 <div class="btns"><a class="btn" href="https://join.slack.com/t/agentaccountability/shared_invite/zt-4ku6lafg7-bE35BpfcfhnZsvKdabPHpg">Join the Slack</a><a class="btn alt" href="mailto:tomsato@myauberge.jp">Suggest a problem</a><a class="btn alt" href="/ja/initiatives/">日本語</a></div>
 </section>
-<p class="note" style="margin-top:40px">Last updated 30 December 2026.</p>
+<p class="note" style="margin-top:40px">Last updated 2 January 2027.</p>
 </main>
 <footer>
 <div>© 2026 MyAuberge K.K. — Sovereign Object OS Project</div>

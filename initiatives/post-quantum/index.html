@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The NSA's encryption warning: what it means for your business — Sovereign Object OS Project</title>
+<meta name="description" content="A plain-language guide for business leaders: what the US and Japan announced in December 2026, who should act first, and why AI agents may stop working after the security upgrade.">
+<meta property="og:title" content="The NSA's encryption warning: what it means for your business">
+<meta property="og:description" content="A plain-language guide for business leaders: what the US and Japan announced in December 2026, who should act first, and why AI agents may stop working after the security upgrade.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#3451b2;--brand-dark:#2a3f8f;--brand-soft:#eef1fb;--bg:#fff;--surface:#f6f6f7;--border:#e2e2e5;--text:#1b1b1f;--muted:#5f5f6b;--dim:#8a8a96;
+--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{font-size:16px;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--brand)}
+nav{border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:10}
+.nav-brand{font-weight:600;font-size:15px;color:var(--text);text-decoration:none}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+main{flex:1;max-width:960px;margin:0 auto;padding:64px 24px 80px;width:100%}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin-bottom:20px;max-width:760px}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.35;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.lead{font-size:17px;color:var(--muted);max-width:640px;margin-bottom:32px}
+p{color:var(--muted);margin-bottom:14px}
+p strong{color:var(--text)}
+section{margin-top:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--brand);background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.btn.alt{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.alt:hover{border-color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+a.card:hover{border-color:var(--brand)}
+.card .body{font-size:14px;color:var(--muted);line-height:1.65}
+.card .more{margin-top:auto;padding-top:10px;font-size:14px;font-weight:600;color:var(--brand)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.event-card{background:var(--brand-soft);border-color:#d5dcf4}
+.analogy{background:var(--brand-soft);border-radius:12px;padding:20px 24px;max-width:640px;margin-top:40px}
+.analogy-eq{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--brand);display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}
+.analogy-eq .sep{color:var(--dim)}
+.analogy-prose{font-size:15px;color:var(--text)}
+.details{border-top:1px solid var(--border);margin:24px 0}
+.row{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.row dt{color:var(--dim);font-weight:600}
+.row dd{color:var(--text)}
+ul.sessions{list-style:none;display:grid;gap:10px;margin:16px 0 8px}
+ul.sessions li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:15px}
+ul.sessions li span{display:block;color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--dim);font-style:italic}
+hr{border:0;border-top:1px solid var(--border);margin:56px 0}
+.form-row{display:flex;max-width:460px;border:1px solid var(--border);border-radius:22px;overflow:hidden}
+.form-row input{flex:1;border:0;padding:0 18px;min-height:44px;font:inherit;font-size:14px;outline:none}
+.form-row button{border:0;background:var(--brand);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:0 20px;cursor:pointer}
+.form-row button:hover{background:var(--brand-dark)}
+.form-caption{font-size:12px;color:var(--dim);margin-top:8px}
+.form-msg{display:none;font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
+@media (min-width:761px) and (max-width:900px){.nav-links{gap:14px}.nav-brand,.nav-links a{white-space:nowrap}}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--text)}
+@media (max-width:760px){.cards,.cards.two{grid-template-columns:1fr}.nav-links a.hide-sm{display:none}.row{grid-template-columns:1fr;gap:2px}footer{flex-direction:column}}
+</style>
+<style>
+.fw{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px 26px;margin-top:18px}
+.fw h3{font-size:19px;margin:6px 0 10px}
+.fw .q{font-size:15px;color:var(--text);font-style:italic;margin-bottom:10px}
+.fw p{font-size:14.5px;margin-bottom:10px}
+.fw .meta{display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:14px;border-top:1px solid var(--border);padding-top:12px;margin-top:6px}
+.fw .meta dt{color:var(--dim);font-weight:600}
+.fw .meta dd{color:var(--text)}
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 10px}
+.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.principles div{border-left:3px solid var(--brand);padding:4px 0 4px 14px;font-size:14.5px;color:var(--muted)}
+.principles strong{display:block;color:var(--text);margin-bottom:2px}
+table.layers{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}
+table.layers th,table.layers td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+table.layers th{color:var(--dim);font-weight:600}
+@media (max-width:760px){.principles{grid-template-columns:1fr}.fw .meta{grid-template-columns:1fr}}
+</style>
+
+<style>
+.example{display:grid;grid-template-columns:110px 1fr;gap:0;border-top:1px solid var(--border);margin-top:20px}
+.example>div{padding:14px 0;border-bottom:1px solid var(--border);font-size:15px}
+.example .when{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding-top:17px}
+.example .what{color:var(--text)}
+.example .what span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.example a{font-weight:600;text-decoration:none}
+.map{border-collapse:collapse;width:100%;font-size:14px;margin-top:20px}
+.map th,.map td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+.map th{color:var(--dim);font-weight:600;font-size:13px}
+.map td.layer{font-weight:600;color:var(--text);width:130px}
+.map td.layer span{display:block;font-weight:400;color:var(--dim);font-size:12.5px}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;border-radius:10px;padding:2px 10px;margin:2px 6px 2px 0;background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.chip.ps{background:#f3efe6;color:#6b5418}
+.map tr.cross td{background:var(--surface)}
+.scale{display:flex;flex-wrap:wrap;gap:0;margin-top:18px;font-size:13.5px}
+.scale div{flex:1 1 160px;border:1px solid var(--border);border-left:0;padding:12px 14px;color:var(--muted)}
+.scale div:first-child{border-left:1px solid var(--border);border-radius:10px 0 0 10px}
+.scale div:last-child{border-radius:0 10px 10px 0}
+.scale strong{display:block;color:var(--text);font-size:14px;margin-bottom:2px}
+.scale .n{font-family:var(--mono);font-size:11px;color:var(--brand)}
+.badge.ps{color:#6b5418;background:#f3efe6}
+@media (max-width:760px){.example{grid-template-columns:1fr}.example .when{padding-bottom:0;border-bottom:0}.scale div{border-left:1px solid var(--border);border-radius:0!important}}
+</style>
+<style>
+.doc{max-width:760px}
+.doc ul{margin:10px 0 18px 20px;color:var(--muted);display:grid;gap:8px}
+.doc ul strong,.doc td strong{color:var(--text)}
+.doc table{border-collapse:collapse;width:100%;font-size:15px;margin:16px 0 20px}
+.doc th,.doc td{border-bottom:1px solid var(--border);padding:10px 12px 10px 0;text-align:left;vertical-align:top;color:var(--muted)}
+.doc th{color:var(--dim);font-weight:600;font-size:13px}
+.doc td:first-child,.doc th{min-width:64px}
+.doc section{margin-top:56px}
+.scroll{overflow-x:auto}
+.key{background:var(--brand-soft);border-radius:12px;padding:20px 24px;margin:24px 0}
+.key p{margin:0;color:var(--text)}
+figure{margin:20px 0}figure svg{width:100%;height:auto;display:block;min-width:600px}
+figcaption{font-size:13px;color:var(--dim);margin-top:6px}
+@media (max-width:760px){.doc td,.doc th{padding-right:10px;font-size:14px}}
+</style>
+</head>
+<body>
+<nav><a class="nav-brand" href="/">Sovereign Object OS Project</a><div class="nav-links"><a href="/frameworks/">Frameworks</a><a href="/initiatives/" class="hide-sm" aria-current="page">Initiatives</a><a href="https://soosproject.ai/early-adopter">Early Adopters</a><a href="https://soosproject.ai/drafts" class="hide-sm">Drafts</a><a href="/events/">Events</a><a href="/ja/initiatives/post-quantum/">日本語</a><a href="https://github.com/soosproject" class="hide-sm">GitHub</a></div></nav>
+<main>
+<div class="doc">
+<div class="eyebrow"><a href="/initiatives/" style="text-decoration:none">Ecosystem initiatives</a> / Post-quantum</div>
+<h1>The NSA's encryption warning: what it means for your business</h1>
+<div class="lead" style="max-width:760px"><p><strong>The methods that protect most online business are being retired sooner than planned.</strong> Nothing has to be switched off today. But replacing them takes years, and much of the work depends on your suppliers, so the time to ask questions is now.</p></div><p>These methods keep data secret, prove who is who, and show that a document or software update is genuine. Their replacement is called <strong>post-quantum cryptography</strong>, or PQC. It is designed to resist both today’s computers and future quantum computers.</p><div class="key"><p><strong>The quantum-safe lock is ready. The quantum-safe ID card for apps and AI agents is often still too big for the Internet’s card readers.</strong> PQC that keeps messages secret is already in wide use: Cloudflare said in October 2025 that it protected <a href="https://blog.cloudflare.com/pq-2025/">over half of the human traffic</a> it carries. PQC that proves who an app or agent is can still be refused on the way. Our own research below explains why.</p></div>
+<section id="announced"><h2>What was announced</h2>
+<p>Three announcements came in one month:</p>
+<ul>
+<li><strong>2 December, NSA:</strong> the US National Security Agency told owners and suppliers of US national security systems to <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">speed up the move immediately</a>. It set no date.</li>
+<li><strong>25 December, Japan:</strong> the Prime Minister told ministers to <a href="https://www.kantei.go.jp/jp/105/actions/202612/25security.html">move high-priority government systems by 2031</a>, and to support the change across society.</li>
+<li><strong>30 December, five US agencies:</strong> they <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/">urged private companies to move faster</a>. The US standards body, NIST, <a href="https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition">brought its dates forward</a> the same day.</li>
+</ul>
+<figure class="scroll"><svg viewBox="0 0 760 330" role="img" aria-label="The first cut-off is the end of 2027" font-size="13" font-family="inherit"><text x="24" y="28" font-size="15" font-weight="600" fill="#1b1b1f">The first cut-off is the end of 2027</text><text x="24" y="48" font-size="12" fill="#5f5f6b">US standards dates (NIST) and Japanese government targets</text><line x1="330" x2="330" y1="90" y2="310" stroke="#e2e2e5"/><text x="330" y="80" text-anchor="middle" font-size="12" fill="#5f5f6b">2027</text><line x1="401" x2="401" y1="90" y2="310" stroke="#e2e2e5"/><text x="401" y="80" text-anchor="middle" font-size="12" fill="#5f5f6b">2029</text><line x1="472" x2="472" y1="90" y2="310" stroke="#e2e2e5"/><text x="472" y="80" text-anchor="middle" font-size="12" fill="#5f5f6b">2031</text><line x1="543" x2="543" y1="90" y2="310" stroke="#e2e2e5"/><text x="543" y="80" text-anchor="middle" font-size="12" fill="#5f5f6b">2033</text><line x1="614" x2="614" y1="90" y2="310" stroke="#e2e2e5"/><text x="614" y="80" text-anchor="middle" font-size="12" fill="#5f5f6b">2035</text><line x1="330" x2="650" y1="90" y2="90" stroke="#8a8a96"/><line x1="330" x2="366" y1="122" y2="122" stroke="#e2e2e5"/><path d="M365.6 114l8 8l-8 8l-8 -8z" fill="#3451b2"/><text x="380" y="126" font-size="12" font-weight="600" fill="#1b1b1f">end of 2027</text><text x="24" y="120" font-weight="600" fill="#1b1b1f">US: most common short keys end</text><text x="24" y="136" font-size="12" fill="#5f5f6b">P-256 and Ed25519</text><line x1="330" x2="401" y1="166" y2="166" stroke="#e2e2e5"/><path d="M401.1 158l8 8l-8 8l-8 -8z" fill="#8a8a96"/><text x="415" y="170" font-size="12" fill="#1b1b1f">end of 2028</text><text x="24" y="164" fill="#1b1b1f">US: RSA no longer recommended</text><text x="24" y="180" font-size="12" fill="#5f5f6b">and the longer elliptic-curve keys</text><line x1="330" x2="508" y1="210" y2="210" stroke="#e2e2e5"/><path d="M507.8 202l8 8l-8 8l-8 -8z" fill="#8a8a96"/><text x="522" y="214" font-size="12" fill="#1b1b1f">by 2031</text><text x="24" y="208" fill="#1b1b1f">Japan: priority systems moved</text><text x="24" y="224" font-size="12" fill="#5f5f6b">central government</text><line x1="330" x2="543" y1="254" y2="254" stroke="#e2e2e5"/><path d="M543.3 246l8 8l-8 8l-8 -8z" fill="#8a8a96"/><text x="557" y="258" font-size="12" fill="#1b1b1f">end of 2032</text><text x="24" y="252" fill="#1b1b1f">US: all older methods end</text><text x="24" y="268" font-size="12" fill="#5f5f6b">planned, with limited exceptions</text><line x1="330" x2="650" y1="298" y2="298" stroke="#e2e2e5"/><path d="M650.0 290l8 8l-8 8l-8 -8z" fill="#8a8a96"/><text x="664" y="302" font-size="12" fill="#1b1b1f">by 2035</text><text x="24" y="296" fill="#1b1b1f">Japan: general target</text><text x="24" y="312" font-size="12" fill="#5f5f6b">all government bodies</text></svg></figure><p class="note">Key dates, 2027 to 2035</p>
+<p>These dates do not directly bind most private companies. They usually arrive through contracts, government customers, auditors and product updates.</p>
+</section><section id="why-now"><h2>Why now, and what is at risk</h2>
+<p>Two things are pushing in the same direction:</p>
+<ul>
+<li><strong>Quantum computers.</strong> A large enough one could break today’s common methods. None exists yet.</li>
+<li><strong>AI.</strong> OpenAI and Anthropic said on 5 December that their researchers, testing unreleased AI models, <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">found weaknesses in some of the mathematics</a> behind internet security. They said this is not an immediate threat to the public, and that the new PQC standards are not affected. They have not published the details.</li>
+</ul>
+<p>For a business, there are two kinds of risk:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>What could happen</th>
+<th>When it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Secrets</strong></td>
+<td>Someone copies your encrypted data today and reads it years later. The NSA says this copying is already happening</td>
+<td>Now, for anything that must stay secret for many years</td>
+</tr>
+<tr>
+<td><strong>Trust</strong></td>
+<td>Someone forges a login, a contract signature or a software update</td>
+<td>Once the old methods can be broken. Equipment that cannot be updated stays exposed</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="more-than-update"><h2>Why it is more than a software update</h2>
+<ul>
+<li><strong>It is everywhere.</strong> Websites, VPNs, payment links, ID cards, cloud services and factory equipment all use these methods. Few companies have a list of where.</li>
+<li><strong>You depend on others.</strong> Most of it sits inside products you buy, so your pace is your suppliers’ pace.</li>
+<li><strong>Some equipment cannot be updated.</strong> The NSA warns that security built into hardware can be hard to change later, and may mean replacement.</li>
+<li><strong>The new signatures are much larger.</strong> A common new one is 3,309 bytes, against 64 today. That can make working systems fail, as our own research below shows.</li>
+</ul>
+</section><section id="findings"><h2>What we are doing, and what we found</h2>
+<p><strong>AI agents may stop working after the security upgrade, and the error may not say why.</strong> That is the main finding of our research so far.</p>
+<p>We are MyAuberge, a company in Japan that develops SOOS, an operating system for AI agents. Agents book, buy and look things up on a company’s behalf. Each time, they must prove who they are and who allowed it. That proof travels in the <strong>header</strong> of a web message. Space there is limited, and every system on the way reads it.</p>
+<p>We studied the main new standards for agents and sent sample requests to twelve common web server setups, all with default settings. This is one typical request, an agent calling a tool:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Security method</th>
+<th>Size of the header</th>
+<th>Setups that refused it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Today’s</td>
+<td>1,776 bytes</td>
+<td>0 of 12</td>
+</tr>
+<tr>
+<td>Post-quantum, smaller version</td>
+<td>13,408 bytes</td>
+<td>2 of 12</td>
+</tr>
+<tr>
+<td>Post-quantum, stronger version</td>
+<td>18,099 bytes</td>
+<td>8 of 12</td>
+</tr>
+</tbody>
+</table></div>
+<p>We also found that:</p>
+<ul>
+<li><strong>The header was already filling up.</strong> Several new standards each add their own proof to it. Post-quantum security turns a tight fit into a failure.</li>
+<li><strong>Nobody adds up the total.</strong> Each standard describes its own part. We found none that counts what travels together.</li>
+<li><strong>It is not only web servers.</strong> Firewalls, gateways and cloud services have limits too. In one test, a message passed a proxy and a firewall, and the application server then refused it.</li>
+<li><strong>A firewall may check only part of a large message.</strong> AWS documents that its <a href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-oversize-request-components.html">firewall service</a> can inspect up to the first 8 KB of headers. We have not tested this.</li>
+<li><strong>The failure is hard to recognize.</strong> It can look like a failed login or a broken server, so teams may search in the wrong place.</li>
+<li><strong>No single fix is enough.</strong> Raising the limits, for example, weakens a protection that servers have for good reason.</li>
+</ul>
+<p><strong>What this means for you:</strong> if you plan to use AI agents, ask your supplier to test the whole path with post-quantum security switched on, not only each product by itself.</p>
+<p><strong>How we work with the standards community:</strong> no single company can fix this. The rules are written in open groups, mainly the <strong>OpenID Foundation</strong>, which covers digital identity, and the <strong>IETF</strong>, which writes the Internet’s technical standards. We take part in both, and we write draft standards at the IETF ourselves.</p>
+<ul>
+<li><strong>We raise the problem where the rules are written.</strong> For example, we opened <a href="https://github.com/openid/sharedsignals/issues/373">a public discussion</a> in an OpenID working group.</li>
+<li><strong>We share our results with the people who write the standards,</strong> and ask them to tell us what we got wrong.</li>
+<li><strong>We keep the work open.</strong> Any developer can run our tests, question them or add to them.</li>
+</ul>
+<p><strong>The work we build on:</strong> our research began with <a href="https://arxiv.org/abs/2612.40065">Post-Quantum OpenID Connect</a> by Naohiro Fujie and Shigeya Suzuki, who measured what PQC costs a complete login. They named the limits of systems in between as an open question, and we took it up. They have not reviewed or endorsed this document. The OpenID Foundation has also published <a href="https://openid.net/post-quantum-openid-connect/">an article by outside experts on post-quantum login</a>. Our findings are our own, and are not an official position of either organization.</p>
+<p><strong>Where we are now:</strong> the <a href="https://github.com/TomSatoGH/pq-token-size">findings and test code are public</a>, so anyone can repeat the tests. They are early results, and the authors of the standards have not reviewed them yet. We are checking our own designs for the same problem. We do not recommend a solution yet, because too little is known to choose one.</p>
+</section><section id="who"><h2>Who should look at this first</h2>
+<ul>
+<li><strong>Companies with long-lived secrets:</strong> health records, designs, legal files, merger plans.</li>
+<li><strong>Makers and owners of long-lived equipment:</strong> factories, medical devices, vehicles, energy and building systems.</li>
+<li><strong>Suppliers to government, defence or critical infrastructure,</strong> above all in the US.</li>
+<li><strong>Companies others rely on for trust:</strong> banks, payment and identity services, software publishers.</li>
+</ul>
+<p>A small company that runs mostly on cloud services will get much of this from its providers. Its job is to ask them, and to keep its own devices and software up to date.</p>
+</section><section id="questions"><h2>Five questions to ask this quarter</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Who to ask</th>
+<th>A good answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where do we use encryption and digital signatures?</td>
+<td>IT or security lead</td>
+<td>A list, or a date for one</td>
+</tr>
+<tr>
+<td>Which of our data must stay secret for ten years or more?</td>
+<td>Legal and business heads</td>
+<td>A short list with owners</td>
+</tr>
+<tr>
+<td>When will your product support PQC, and with which standards?</td>
+<td>Every key supplier</td>
+<td>A date, and the names ML-KEM and ML-DSA</td>
+</tr>
+<tr>
+<td>Can this equipment be updated, or must it be replaced?</td>
+<td>Equipment suppliers</td>
+<td>A clear yes or no for each model</td>
+</tr>
+<tr>
+<td>Do our new contracts ask for PQC?</td>
+<td>Procurement</td>
+<td>Yes, for anything we will still use after 2027</td>
+</tr>
+</tbody>
+</table></div>
+<p>Start with the list. The NSA’s own first step is the same: find out what you have, then assess the risk, then fix the most important systems first.</p>
+</section><section id="not-mean"><h2>What this does not mean</h2>
+<ul>
+<li><strong>It is not an emergency shutdown.</strong> US agencies said on 2 December that they saw <a href="https://innovatopia.jp/cyber-security/cyber-security-news/121959/">no immediate, widespread threat</a>, and on 30 December that this view had not changed.</li>
+<li><strong>Your old files do not become invalid.</strong> NIST still allows checking old signatures and opening data that is already protected.</li>
+<li><strong>You do not need a quantum computer, or a product with “quantum” in its name.</strong> PQC runs on ordinary computers.</li>
+</ul>
+</section><section id="sources"><h2>Sources</h2>
+<ul>
+<li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA press release, 2 December 2026</a></li>
+<li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/">Joint statement by five US agencies, 30 December 2026</a>, read through a <a href="https://afludiary.blogspot.com/2026/12/nsa-press-release-usg-follow-up-joint.html">republished copy</a></li>
+<li><a href="https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition">NIST announcement</a> and <a href="https://csrc.nist.gov/projects/crypto-transitions/timelines">timelines</a>, 30 December 2026</li>
+<li><a href="https://www.kantei.go.jp/jp/105/actions/202612/25security.html">Prime Minister’s Office of Japan, 25 December 2026</a>, and a <a href="https://novaist.jp/articles/japan-post-quantum-migration/">summary of the 2031 and 2035 targets</a></li>
+<li><a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">OpenAI and Anthropic joint statement, 5 December 2026</a></li>
+</ul>
+<p><em>This is general information, not legal or security advice for a specific company. It was written with Claude, an AI model made by Anthropic, one of the two AI companies mentioned above.</em></p></section>
+<div class="btns" style="margin-top:40px"><a class="btn" href="https://github.com/TomSatoGH/pq-token-size">Findings and test code</a><a class="btn alt" href="/initiatives/">All initiatives</a><a class="btn alt" href="/ja/initiatives/post-quantum/">日本語</a></div>
+<p class="note" style="margin-top:28px">Published 2 January 2027.</p>
+</div>
+</main>
+<footer>
+<div>© 2027 MyAuberge K.K. — Sovereign Object OS Project</div>
+<div class="links"><a href="https://soosproject.ai">soosproject.ai</a><a href="/frameworks/">Frameworks</a><a href="/initiatives/">Initiatives</a><a href="/events/">Events</a><a href="/ja/">日本語</a><a href="https://github.com/soosproject">GitHub</a></div>
+</footer>
+</body>
+</html>
